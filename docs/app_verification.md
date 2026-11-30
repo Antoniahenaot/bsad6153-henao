@@ -331,3 +331,14 @@ Commit `347cd6a` adds `.streamlit/config.toml` with `[client] showErrorDetails =
 - [ ] Keyboard accessibility verified. Narrowed-window readability is not a keyboard-navigation or complete accessibility test.
 
 Other error/configuration scenarios, full clean-start reproduction, complete-file personal review, final main deployment, and unrelated pending requirements remain unchanged. No new task timing, confidence rating, or speed improvement is inferred from this functional check.
+
+## Complete-file personal review of PR #6
+
+Antonia explicitly confirmed personally reading and understanding all 13 files changed in PR #6: `.streamlit/config.toml`, `README.md`, `app/streamlit_app.py`, `docs/app_spec.md`, `docs/app_verification.md`, `docs/code_tour.md`, `docs/data_license.md`, `docs/peer_review.md`, `docs/usage_log.md`, `evals/ungrounded_baseline.md`, `render.yaml`, `requirements.txt`, and `tests/test_app.py`.
+
+This complete-file review follows her earlier excerpt-based review. She confirmed understanding the implementation, reported verification evidence, AI assistance, and limitations, and acknowledged the identified outdated historical statements. Earlier statements describing complete-file personal review as pending are historical; this confirmation supersedes only that portion of the earlier combined pending items. Historical measurements, test results, browser observations, and other evidence are preserved.
+
+- [x] Antonia personally read all 13 changed files and confirmed understanding their implementation, evidence, AI assistance, and documented limitations.
+- [ ] Remaining production configuration, browser/accessibility checks, and other app-verification limitations. Effective production exception suppression and keyboard accessibility remain unverified.
+
+This records her review of the files and reported evidence, not personal execution of Codex's tests or independent repetition of SQL checks. Full clean-start reproduction, reciprocal peer-review follow-up, final main deployment, and submission requirements remain pending as previously documented. No new automated tests, SQL checks, production error tests, or deployment verification were performed in this documentation step.

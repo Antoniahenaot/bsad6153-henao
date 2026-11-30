@@ -19,7 +19,7 @@ The website explores the original IGAC Pasto property sample. It does not provid
 
 **Personal verification**
 
-- [ ] Complete-file responsibility review — pending; the file map was explained, but not every complete file was independently inspected.
+- [x] Complete-file responsibility review — Antonia subsequently confirmed reading all 13 changed files; see the complete-file review section below. The earlier excerpt review remains separate historical evidence.
 - [ ] Incorrect — my notes: __________
 
 ## 1. Database connection and access protection
@@ -127,7 +127,7 @@ python -B -m unittest discover -s tests -v
 
 ## Remaining verification limits
 
-- [ ] Independent inspection of every complete file.
+- [x] Antonia confirmed personally reading all 13 files changed in PR #6; this does not claim complete-file review of the entire repository.
 - [ ] Actual browser check of the configured threshold, page explanation, and banner.
 - [x] Pilot Render build and the specifically reported Safari behavior were verified; the approved correction reads the configured threshold in offline tests.
 - [ ] Complete additional Render/environment and error-case verification beyond the reported pilot checks.
@@ -185,7 +185,29 @@ Current locations in `app/streamlit_app.py`:
 **Personal verification scope**
 
 - [x] Antonia personally verified the listed deployed Safari interactions and chart appearance.
-- [ ] Personal review of the new static-renderer source excerpts or complete updated files; not established by the browser test.
+- [x] Antonia subsequently confirmed reading the complete updated application and test files, including the static renderer. This confirmation is separate from her browser test.
 - [ ] Broader browser/accessibility/configuration testing and final main-branch deployment remain pending.
 
 All other personal-review limits and unrelated requirements remain unchanged. No new database test was performed for this documentation update.
+
+## Complete-file personal review of PR #6
+
+Antonia explicitly confirmed personally reading all 13 files changed in Milestone 4 PR #6:
+
+- `.streamlit/config.toml`
+- `README.md`
+- `app/streamlit_app.py`
+- `docs/app_spec.md`
+- `docs/app_verification.md`
+- `docs/code_tour.md`
+- `docs/data_license.md`
+- `docs/peer_review.md`
+- `docs/usage_log.md`
+- `evals/ungrounded_baseline.md`
+- `render.yaml`
+- `requirements.txt`
+- `tests/test_app.py`
+
+This complete-file review follows her earlier excerpt-based review. She confirmed understanding the implementation, evidence, AI assistance, and limitations, including the identified outdated historical statements. Earlier dated descriptions of complete-file review as pending are historical and are superseded only for this review requirement. Earlier code excerpts, test results, and browser observations remain intact.
+
+This confirmation does not establish personal execution of Codex's tests, independent repetition of SQL checks, full clean-start reproduction, effective production exception suppression, keyboard accessibility, reciprocal peer-review completion, final main deployment, or completion of other pending requirements. No new tests, database operations, or deployment checks were performed during this review update.
