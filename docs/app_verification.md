@@ -304,3 +304,30 @@ Before committing the replacement, Codex ran the complete offline suite: **31 pa
 - [ ] Broader browser/accessibility/error/configuration checks, complete-file review, full clean-start reproduction, final main deployment, and unrelated submission requirements remain unchanged.
 
 Earlier dated SQL results, browser observations, test counts, licensing limitations, and unrelated pending checklist items remain historical evidence. See [usage_log.md](usage_log.md) for the actual-use improvement and missing timing/confidence evidence; this functional check does not establish machinery-maintenance time savings.
+
+## Latest deployment and narrowed-window Safari check — November 29, 2026
+
+**Evidence source:** Antonia personally verified that commit `347cd6a3c3061817035991a90b69a68610ee650c` went Live on Render at **20:05 Colombia time on November 29, 2026 (November 30, 01:05 UTC)**. She then checked the public `milestone-4` pilot in Safari at approximately **20:10 Colombia time (November 30, 01:10 UTC)**. Codex records her observations; it did not independently inspect the deployment or run new database queries in this documentation step. Final main-branch deployment remains pending.
+
+| Item | Antonia's actual observation |
+|---|---|
+| Freshness indicator | Green. |
+| Latest successful GitHub sync | November 29, 2026, 19:25 UTC; displayed age 5.7 hours. |
+| Historical IGAC release | August 31, 2026, shown separately from the sync check. |
+| Coverage, All blocks | 500 parcels; 1,218 building records; 422 parcels with matches; 78 without returned matches. |
+| Construction categories, All blocks | 995 conventional and 223 non-conventional building records. |
+| Chart and table | Values agreed. |
+| Narrowed Safari window | Both views remained readable. |
+| Normal operation | No visible errors during her check. |
+
+The review time is approximate, and 5.7 hours is transcribed as the displayed age, not reconstructed from the rounded review and sync times. The green indicator concerns recent pipeline checks, not current property conditions. Unmatched parcels are not proven vacant, and these observations establish no machinery-maintenance outcome.
+
+### Exception-display configuration and verification limits
+
+Commit `347cd6a` adds `.streamlit/config.toml` with `[client] showErrorDetails = "none"`. Before that commit, Codex verified support in pinned Streamlit 1.66.0, valid TOML, and the effective local value `none`; all **31 offline tests passed** (21 app, 10 sync). These are the earlier local results, not tests rerun during this documentation update.
+
+- [x] Antonia reported the latest commit Live and verified normal operation, listed values, freshness presentation, and narrowed-window readability in Safari.
+- [ ] Effective production exception-detail suppression independently verified. A successful deployment and absence of normal-use errors do not establish the effective production setting or its behavior for an uncaught exception. No production error was intentionally triggered.
+- [ ] Keyboard accessibility verified. Narrowed-window readability is not a keyboard-navigation or complete accessibility test.
+
+Other error/configuration scenarios, full clean-start reproduction, complete-file personal review, final main deployment, and unrelated pending requirements remain unchanged. No new task timing, confidence rating, or speed improvement is inferred from this functional check.
