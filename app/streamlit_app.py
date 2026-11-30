@@ -174,8 +174,11 @@ def main():
         st.caption("No returned building match does not mean a parcel is vacant.")
         st.header("Construction Categories")
         if categories:
-            st.dataframe([{"Category": name, "Building records": count} for name, count in categories], hide_index=True)
-            st.vega_lite_chart(spec={"data": {"values": [{"Category": name, "Building records": count} for name, count in categories]}, "mark": "bar", "encoding": {"x": {"field": "Category", "type": "nominal"}, "y": {"field": "Building records", "type": "quantitative", "scale": {"zero": True, "domainMin": 0}}}})
+            category_data = [{"Category": name, "Building records": count} for name, count in categories]
+            st.dataframe(category_data, hide_index=True)
+            # Give each filter scope its own chart identity when the browser rerenders.
+            chart_key = f"construction_categories:{snapshot[0]}:{mode}:{code}"
+            st.vega_lite_chart(spec={"data": {"values": category_data}, "mark": "bar", "encoding": {"x": {"field": "Category", "type": "nominal"}, "y": {"field": "Building records", "type": "quantitative", "scale": {"zero": True, "domainMin": 0}}}}, key=chart_key)
             st.caption("Distinct source records are preserved even when building codes repeat.")
         else:
             st.info("These parcels have no returned building records; no construction categories are available.")

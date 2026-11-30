@@ -196,6 +196,45 @@ class AppTests(unittest.TestCase):
             at.selectbox[0].select(('missing', None)).run()
             self.assertFalse(at.exception)
 
+    def test_category_table_and_chart_follow_block_and_return(self):
+        # Filter-aware fixtures: these are test inputs, not a live database check.
+        block = '52001010300000150'
+        conn = connection()
+        original_execute = conn.execute.side_effect
+
+        def execute(sql, params=None):
+            result = original_execute(sql, params)
+            filtered = params is not None and len(params) == 5 and params[1] == 'code'
+            if 'SELECT DISTINCT' in sql:
+                result.fetchall.return_value = [(block,)]
+            elif 'GROUP BY p.parcel_id' in sql:
+                result.fetchall.return_value = [('test-parcel', 68 if filtered else 1218)]
+            elif 'GROUP BY b.construction_type' in sql:
+                result.fetchall.return_value = [('Conventional', 62 if filtered else 995), ('Non-conventional', 6 if filtered else 223)]
+            return result
+
+        conn.execute.side_effect = execute
+        with patch('dotenv.load_dotenv', return_value=False), patch.object(psycopg, 'connect') as connect, patch.object(app.st, 'vega_lite_chart', wraps=app.st.vega_lite_chart) as chart:
+            connect.return_value.__enter__.return_value = conn
+            at = AppTest.from_file(str(ROOT / 'app/streamlit_app.py'), default_timeout=10).run()
+            keys = []
+            for selection, counts in [(('all', None), (995, 223)), (('code', block), (62, 6)), (('all', None), (995, 223))]:
+                if keys:
+                    at.selectbox[0].select(selection).run()
+                self.assertFalse(at.exception)
+                expected = [{'Category': name, 'Building records': count} for name, count in zip(('Conventional', 'Non-conventional'), counts)]
+                table_rows = at.dataframe[1].value.to_dict('records')
+                chart_rows = chart.call_args.kwargs['spec']['data']['values']
+                self.assertEqual(table_rows, expected)
+                self.assertEqual(chart_rows, table_rows)
+                keys.append(chart.call_args.kwargs['key'])
+            self.assertNotEqual(keys[0], keys[1])
+            self.assertEqual(keys[0], keys[2])
+            self.assertEqual(keys[1], f'construction_categories:1:code:{block}')
+            grouped_calls = [c for c in conn.execute.call_args_list if 'GROUP BY' in c.args[0]]
+            self.assertEqual(len(grouped_calls), 4)  # Returning to All blocks reuses its cache.
+            self.assertTrue(any(c.args[1][1:] == ('code', 'code', 'code', block) for c in grouped_calls))
+
     def test_chart_zero_baseline_and_short_metric(self):
         with patch.object(app.st, 'vega_lite_chart', wraps=app.st.vega_lite_chart) as chart:
             at = self.run_ui(connection())
