@@ -1,0 +1,3 @@
+[client]
+# Show generic public errors; keep exception details out of the browser.
+showErrorDetails = "none"
