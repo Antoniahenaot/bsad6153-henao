@@ -342,3 +342,84 @@ This complete-file review follows her earlier excerpt-based review. She confirme
 - [ ] Remaining production configuration, browser/accessibility checks, and other app-verification limitations. Effective production exception suppression and keyboard accessibility remain unverified.
 
 This records her review of the files and reported evidence, not personal execution of Codex's tests or independent repetition of SQL checks. Full clean-start reproduction, reciprocal peer-review follow-up, final main deployment, and submission requirements remain pending as previously documented. No new automated tests, SQL checks, production error tests, or deployment verification were performed in this documentation step.
+
+
+## Isolated clean-start reproduction of milestone-4
+
+**Scope and evidence:** with Antonia's approval, Codex cloned remote `milestone-4` at **cfa3cdc2d1f32959e7cd7d09f802a836fcec98ab** into `/private/tmp/bsad6153-m4-clean-biXaMx5j/repo`, with a fresh sibling `.venv` using **Python 3.12.10**. Antonia approved the results. Captured test output carries the local date November 29, 2026. The tests were not repeated for this documentation update.
+
+No existing `.env` was copied or used. Test/application checks used `env -i` and a temporary HOME to avoid inherited credentials or home-directory Streamlit configuration. The existing project directory and database were not modified. Earlier statements that clean-start reproduction was unperformed are superseded only for this credential-free installation/offline/startup scope, not full database reproduction.
+
+### Setup and offline commands actually executed
+
+Preflight used `command -v python3.12`, `python3.12 --version`, and `git ls-remote https://github.com/Antoniahenaot/bsad6153-henao.git refs/heads/milestone-4` to confirm Python and the remote commit.
+
+```sh
+mktemp -d /private/tmp/bsad6153-m4-clean-XXXXXXXX
+cd /private/tmp/bsad6153-m4-clean-biXaMx5j
+git clone --branch milestone-4 --single-branch https://github.com/Antoniahenaot/bsad6153-henao.git repo
+/Library/Frameworks/Python.framework/Versions/3.12/bin/python3.12 -m venv .venv
+.venv/bin/python --version
+cd repo
+../.venv/bin/python -m pip install -r requirements.txt
+../.venv/bin/python -m pip check
+env -i HOME=/private/tmp/bsad6153-m4-clean-biXaMx5j PATH=/usr/bin:/bin PYTHONDONTWRITEBYTECODE=1 ../.venv/bin/python -B -m unittest discover -s tests -q
+```
+
+These commands document the completed test, not a request to rerun it. The generated temporary path is local evidence, not a portable prerequisite.
+
+| Check | Actual result |
+|---|---|
+| Clone and Python | Remote milestone-4 at cfa3cdc; fresh Python 3.12.10 environment. |
+| Dependencies | Requirements installed successfully, including Pillow 12.3.0 and Streamlit 1.66.0; pip check found no broken requirements. |
+| Complete offline suite | 31 passed: 21 app and 10 sync tests; 0 failures, 0 errors; 6.941 seconds. HTTP retry output was simulated. |
+| Credential-free app | No .env; AppTest completed without an uncaught exception and displayed the expected friendly message. |
+| Database attempts in credential-free check | Zero; psycopg.connect was patched to fail if called. |
+| Effective local exception setting | client.showErrorDetails = none. |
+| Local HTTP server | Health endpoint returned 200 OK; dedicated server stopped afterward. |
+| Repository status | Temporary clone and existing working tree clean immediately after execution. |
+
+### Credential-free UI verification command
+
+Executed from the clone using its fresh environment:
+
+```sh
+env -i HOME=/private/tmp/bsad6153-m4-clean-biXaMx5j PATH=/usr/bin:/bin PYTHONDONTWRITEBYTECODE=1 ../.venv/bin/python -B - <<'PY'
+from pathlib import Path
+from unittest.mock import patch
+from streamlit.testing.v1 import AppTest
+import streamlit.config as config
+import psycopg
+assert not Path('.env').exists()
+with patch.object(psycopg, 'connect', side_effect=AssertionError('Unexpected database connection')) as connection:
+    app = AppTest.from_file('app/streamlit_app.py', default_timeout=20).run()
+    assert not app.exception
+    expected = 'Data is unavailable: the read-only database connection is not configured.'
+    assert expected in [item.value for item in app.info]
+    connection.assert_not_called()
+print('No .env: verified')
+print('AppTest: passed; no uncaught exception')
+print('Friendly message:', expected)
+print('Database connection attempts: 0')
+print('Effective local showErrorDetails:', config.get_option('client.showErrorDetails'))
+PY
+```
+
+### Local server verification
+
+A temporary Python controller launched this command with the same cleared environment, selected an available localhost port, checked `http://127.0.0.1:53036/_stcore/health`, and terminated only the dedicated child process in a cleanup block:
+
+```sh
+/private/tmp/bsad6153-m4-clean-biXaMx5j/.venv/bin/python -B -m streamlit run app/streamlit_app.py --server.address 127.0.0.1 --server.port 53036 --server.headless true --browser.gatherUsageStats false
+```
+
+The HTTP health check returned **200 OK**, and the server stopped successfully. Initial sandbox restrictions blocked opening a local port; the separately authorized retry succeeded. This was not a Render deployment or a visual browser test. HTTP health alone does not prove the displayed message; the separate AppTest assertion above supplies that evidence.
+
+### Reproduction limitations
+
+- No Supabase connection, database recreation, live ingestion, migration, role/permission change, or production error test was performed.
+- This is not full empty-database or end-to-end scheduled-pipeline reproduction. Existing historical snapshot and sync-history dependencies remain.
+- Installation used a fresh virtual environment but partly reused pip's download cache. Direct dependencies are pinned; transitive dependencies are not completely locked.
+- Results apply to Python 3.12.10 on this Mac and the identified commit, not every platform or future dependency resolution.
+- Effective Render exception suppression, keyboard accessibility, reciprocal-review follow-up, final main deployment, and other pending submission requirements remain unchanged.
+- The temporary environment was retained for inspection. No test was repeated during this documentation update.
