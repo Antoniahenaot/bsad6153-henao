@@ -1,6 +1,6 @@
 # Milestone 4 Code Tour
 
-Line numbers refer to the local Milestone 4 application including the November 25 display corrections; the single-line replacements did not shift the referenced locations. They may move after future edits. Codex prepared this tour and performed the technical checks below with Antonia's approval. **Personal excerpt review recorded November 25, 2026:** Antonia reviewed the provided Code Tour, selected actual code excerpts, original/corrected configuration comparison, and reported test results. Checked items below record only her understanding of that supplied evidence. They do not claim independent inspection of every complete file, personal execution of tests, a live browser check, or verified Render behavior.
+Line references in sections 1–7 and the November 25/27 historical notes describe the earlier application version. The November 29 current-line map below supersedes those references after the static-chart replacement. Codex prepared this tour and performed the technical checks below with Antonia's approval. **Personal excerpt review recorded November 25, 2026:** Antonia reviewed the provided Code Tour, selected actual code excerpts, original/corrected configuration comparison, and reported test results. Checked items below record only her understanding of that supplied evidence. They do not claim independent inspection of every complete file, personal execution of tests, a live browser check, or verified Render behavior.
 
 ## Purpose and file map
 
@@ -155,3 +155,37 @@ Current app line **171** uses the shorter fourth metric label **No building matc
 ## November 27 personal browser follow-up
 
 Antonia reported verifying all three corrections on the public milestone-4 pilot at approximately 04:52 EST (09:52 UTC). All six unfiltered counts remained correct, attribution/licensing remained visible, and the banner showed the November 27 07:49 UTC sync check at approximately two hours old. This is her browser evidence, not Codex executing a browser or database test in this step. It does not complete full-file inspection, broader viewport/error/configuration verification, or final main deployment. See app_verification.md for the exact reported values.
+
+
+## November 29 static PNG correction and current code locations
+
+The initial snapshot/block-specific chart-key correction (`2521ca4`) was insufficient: Antonia still observed a filtered table paired with apparently unfiltered bars after deployment. The original frontend cause remains unconfirmed. Codex replaced the interactive chart with a server-rendered Pillow PNG (`a94a9fa`), using the same filtered `category_data` list as the table. No SQL, cache policy, database privileges, or deployment settings changed. Interactive hover is lost; exact counts are drawn above the bars.
+
+Current locations in `app/streamlit_app.py`:
+
+| Feature | Lines |
+|---|---|
+| Static PNG renderer: zero baseline, scaled bars, labels, in-memory bytes | 21–45 |
+| Freshness configuration | 48–54 |
+| Read-only app_reader connection and timeouts | 57–70 |
+| Original snapshot, block choices, latest successful GitHub check | 73–97 |
+| Shared parameterized SQL and consistency check | 100–131 |
+| Freshness banner | 134–153 |
+| Attribution and limitations | 156–164 |
+| Dotenv loading and page setup | 167–178 |
+| Snapshot handling and shared block selector | 180–196 |
+| Coverage metrics and parcel table | 197–203 |
+| Shared category dataset, table, and static image | 204–211 |
+| Friendly handled errors | 212–215 |
+
+`requirements.txt` line 7 pins Pillow 12.3.0; Render's existing requirements-file installation remains unchanged. The earlier Vega-Lite scale discussion is historical: the current PNG renderer draws its baseline at zero directly.
+
+**Actual verification:** Codex's complete offline suite passed **31 tests** (21 app and 10 sync), including the filter-aware table/image sequence, valid PNGs, numerical/category labels, bar heights, and zero baseline. Whitespace checks passed. Antonia personally verified the deployed chart in Safari on November 29 between **19:39–19:40 Colombia time** (**November 30, 00:39–00:40 UTC**): All blocks 995/223 → block 52001010300000150 62/6 → All blocks 995/223. Table and chart agreed, with correct labels, heights, and zero-based axis. This resolves the reported display issue in that test, not every possible frontend scenario.
+
+**Personal verification scope**
+
+- [x] Antonia personally verified the listed deployed Safari interactions and chart appearance.
+- [ ] Personal review of the new static-renderer source excerpts or complete updated files; not established by the browser test.
+- [ ] Broader browser/accessibility/configuration testing and final main-branch deployment remain pending.
+
+All other personal-review limits and unrelated requirements remain unchanged. No new database test was performed for this documentation update.

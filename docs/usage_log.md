@@ -29,3 +29,22 @@ The original business decision concerns machinery maintenance in Manizales. The 
 - For future real uses, start a timer before the task, stop at the actual decision, and immediately record the duration and other required fields. Do not backfill these sessions with invented times or ratings.
 
 **Notes on anything that went wrong, or that I did not trust:** The chart-baseline issue and its correction are documented above. No additional problem or trust assessment was supplied for these sessions.
+
+
+## November 29 actual-use finding and verified chart improvement
+
+**Evidence source:** Antonia reported a discrepancy during real website use on November 29, 2026: after selecting block 52001010300000150, the table showed **62 conventional and 6 non-conventional** building records, while the chart appeared to retain the overall **995 and 223** values. She observed it repeatedly in Safari. This is additional actual-use feedback; it does not replace the two earlier dated sessions or supply their missing measurements.
+
+Codex implemented an approved shared-dataset/chart-key correction (`2521ca4`), but Antonia reported the discrepancy persisted after deployment. That correction was insufficient. The exact original frontend cause remains unconfirmed. The approved replacement (`a94a9fa`) generates a static PNG directly from the same filtered rows as the table. Its complete offline suite passed **31 tests**. The chart no longer offers interactive hover; the exact counts are printed above each bar.
+
+Antonia personally checked the deployed replacement in Safari on **November 29, 19:39–19:40 Colombia time (UTC−05:00)**, equivalent to **November 30, 00:39–00:40 UTC**:
+
+| Check | Actual observation | Usefulness |
+|---|---|---|
+| All blocks | Table and chart both showed 995 conventional and 223 non-conventional records. | Consistent overall category comparison. |
+| Select block 52001010300000150 | Both showed 62 and 6; labels, bar heights, and zero-based axis updated correctly. | The chart now accurately represented the selected block in this test. |
+| Return to All blocks | Both returned to 995 and 223. | Confirmed that the display also returned to the overall scope. |
+
+This is an improvement identified during real use and subsequently verified by Antonia. It resolves the discrepancy observed in this specific test, without establishing a browser-specific root cause or comprehensive cross-browser correctness. SQL, caching, read-only access, and data limitations were preserved.
+
+The reported clock window is **not a measured task duration**. Exact task time and confidence rating for this additional observation were not supplied here and remain unavailable. No speed, accuracy percentage, or machinery-maintenance time savings are inferred. The existing missing-measurement requirements and unrelated pending submission items remain unchanged.

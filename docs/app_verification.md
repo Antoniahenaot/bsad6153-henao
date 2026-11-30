@@ -1,6 +1,6 @@
 # Milestone 4 App Verification
 
-**Current status, November 27, 2026:** the milestone-4 pilot automatically deployed commit `b12f9da`; Antonia personally verified the corrected website in Safari at approximately 04:52 EST (09:52 UTC). See the dated evidence below. Earlier no-deployment/local-only statements are historical. Final main-branch deployment remains pending.
+**Historical status, November 27, 2026:** the milestone-4 pilot automatically deployed commit `b12f9da`; Antonia personally verified the corrected website in Safari at approximately 04:52 EST (09:52 UTC). See the dated evidence below. Earlier no-deployment/local-only statements are historical. Final main-branch deployment remains pending.
 
 ## Scope and status
 
@@ -278,3 +278,29 @@ This checklist supersedes pending statements in earlier dated sections without c
 - [ ] Milestone 4 screencast link and remaining Canvas submission requirements, including any applicable domain requirement not verified in this review.
 
 The national licensing-portal discrepancy remains unexplained. The exact publisher's CC BY-SA 4.0 statement and approved data/output scope remain documented. Earlier live measurements and user responses are preserved; no new SQL or usage measurements were generated while reconciling these checklists.
+
+
+## Static PNG chart: successful Safari verification — November 29, 2026
+
+**Current chart status:** Antonia personally verified the deployed static PNG chart on the public `milestone-4` pilot between **19:39 and 19:40 Colombia time (UTC−05:00)** on November 29, equivalent to **00:39–00:40 UTC on November 30**. These are Antonia's reported browser observations, not new SQL measurements or an independent Codex browser test. The static-chart implementation was committed as `a94a9fa580301cc4245a84d7c76c5c01e3f9ce71`.
+
+| Selection, in order | Table: conventional / non-conventional | Chart: conventional / non-conventional | Result |
+|---|---|---|---|
+| All blocks | 995 / 223 | 995 / 223 | Passed |
+| Block 52001010300000150 | 62 / 6 | 62 / 6 | Passed |
+| Return to All blocks | 995 / 223 | 995 / 223 | Passed |
+
+Antonia confirmed that numerical labels, bar heights, and the zero-based axis updated correctly throughout this sequence. The static PNG replacement resolved the discrepancy she observed in this browser test; this does not establish correct behavior in every browser, viewport, or error scenario.
+
+### Actual-use finding, attempted correction, and replacement
+
+During real website use on November 29, Antonia repeatedly observed the filtered table showing 62 and 6 while the interactive chart appeared to retain 995 and 223. The first correction, commit `2521ca4`, shared the category dataset and assigned a snapshot/block-specific chart key. Antonia reported the discrepancy persisted after that version was live, so the chart-key correction was insufficient. The exact original frontend cause remains unconfirmed; no Safari-specific root cause has been established.
+
+The replacement generates a PNG in memory with Pillow directly from the same filtered category rows used by the table, then displays it with `st.image`. It preserves SQL, the 600-second data cache, read-only access, category labels, numerical counts, and a zero baseline. `requirements.txt` explicitly pins Pillow 12.3.0. **Interactive hover functionality is no longer available**; counts appear above each bar and in the table.
+
+Before committing the replacement, Codex ran the complete offline suite: **31 passed, 0 failures, 0 errors** (21 app tests and 10 sync tests). Filter-aware fixtures verify 995/223 → 62/6 → 995/223, table/image agreement, valid PNG output, distinct filtered image bytes, restoration of the original image, numerical/category labels, bar heights, and a zero baseline. Database connections and network requests were mocked or blocked. These are offline fixtures, not additional live data measurements. Whitespace checks passed. The tests were not rerun during this documentation-only update.
+
+- [x] Antonia personally verified the static chart's three-step filter sequence and presentation in Safari.
+- [ ] Broader browser/accessibility/error/configuration checks, complete-file review, full clean-start reproduction, final main deployment, and unrelated submission requirements remain unchanged.
+
+Earlier dated SQL results, browser observations, test counts, licensing limitations, and unrelated pending checklist items remain historical evidence. See [usage_log.md](usage_log.md) for the actual-use improvement and missing timing/confidence evidence; this functional check does not establish machinery-maintenance time savings.
