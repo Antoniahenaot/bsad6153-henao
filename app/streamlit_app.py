@@ -2,18 +2,47 @@
 import logging
 import math
 import os
+from io import BytesIO
 from contextlib import contextmanager
 from datetime import datetime, timezone
 
 import psycopg
 import streamlit as st
 from dotenv import load_dotenv
+from PIL import Image, ImageDraw, ImageFont
 
 ORIGINAL_RUN = "20261109T062536Z-9fp_q80e"
 CACHE_SECONDS = 600
 DEFAULT_FRESHNESS_HOURS = 24
 ALL_BLOCKS = "all"
 MISSING_BLOCK = "missing"
+
+
+def category_chart_png(category_data):
+    """Render the table's filtered rows directly to an in-memory static chart."""
+    image = Image.new("RGB", (900, 440), "white")
+    draw = ImageDraw.Draw(image)
+    font = ImageFont.load_default(size=20)
+    left, right, top, bottom = 100, 870, 55, 350
+    maximum = max((row["Building records"] for row in category_data), default=0)
+    ceiling = max(1, math.ceil(maximum * 1.15))
+    draw.text((left, 15), "Building records", fill="#31333f", font=font)
+    for tick in range(5):
+        value = ceiling * tick / 4
+        y = bottom - (bottom - top) * tick / 4
+        draw.line((left, y, right, y), fill="#e6e9ef")
+        draw.text((left - 12, y), f"{value:g}", anchor="rm", fill="#31333f", font=font)
+    draw.line((left, top, left, bottom, right, bottom), fill="#31333f", width=2)
+    step = (right - left) / max(1, len(category_data))
+    for index, row in enumerate(category_data):
+        center = left + step * (index + 0.5)
+        y = bottom - (bottom - top) * row["Building records"] / ceiling
+        draw.rectangle((center - step * 0.25, y, center + step * 0.25, bottom), fill="#0068c9")
+        draw.text((center, y - 10), str(row["Building records"]), anchor="mb", fill="#31333f", font=font)
+        draw.text((center, bottom + 22), str(row["Category"]), anchor="mt", fill="#31333f", font=font)
+    output = BytesIO()
+    image.save(output, format="PNG")
+    return output.getvalue()
 
 
 def freshness_hours():
@@ -176,9 +205,7 @@ def main():
         if categories:
             category_data = [{"Category": name, "Building records": count} for name, count in categories]
             st.dataframe(category_data, hide_index=True)
-            # Give each filter scope its own chart identity when the browser rerenders.
-            chart_key = f"construction_categories:{snapshot[0]}:{mode}:{code}"
-            st.vega_lite_chart(spec={"data": {"values": category_data}, "mark": "bar", "encoding": {"x": {"field": "Category", "type": "nominal"}, "y": {"field": "Building records", "type": "quantitative", "scale": {"zero": True, "domainMin": 0}}}}, key=chart_key)
+            st.image(category_chart_png(category_data), width="stretch")
             st.caption("Distinct source records are preserved even when building codes repeat.")
         else:
             st.info("These parcels have no returned building records; no construction categories are available.")

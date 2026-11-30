@@ -1,6 +1,9 @@
 """Offline app tests: all connection attempts blocked or replaced with mocks."""
 import importlib.util
 import os
+from io import BytesIO
+
+from PIL import Image
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 import unittest
@@ -214,36 +217,56 @@ class AppTests(unittest.TestCase):
             return result
 
         conn.execute.side_effect = execute
-        with patch('dotenv.load_dotenv', return_value=False), patch.object(psycopg, 'connect') as connect, patch.object(app.st, 'vega_lite_chart', wraps=app.st.vega_lite_chart) as chart:
+        with patch('dotenv.load_dotenv', return_value=False), patch.object(psycopg, 'connect') as connect, patch.object(app.st, 'image', wraps=app.st.image) as chart:
             connect.return_value.__enter__.return_value = conn
             at = AppTest.from_file(str(ROOT / 'app/streamlit_app.py'), default_timeout=10).run()
-            keys = []
+            images = []
             for selection, counts in [(('all', None), (995, 223)), (('code', block), (62, 6)), (('all', None), (995, 223))]:
-                if keys:
+                if images:
                     at.selectbox[0].select(selection).run()
                 self.assertFalse(at.exception)
                 expected = [{'Category': name, 'Building records': count} for name, count in zip(('Conventional', 'Non-conventional'), counts)]
                 table_rows = at.dataframe[1].value.to_dict('records')
-                chart_rows = chart.call_args.kwargs['spec']['data']['values']
                 self.assertEqual(table_rows, expected)
-                self.assertEqual(chart_rows, table_rows)
-                keys.append(chart.call_args.kwargs['key'])
-            self.assertNotEqual(keys[0], keys[1])
-            self.assertEqual(keys[0], keys[2])
-            self.assertEqual(keys[1], f'construction_categories:1:code:{block}')
+                png = chart.call_args.args[0]
+                self.assertEqual(png, app.category_chart_png(table_rows))
+                with Image.open(BytesIO(png)) as rendered:
+                    self.assertEqual(rendered.format, 'PNG')
+                    rendered.verify()
+                images.append(png)
+            self.assertNotEqual(images[0], images[1])
+            self.assertEqual(images[0], images[2])
             grouped_calls = [c for c in conn.execute.call_args_list if 'GROUP BY' in c.args[0]]
             self.assertEqual(len(grouped_calls), 4)  # Returning to All blocks reuses its cache.
             self.assertTrue(any(c.args[1][1:] == ('code', 'code', 'code', block) for c in grouped_calls))
 
     def test_chart_zero_baseline_and_short_metric(self):
-        with patch.object(app.st, 'vega_lite_chart', wraps=app.st.vega_lite_chart) as chart:
+        with patch.object(app.st, 'image', wraps=app.st.image) as chart:
             at = self.run_ui(connection())
             self.assertFalse(at.exception)
-            spec = chart.call_args.kwargs['spec']
-            self.assertEqual(spec['encoding']['y']['scale'], {'zero': True, 'domainMin': 0})
+            self.assertTrue(chart.call_args.args[0].startswith(b'\x89PNG\r\n\x1a\n'))
             self.assertEqual(at.metric[3].label, 'No building match')
             self.assertIn('vacancy is unknown', at.metric[3].help)
             self.assertFalse(any('Public deployment still requires separate approval' in item.value for item in at.caption))
+
+    def test_static_chart_draws_counts_labels_and_zero_baseline(self):
+        rows = [{'Category': 'Conventional', 'Building records': 62}, {'Category': 'Non-conventional', 'Building records': 6}]
+        real_draw = app.ImageDraw.Draw
+        with patch.object(app.ImageDraw, 'Draw', wraps=real_draw) as factory:
+            # Keep actual PNG rendering while recording the drawing operations.
+            drawing = real_draw(Image.new('RGB', (900, 440)))
+            with patch.object(drawing, 'text', wraps=drawing.text) as text, patch.object(drawing, 'rectangle', wraps=drawing.rectangle) as bars, patch.object(drawing, 'line', wraps=drawing.line) as lines:
+                factory.return_value = drawing
+                app.category_chart_png(rows)
+                labels = [call.args[1] for call in text.call_args_list]
+                for label in ('0', '62', '6', 'Conventional', 'Non-conventional'):
+                    self.assertIn(label, labels)
+                rectangles = [call.args[0] for call in bars.call_args_list]
+                self.assertEqual(len(rectangles), 2)
+                for rectangle, count in zip(rectangles, (62, 6)):
+                    self.assertEqual(rectangle[3], 350)
+                    self.assertAlmostEqual(350 - rectangle[1], 295 * count / 72)
+                self.assertTrue(any(call.args[0] == (100, 55, 100, 350, 870, 350) for call in lines.call_args_list))
 
     def test_ui_connection_error_hides_details(self):
         at = self.run_ui(failure=psycopg.OperationalError('PRIVATE-CONNECTION-DETAIL'))
