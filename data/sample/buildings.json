@@ -1,0 +1,450 @@
+{
+  "objectIdFieldName": "OBJECTID",
+  "uniqueIdField": {
+    "name": "OBJECTID",
+    "isSystemMaintained": true
+  },
+  "globalIdFieldName": "GLOBALID",
+  "geometryProperties": {
+    "shapeAreaFieldName": "Shape__Area",
+    "shapeLengthFieldName": "Shape__Length",
+    "units": "esriMeters"
+  },
+  "geometryType": "esriGeometryPolygon",
+  "spatialReference": {
+    "wkid": 102100,
+    "latestWkid": 3857
+  },
+  "fields": [
+    {
+      "name": "OBJECTID",
+      "type": "esriFieldTypeOID",
+      "alias": "OBJECTID",
+      "sqlType": "sqlTypeOther",
+      "domain": null,
+      "defaultValue": null
+    },
+    {
+      "name": "CODIGO",
+      "type": "esriFieldTypeString",
+      "alias": "Codigo",
+      "sqlType": "sqlTypeOther",
+      "length": 30,
+      "domain": null,
+      "defaultValue": null,
+      "required": true
+    },
+    {
+      "name": "TERRENO_CODIGO",
+      "type": "esriFieldTypeString",
+      "alias": "Terreno_Codigo",
+      "sqlType": "sqlTypeOther",
+      "length": 30,
+      "domain": null,
+      "defaultValue": null
+    },
+    {
+      "name": "TIPO_CONSTRUCCION",
+      "type": "esriFieldTypeString",
+      "alias": "Tipo_Construccion",
+      "sqlType": "sqlTypeOther",
+      "length": 20,
+      "domain": {
+        "type": "codedValue",
+        "name": "domTipoConstruccion",
+        "mergePolicy": "esriMPTDefaultValue",
+        "splitPolicy": "esriSPTDefaultValue",
+        "description": "Tipos de Construccion",
+        "codedValues": [
+          {
+            "name": "Convencional",
+            "code": "CONVENCIONAL"
+          },
+          {
+            "name": "No Convencional",
+            "code": "NO CONVENCIONAL"
+          }
+        ]
+      },
+      "defaultValue": "CONVENCIONAL",
+      "required": true
+    },
+    {
+      "name": "codigo_municipio",
+      "type": "esriFieldTypeString",
+      "alias": "codigo_municipio",
+      "sqlType": "sqlTypeOther",
+      "length": 5,
+      "domain": null,
+      "defaultValue": null
+    },
+    {
+      "name": "Shape__Area",
+      "type": "esriFieldTypeDouble",
+      "alias": "Shape__Area",
+      "sqlType": "sqlTypeDouble",
+      "domain": null,
+      "defaultValue": null
+    },
+    {
+      "name": "Shape__Length",
+      "type": "esriFieldTypeDouble",
+      "alias": "Shape__Length",
+      "sqlType": "sqlTypeDouble",
+      "domain": null,
+      "defaultValue": null
+    }
+  ],
+  "features": [
+    {
+      "attributes": {
+        "OBJECTID": 5376412,
+        "CODIGO": "520010103000000230006000000000",
+        "TERRENO_CODIGO": "520010103000000230006000000000",
+        "TIPO_CONSTRUCCION": "NO CONVENCIONAL",
+        "codigo_municipio": "52001",
+        "Shape__Area": 12.386962890625,
+        "Shape__Length": 14.253174553018443
+      },
+      "geometry": {
+        "rings": [
+          [
+            [
+              -8603583.96317994,
+              135197.104516912
+            ],
+            [
+              -8603583.05634723,
+              135196.478136856
+            ],
+            [
+              -8603585.37389493,
+              135193.071891749
+            ],
+            [
+              -8603587.8482789,
+              135194.779977427
+            ],
+            [
+              -8603585.53048712,
+              135198.186284041
+            ],
+            [
+              -8603583.96317994,
+              135197.104516912
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "attributes": {
+        "OBJECTID": 5376866,
+        "CODIGO": "520010103000000270022000000000",
+        "TERRENO_CODIGO": "520010103000000270022000000000",
+        "TIPO_CONSTRUCCION": "CONVENCIONAL",
+        "codigo_municipio": "52001",
+        "Shape__Area": 80.1580810546875,
+        "Shape__Length": 39.24866594805199
+      },
+      "geometry": {
+        "rings": [
+          [
+            [
+              -8603758.91865608,
+              135068.841767656
+            ],
+            [
+              -8603755.16706286,
+              135065.216051874
+            ],
+            [
+              -8603751.56004713,
+              135061.729912975
+            ],
+            [
+              -8603751.13663735,
+              135061.301829983
+            ],
+            [
+              -8603752.96914314,
+              135059.329387705
+            ],
+            [
+              -8603753.51198349,
+              135058.745094178
+            ],
+            [
+              -8603755.85034924,
+              135056.228065358
+            ],
+            [
+              -8603756.27375724,
+              135056.656150126
+            ],
+            [
+              -8603757.78306545,
+              135058.183632212
+            ],
+            [
+              -8603760.78762422,
+              135061.224480964
+            ],
+            [
+              -8603763.39700889,
+              135063.865478717
+            ],
+            [
+              -8603761.13953883,
+              135066.371526771
+            ],
+            [
+              -8603762.24055672,
+              135067.393247272
+            ],
+            [
+              -8603762.61134618,
+              135067.731054789
+            ],
+            [
+              -8603760.36172475,
+              135070.236373616
+            ],
+            [
+              -8603760.00079653,
+              135069.887596739
+            ],
+            [
+              -8603759.5431522,
+              135069.445302092
+            ],
+            [
+              -8603758.91865608,
+              135068.841767656
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "attributes": {
+        "OBJECTID": 5377040,
+        "CODIGO": "520010103000000230006000000000",
+        "TERRENO_CODIGO": "520010103000000230006000000000",
+        "TIPO_CONSTRUCCION": "CONVENCIONAL",
+        "codigo_municipio": "52001",
+        "Shape__Area": 161.6781005859375,
+        "Shape__Length": 63.47725913770658
+      },
+      "geometry": {
+        "rings": [
+          [
+            [
+              -8603585.53048712,
+              135198.186284041
+            ],
+            [
+              -8603587.8482789,
+              135194.779977427
+            ],
+            [
+              -8603585.37389493,
+              135193.071891749
+            ],
+            [
+              -8603583.05634723,
+              135196.478136856
+            ],
+            [
+              -8603581.90132552,
+              135195.681194095
+            ],
+            [
+              -8603577.53064823,
+              135192.663924248
+            ],
+            [
+              -8603582.30353971,
+              135186.060475525
+            ],
+            [
+              -8603584.81868723,
+              135187.706726709
+            ],
+            [
+              -8603586.88512586,
+              135184.860617008
+            ],
+            [
+              -8603587.68156382,
+              135185.382077387
+            ],
+            [
+              -8603590.86664441,
+              135187.468595015
+            ],
+            [
+              -8603597.78188152,
+              135191.997813927
+            ],
+            [
+              -8603593.84244923,
+              135197.455664439
+            ],
+            [
+              -8603593.26496887,
+              135197.057070149
+            ],
+            [
+              -8603591.28396312,
+              135199.785350177
+            ],
+            [
+              -8603589.88558628,
+              135199.848861538
+            ],
+            [
+              -8603589.24191058,
+              135200.747736478
+            ],
+            [
+              -8603585.53048712,
+              135198.186284041
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "attributes": {
+        "OBJECTID": 5377134,
+        "CODIGO": "520010103000002250018000000000",
+        "TERRENO_CODIGO": "520010103000002250018000000000",
+        "TIPO_CONSTRUCCION": "CONVENCIONAL",
+        "codigo_municipio": "52001",
+        "Shape__Area": 92.62255859375,
+        "Shape__Length": 42.537584096505256
+      },
+      "geometry": {
+        "rings": [
+          [
+            [
+              -8604083.43247391,
+              134865.764252336
+            ],
+            [
+              -8604088.17000877,
+              134862.952155636
+            ],
+            [
+              -8604089.94873571,
+              134866.219369214
+            ],
+            [
+              -8604095.05303132,
+              134863.66523617
+            ],
+            [
+              -8604098.1265487,
+              134869.317953297
+            ],
+            [
+              -8604092.27483226,
+              134872.373775409
+            ],
+            [
+              -8604088.18695436,
+              134874.508394501
+            ],
+            [
+              -8604083.43247391,
+              134865.764252336
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "attributes": {
+        "OBJECTID": 5377904,
+        "CODIGO": "520010103000002250018000000000",
+        "TERRENO_CODIGO": "520010103000002250018000000000",
+        "TIPO_CONSTRUCCION": "CONVENCIONAL",
+        "codigo_municipio": "52001",
+        "Shape__Area": 27.8192138671875,
+        "Shape__Length": 21.962201871977847
+      },
+      "geometry": {
+        "rings": [
+          [
+            [
+              -8604088.17000877,
+              134862.952155636
+            ],
+            [
+              -8604094.19972607,
+              134859.373816279
+            ],
+            [
+              -8604096.21639379,
+              134863.083144856
+            ],
+            [
+              -8604095.05303132,
+              134863.66523617
+            ],
+            [
+              -8604089.94873571,
+              134866.219369214
+            ],
+            [
+              -8604088.17000877,
+              134862.952155636
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "attributes": {
+        "OBJECTID": 5378457,
+        "CODIGO": "520010103000000230006000000000",
+        "TERRENO_CODIGO": "520010103000000230006000000000",
+        "TIPO_CONSTRUCCION": "NO CONVENCIONAL",
+        "codigo_municipio": "52001",
+        "Shape__Area": 19.1070556640625,
+        "Shape__Length": 20.945118785390754
+      },
+      "geometry": {
+        "rings": [
+          [
+            [
+              -8603575.63374465,
+              135191.354186951
+            ],
+            [
+              -8603579.626388,
+              135185.687477447
+            ],
+            [
+              -8603580.29203195,
+              135184.742872201
+            ],
+            [
+              -8603582.30353971,
+              135186.060475525
+            ],
+            [
+              -8603577.53064823,
+              135192.663924248
+            ],
+            [
+              -8603575.63374465,
+              135191.354186951
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

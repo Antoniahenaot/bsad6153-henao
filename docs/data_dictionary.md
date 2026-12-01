@@ -112,7 +112,43 @@ Sources: [IGAC release metadata](https://metadatos.icde.gov.co/geonetwork/srv/ap
 
 ## Ethical use and attribution
 
-Credit IGAC and record the release date when using the data. The exact license for public display of the hosted layers still needs confirmation. IGAC's detailed release metadata lists **CC BY-SA 4.0**, while Colombia's national open-data portal lists **CC BY 4.0**. Both licenses require attribution, and ShareAlike adds conditions when sharing adapted data. Confirm which terms apply to the exact layers before publishing a map or a data sample.
+**Licensing evidence updated November 30, 2026:** the exact publisher item for
+the source used by this project explicitly states **CC BY-SA 4.0**. This
+reconfirms the item statement documented during the November 25 Milestone 4
+licensing review; it is not evidence of a pre-download verification on November 9.
+
+The [IGAC service directory](https://services2.arcgis.com/RVvWzU3lgJISqdke/ArcGIS/rest/services/CATASTRO_PUBLICO_31082026/FeatureServer)
+identifies service item `a55304e6ce4a47fb97f988ac321f1440`, credits IGAC, and
+describes the August 31, 2026 cutoff. The
+[publisher item's metadata](https://www.arcgis.com/sharing/rest/content/items/a55304e6ce4a47fb97f988ac321f1440?f=pjson)
+links back to that ingestion endpoint and its `licenseInfo` explicitly names
+Creative Commons Attribution–ShareAlike 4.0 International. The corresponding
+[IGAC release catalogue](https://metadatos.icde.gov.co/geonetwork/srv/api/records/0eaaf959-4229-43f9-8e9d-970a9daf43ed?language=all)
+was documented as corroborating evidence in the November 25 review. This
+finding concerns the exact service, including urban land layer 7 and urban
+building layer 3; it does not rely on public accessibility alone.
+
+The project follows these terms for IGAC source material and project
+data-derived presentations/adaptations. Credit **Instituto Geográfico Agustín
+Codazzi (IGAC)**, identify the release and source layers, link the source and
+[CC BY-SA 4.0 license](https://creativecommons.org/licenses/by-sa/4.0/), retain
+applicable notices, and identify changes: selection of a limited Pasto sample,
+parcel–building matching, filtering, counts, and charts. Share adaptations
+under the applicable ShareAlike terms and do not imply IGAC endorsement.
+The [legal terms](https://creativecommons.org/licenses/by-sa/4.0/legalcode.en)
+govern reuse. This notice does not automatically license independent application
+source code, dependencies, unrelated documentation, or private business records.
+
+The previously reported **CC BY 4.0** label on Colombia's national open-data
+listing remains an unexplained discrepancy. Its reason has not been verified;
+no claim is made that either portal was corrected or that the licenses are
+equivalent. The project follows the directly linked publisher item's explicit
+CC BY-SA 4.0 statement rather than silently substituting CC BY-only terms.
+The licensing documentation check did not itself authorize sample publication.
+Antonia subsequently approved publication of the reviewed three-parcel and
+six-building sample with attribution and privacy notices. Those sample files
+are committed on `milestone-1-docs-followup` and included in open follow-up PR #7;
+this does not claim that the PR has merged into `main`.
 
 Use the shapes as reference information for planning. Label the source and release date so readers know the map reflects a particular snapshot. Keep worker information, private job details, and equipment assignments separate from the public map.
 
