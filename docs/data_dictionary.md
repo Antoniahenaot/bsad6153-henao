@@ -144,7 +144,11 @@ listing remains an unexplained discrepancy. Its reason has not been verified;
 no claim is made that either portal was corrected or that the licenses are
 equivalent. The project follows the directly linked publisher item's explicit
 CC BY-SA 4.0 statement rather than silently substituting CC BY-only terms.
-No new sample publication is authorized by this documentation update.
+The licensing documentation check did not itself authorize sample publication.
+Antonia subsequently approved publication of the reviewed three-parcel and
+six-building sample with attribution and privacy notices. Those sample files
+are committed on `milestone-1-docs-followup` and included in open follow-up PR #7;
+this does not claim that the PR has merged into `main`.
 
 Use the shapes as reference information for planning. Label the source and release date so readers know the map reflects a particular snapshot. Keep worker information, private job details, and equipment assignments separate from the public map.
 

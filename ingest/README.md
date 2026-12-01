@@ -16,8 +16,11 @@ the scheduled job must not run migrations or use owner credentials.
 
 **Verified November 30, 2026:** this is a later documentation check, not a
 claim that these sources were verified before the original November 9 download.
-Only public documentation and service/layer metadata were inspected; no feature
-records were queried, and ingestion was not rerun.
+During that documentation check, only public documentation and service/layer
+metadata were inspected; no feature records were queried and ingestion was not
+rerun as part of that check. A separate, subsequently approved November 30
+clean-start ingestion is documented in
+[the execution evidence](../docs/milestone_1_clean_start.md).
 
 ### Authentication and exact source
 

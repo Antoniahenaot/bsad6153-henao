@@ -19,7 +19,7 @@
 
 The temporary clone's `ingest/fetch.py` was compared with the reviewed follow-up worktree using `cmp`; the files matched. The five documentation/sample changes approved on `milestone-1-docs-followup` were not yet committed and were not part of the tested remote commit. They do not change the ingestion script.
 
-**Separate historical runs:** the original Milestone 1 download is `20261109T062536Z-9fp_q80e`, started November 9, 2026, at 06:25:36.002791 UTC. This November 30 execution created a different run directory and did not overwrite or relabel that evidence. Both use the August 31, 2026 source release. Matching counts do not prove every feature is unchanged or that property conditions are current. The separately approved small sample remains selected from the original November 9 run, not this new execution; it is not yet committed in this follow-up branch.
+**Separate historical runs:** the original Milestone 1 download is `20261109T062536Z-9fp_q80e`, started November 9, 2026, at 06:25:36.002791 UTC. This November 30 execution created a different run directory and did not overwrite or relabel that evidence. Both use the August 31, 2026 source release. Matching counts do not prove every feature is unchanged or that property conditions are current. The separately approved small sample remains selected from the original November 9 run, not this new execution. It was subsequently committed with this evidence document on `milestone-1-docs-followup` in commit `7aef845` and included in follow-up PR #7; the PR has not merged into `main`.
 
 ## Isolation and setup commands
 
@@ -181,7 +181,7 @@ Raw JSON and completion summary saved in <temporary-clone>/data/raw/2026-08-31/2
 
 ## Evidence retention and limitations
 
-- This Markdown preserves the execution identity, timing, commands, complete sanitized script output, and validation report permanently once committed. It is currently a local documentation draft; no commit or push is claimed here.
+- This Markdown preserves the execution identity, timing, commands, complete sanitized script output, and validation report in version control. It was initially prepared as a local draft, then approved, committed as `7aef845`, and pushed in follow-up PR #7. That PR remains open; no merge is claimed.
 - Full temporary evidence remains in `/private/tmp/bsad6153-m1-clean-Dbq4SZac`: `install.log`, `fetch.log`, `execution.json`, `verification.json`, and ignored raw responses under the clone. Temporary storage is not durable; no reliance on its indefinite availability is claimed.
 - Large raw downloads and credentials are not copied into this documentation branch. Only the separately approved three-parcel/six-building sample is intended for version control.
 - No Supabase connection, database record or permission change, deployment change, or modification to existing raw data was performed. Milestone 4 and the five approved follow-up changes were preserved.
