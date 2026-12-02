@@ -440,3 +440,21 @@ Antonia approved separating freshness retrieval, adding controlled expiry/recove
 No live database comparison, production failure simulation, or browser check of the new behavior occurred. Prior 31-test clean-start and browser evidence remain historical at their recorded commits. Effective production exception suppression, keyboard accessibility, phone readability, and empty-database/live-pipeline reproduction remain unverified. Prior complete-file personal review is preserved without claiming a new review of subsequent changes.
 
 **Revised assignment requirements:** Antonia reports that deployment from any branch and the free Render URL are sufficient, a custom domain is optional, and Student Developer Pack enrollment is not required. Earlier checklist items treating main-branch deployment as mandatory are superseded for that requirement only. Other incomplete requirements remain unchanged.
+
+
+## Desktop Safari verification — December 2, 2026
+
+Antonia personally verified the deployed website between **15:10 and 15:20 Colombia time (20:10–20:20 UTC)**. Codex records her reported observations; this was not an independent Codex browser inspection or a new SQL measurement. Render previously reported implementation commit `0bcedc5` Live; the browser does not expose a build identifier.
+
+| Selection | Parcels | Building records | Matched parcels | Unmatched parcels | Conventional | Non-conventional |
+|---|---:|---:|---:|---:|---:|---:|
+| Block 52001010300000150 | 35 | 68 | 27 | 8 | 62 | 6 |
+| All blocks | 500 | 1,218 | 422 | 78 | 995 | 223 |
+
+The chart and table agreed after changing the filter. The freshness banner displayed **December 2, 03:12 UTC**, an age of **17 hours**, and green status. That age is consistent with the reported observation window and below the 24-hour operational threshold. It describes a successful sync check, not current IGAC source conditions; the source release remains August 31, 2026. Unmatched parcels are not evidence of vacancy.
+
+This verifies normal desktop use only. Freshness-query failure and cache expiry/recovery remain supported by offline tests, not induced production failures. Mobile-device readability, keyboard accessibility, and effective production exception suppression remain unverified.
+
+The About caption was corrected locally to state that deployment from any branch is accepted for this assignment. This wording correction has not yet been pushed or deployed. Historical main-branch deployment statements remain historical and are superseded by the revised requirements above.
+
+After the caption correction, Codex reran the complete offline suite: **34 passed** (24 app, 10 sync), 0 failures/errors, **1.029 seconds**. Database/HTTP operations were mocked or blocked; simulated retry messages are not live API requests. Whitespace checks passed. No database connection, production failure, or deployment was performed in this step.

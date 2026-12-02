@@ -77,7 +77,7 @@ Credential-pattern checks found no matches in the eleven changed files. This was
 - [x] AI assistance and the initially missed usability suggestion disclosed.
 - [x] Tate's published replies and merged source changes inspected December 2; tests/deployment not independently executed.
 - [x] Tate's reciprocal review and four inline comments received and inspected December 2.
-- [ ] Antonia's response to Tate's review documented.
+- [x] Antonia-approved replies published under all four review comments; see the dated evidence below.
 
 At the November 29, 2026 check, PR #6 had no published discussion comments, inline review comments, or submitted reviews returned by GitHub. Therefore, Antonia's response to Tate's review remains **pending**; no completion is inferred from activity elsewhere.
 
@@ -106,3 +106,24 @@ Tate's PR #7 is merged. On December 2, Codex inspected source and tests at `f970
 | [Country selector](https://github.com/tatecuffy/bsad6153-cuffy/pull/7#issuecomment-7340334358), 09:04:26 UTC | app/streamlit_app.py lines 129–134 excludes the first country, preserves a valid selection or chooses an eligible default. tests/test_dashboard.py from line 169 covers defaults/transitions. | Tests inspected, not executed. Not independent human discovery. |
 
 These observations supersede the historical November 29 absence-of-feedback statement. The initial Codex review missed the selector opportunity, identified with ChatGPT assistance; independent human discovery remains unestablished. Antonia's reply and phone verification remain pending. The revised instructor deployment rules accept any branch/free Render URL; custom domains and Student Developer Pack enrollment are not mandatory.
+
+
+## Antonia's desktop follow-up — December 2, 2026
+
+Antonia personally checked the deployed website in desktop Safari at **15:10–15:20 Colombia time (20:10–20:20 UTC)**. For block 52001010300000150, she observed **35 parcels, 68 building records, 27 matched parcels, 8 unmatched parcels, and categories 62/6**. All blocks showed **500 parcels, 1,218 building records, 422 matched parcels, 78 unmatched parcels, and categories 995/223**. Table and chart agreed after filter changes. The green freshness banner displayed **December 2, 03:12 UTC**, approximately **17 hours old**. Detailed evidence is in [app_verification.md](app_verification.md).
+
+These observations verify normal desktop behavior, not the freshness-failure path or real-time cache expiry/recovery in production; those have controlled offline test evidence. Mobile-device readability remains unverified and the layout is unchanged. The local public caption now reflects the instructor's acceptance of deployment from any branch; that wording is not yet deployed. Four response drafts were prepared for Antonia's review, but no replies have been posted or confirmed. Her published response remains pending.
+
+
+## Published responses — December 2, 2026
+
+With Antonia’s explicit approval, Codex posted the four approved replies directly under Tate’s corresponding review comments. Earlier statements that replies were pending describe the status before this publication.
+
+| Topic | Published reply | UTC timestamp |
+|---|---|---|
+| Freshness separation | [Reply](https://github.com/Antoniahenaot/bsad6153-henao/pull/6#discussion_r4775532602) | 2026-12-02T20:25:43Z |
+| Individual category counts | [Reply](https://github.com/Antoniahenaot/bsad6153-henao/pull/6#discussion_r4775533180) | 2026-12-02T20:25:45Z |
+| Cache expiry and recovery | [Reply](https://github.com/Antoniahenaot/bsad6153-henao/pull/6#discussion_r4775533591) | 2026-12-02T20:25:47Z |
+| Mobile readability | [Reply](https://github.com/Antoniahenaot/bsad6153-henao/pull/6#discussion_r4775534104) | 2026-12-02T20:25:50Z |
+
+The replies distinguish the 34 passing offline tests from Antonia’s normal desktop Safari observations. Mobile-device readability and production failure testing remain unverified; no layout change or induced production failure is claimed.

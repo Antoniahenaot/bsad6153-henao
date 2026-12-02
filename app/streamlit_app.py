@@ -168,7 +168,7 @@ def about():
         "Pasto urban land (`U_TERRENO`, layer 7) and buildings (`U_CONSTRUCCION`, layer 3). "
         "[Original service](https://services2.arcgis.com/RVvWzU3lgJISqdke/ArcGIS/rest/services/CATASTRO_PUBLICO_31082026/FeatureServer) · [Source license evidence](https://www.arcgis.com/sharing/rest/content/items/a55304e6ce4a47fb97f988ac321f1440?f=pjson) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Project changes: Antonia Henao selected a limited Pasto sample, linked parcel/building records, and produced filtered tables, counts, and charts. Project adaptations of the licensed data and data-derived presentations are shared under CC BY-SA 4.0. This data notice does not license the independent application source code or dependencies. IGAC does not endorse this project; data is provided without warranties and the cutoff does not establish current conditions."
     )
-    st.caption("License checked November 25, 2026: the exact IGAC service item states CC BY-SA 4.0. The previously reported CC BY 4.0 national-portal discrepancy remains unexplained. Pilot deployed from milestone-4; this is not the final main-branch deployment.")
+    st.caption("License checked November 25, 2026: the exact IGAC service item states CC BY-SA 4.0. The previously reported CC BY 4.0 national-portal discrepancy remains unexplained. Pilot deployed from milestone-4; deployment from any branch is accepted for this assignment.")
 
 
 def main():
