@@ -2,7 +2,7 @@
 
 **Student:** Antonia Henao  
 **My decision:** Which construction machines need maintenance this week based on their operating hours?  
-**Website:** &lt;your domain, from Week 4&gt;
+**Website:** [Pasto Property-Data Pilot](https://bsad6153-henao.onrender.com) — deployed from `milestone-4`, not yet the final `main` deployment.
 
 This repository is one complete AI system, built over eight weeks: a real API, synced on a schedule into a
 PostgreSQL database, shown on a public website, with a chatbot and an agent that answer and act from your
@@ -71,13 +71,13 @@ every command before you approve it, and keep auto-approve off.
 
 ## Deploying on Render (Week 4)
 
-1. Claim your free domain through the GitHub Student Developer Pack.
+1. Use the free Render URL. Per the instructor update reported by Antonia on December 2, 2026, deployment from any branch is acceptable, a custom domain is optional, and the GitHub Student Developer Pack is not required.
 2. In Render, choose **New &gt; Blueprint**, pick this repository, and enter each secret when asked.
    (`render.yaml` describes the service.) Or create a **Web Service** by hand with:
    - Build command: `pip install -r requirements.txt`
    - Start command: `streamlit run app/streamlit_app.py --server.port $PORT --server.address 0.0.0.0 --server.headless true`
-   - Environment variables: `PYTHON_VERSION=3.12.4`, `APP_DATABASE_URL`, and later your LLM key and `APP_PASSWORD`
-3. Under **Settings &gt; Custom Domains**, add your domain, then add the DNS records Render shows you at your
+   - Environment variables: `PYTHON_VERSION=3.12.10`, `FRESHNESS_HOURS=24`, and private `APP_DATABASE_URL` for `app_reader`. No AI key, owner/loader URL, or password feature is needed for this milestone.
+3. **Optional:** under **Settings &gt; Custom Domains**, add your domain, then add the DNS records Render shows you at your
    registrar. Ask your agent to explain each record before you add it. HTTPS turns on automatically.
 4. Free services sleep when idle and take about a minute to wake. Say so on your site.
 
@@ -189,16 +189,19 @@ and the November 2026 time filter. A separate direct `app_reader` connection was
 verified to read all three tables.
 
 Our load produced 1 snapshot, 500 parcels, and 1,218 buildings. Repeating it
-preserved row IDs and audit timestamps. A full clean-start reproduction has
-**not been performed**. The implemented database and scheduled pipeline passed
+preserved row IDs and audit timestamps. A full empty-database reproduction has
+**not been performed**. A separate credential-free Milestone 4 clean-start test
+passed; see the evidence section below. The database and scheduled pipeline passed
 their documented checks; that is distinct from testing this entire setup in
 an empty database. [Implementation brief](docs/implementation_brief.md)
 
 ### Milestone 3 clean-checkout guide
 
 **Status:** these instructions have been reviewed against the project files.
-A full clean-start reproduction has **not been performed**. Do not mark the
-PR's clean-start item complete based on this documentation review.
+A full empty-database reproduction has **not been performed**. This guide was
+originally reviewed without execution. The subsequent credential-free Milestone 4
+clean-start test below establishes installation, offline tests, and local startup,
+not fresh database setup or live synchronization.
 
 #### Branch and Python environment
 
@@ -251,8 +254,8 @@ the Supabase Dashboard. The scheduled workflow never applies migrations.
 
 Populate a new database only with approval, using the saved-run validation
 and import commands above or a separately approved download. Raw files are
-not included in a clone. Do not publish them while IGAC reuse terms remain
-unresolved. The live sync command is `python ingest/sync.py`; it makes API
+not included in a clone. Any separately approved publication must preserve
+the source/data-adaptation CC BY-SA 4.0 conditions; see [data licensing](docs/data_license.md). The live sync command is `python ingest/sync.py`; it makes API
 requests and writes source data and operational logs.
 
 #### Read-only quality checks and golden references
@@ -352,7 +355,45 @@ August 31, 2026 release. This project uses a subset for Pasto, Colombia,
 from `U_TERRENO` (urban land, layer 7) and `U_CONSTRUCCION` (urban buildings,
 layer 3). [IGAC service directory](https://services2.arcgis.com/RVvWzU3lgJISqdke/ArcGIS/rest/services/CATASTRO_PUBLICO_31082026/FeatureServer)
 
-IGAC's release metadata lists CC BY-SA 4.0, while Colombia's national
-open-data listing shows CC BY 4.0. The terms for these exact layers still
-need confirmation before the sample or a map is shared publicly.
-[Data dictionary and source references](docs/data_dictionary.md#ethical-use-and-attribution)
+The exact source service item explicitly states **CC BY-SA 4.0**, independently supported by IGAC release metadata, verified November 25, 2026. Antonia approved applying it to the source data and project data-derived presentations/adaptations. Filtering, relationships, counts, and charts are project changes; credit IGAC, link the source/license, indicate changes, preserve applicable notices, and do not imply endorsement. The national portal's previously reported CC BY 4.0 label remains an unexplained discrepancy, not a confirmed replacement license. This notice does not relicense independent application code or dependencies. [Evidence, attribution, and scope](docs/data_license.md).
+
+
+## Milestone 4 operating expectations
+
+The original Pasto snapshot remains historical. A **600-second (10-minute) cache TTL** reduces repeated database reads; snapshot/block arguments separate view entries. Expired results refresh on a later interaction or reload, not continuously in an idle browser. GitHub Actions on main schedules sync every **six hours** (`23 */6 * * *`); delays or failures are possible. `FRESHNESS_HOURS` controls the warning threshold with a safe default of **24 hours**, measuring the last qualifying GitHub-backed check rather than current source conditions.
+
+Render Free web services spin down after **15 minutes without inbound traffic** and normally take **about one minute** to wake on the next request. This is an expected cold start, not a guaranteed recovery time. Process-local caches do not survive restarts; persistent source records remain in Supabase. Free usage limits can suspend service, and free hosting is not a production availability guarantee. [Render Free documentation](https://render.com/docs/free), checked November 25, 2026.
+
+The blueprint uses Python 3.12.10, pinned dependencies, `$PORT`, and `0.0.0.0`. Render documents fully qualified released Python versions through `PYTHON_VERSION` ([runtime documentation](https://render.com/docs/python-version)). Antonia reported a successful Render deployment from `milestone-4` on November 25, 2026, and personally checked the HTTPS website in Safari. Both views and the block filter displayed the verified totals; attribution/license information and an approximately 3.1-hour-old sync check were visible. See [browser evidence](docs/app_verification.md#antonia-safari-verification-and-local-display-corrections--november-25-2026). This is not the final `main`-branch deployment or a full clean-start reproduction. The corrections automatically deployed from `milestone-4` as `b12f9da`; Antonia verified the zero-based chart, untruncated No building match label, removed obsolete approval statement, correct unfiltered counts, and visible attribution in Safari on November 27 at approximately 04:52 EST. Final main-branch deployment remains pending. Do not expose setup or loader credentials to the website.
+
+
+## Milestone 4 isolated clean-start verification
+
+Codex reproduced remote `milestone-4` commit `cfa3cdc2d1f32959e7cd7d09f802a836fcec98ab` in a temporary clone with a fresh **Python 3.12.10** virtual environment. Antonia approved the results. No existing `.env` was copied and no production credentials or database connections were used.
+
+Commands used (the temporary directory name was generated by `mktemp`):
+
+```sh
+mktemp -d /private/tmp/bsad6153-m4-clean-XXXXXXXX
+cd /private/tmp/bsad6153-m4-clean-biXaMx5j
+git clone --branch milestone-4 --single-branch https://github.com/Antoniahenaot/bsad6153-henao.git repo
+/Library/Frameworks/Python.framework/Versions/3.12/bin/python3.12 -m venv .venv
+.venv/bin/python --version
+cd repo
+../.venv/bin/python -m pip install -r requirements.txt
+../.venv/bin/python -m pip check
+env -i HOME=/private/tmp/bsad6153-m4-clean-biXaMx5j PATH=/usr/bin:/bin PYTHONDONTWRITEBYTECODE=1 ../.venv/bin/python -B -m unittest discover -s tests -q
+```
+
+Requirements installation succeeded; `pip check` found no broken requirements; **31 offline tests passed** (21 app, 10 sync), with 0 failures/errors in 6.941 seconds. A credential-free AppTest check displayed “Data is unavailable: the read-only database connection is not configured.” Database connection attempts were blocked and numbered zero. Effective local `client.showErrorDetails` was `none`. A dedicated localhost-only Streamlit server returned HTTP health **200 OK** and was stopped afterward. Both the clone and existing working tree were clean immediately after verification.
+
+This establishes fresh installation, offline tests, and credential-free local startup on this Mac. It does **not** establish empty-database setup, live ingestion/synchronization, Render's effective configuration, or a new visual browser check. Dependency downloads partly used pip's cache; the virtual environment itself was fresh. Original-snapshot requirements still apply to database-backed checks. See [complete methods, commands, and limitations](docs/app_verification.md#isolated-clean-start-reproduction-of-milestone-4).
+
+
+## December 2 review and deployment update
+
+The instructor's revised requirements, reported by Antonia, accept deployment from any branch and the existing free Render URL. A main-branch redeployment, custom domain, or Student Developer Pack enrollment is not required. Earlier main-deployment pending statements describe historical plans, not current submission blockers.
+
+Historical snapshot/block context and operational freshness now use separate cached read-only queries. A freshness query failure shows an explicit unknown-freshness warning while historical views continue when their own reads succeed. Full database outages can still block those views. The 600-second TTL and original parameterized filters remain.
+
+The complete offline suite passed **34 tests** (24 app, 10 sync), including controlled cache expiry and failure recovery. Individual category-count tests and chart layout are preserved. These are mocked offline results, not production failure/recovery verification. Phone readability, effective production exception suppression, and keyboard accessibility remain unverified. Prior clean-start evidence applies to its recorded commit and scope.
