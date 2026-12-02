@@ -43,3 +43,10 @@ This pilot supports the baseline questions about whether downloaded property dat
 
 **Data reuse and attribution**
 The exact IGAC service item's licenseInfo and corresponding release metadata identify CC BY-SA 4.0, verified November 25, 2026. Antonia approved this license for source data and project data-derived presentations/adaptations. Show source/creator credit, license/evidence links, project changes, and no-endorsement/warranty notices. This does not relicense independent application code or dependencies. The previously reported national-portal CC BY 4.0 discrepancy remains unexplained; it is not treated as an override. See [data-license evidence and attribution](data_license.md). Antonia reported successful deployment from milestone-4 on November 25, 2026; this is not yet the final main-branch deployment.
+
+
+## December 2 scope clarification
+
+Per Antonia's report of the revised instructor requirements, deployment from any branch and the free Render URL are acceptable; a custom domain is optional and the Student Developer Pack is not required. Earlier final-main deployment statements are historical, not current requirements.
+
+Historical context and operational freshness are now independently cached for 600 seconds with read-only app_reader access. A failed freshness query must warn that freshness cannot be verified without blocking historical views whose reads succeed. No claim of current data is permitted when freshness is unknown. Offline expiry/recovery/freshness-failure checks passed in the 34-test suite; production and actual-phone verification remain separate.

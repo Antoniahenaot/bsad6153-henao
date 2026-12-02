@@ -44,3 +44,8 @@ The public app contains selected cadastral data, not private machine, worker, or
 ## Before deployment
 
 The previous uncertainty about whether the exact source has an explicit license is addressed by the linked item evidence and approved license choice. The national-portal discrepancy remains unexplained. At the pre-deployment review, deployment and browser verification were still pending. Antonia subsequently reported a successful milestone-4 Render deployment and visible attribution/license notices in Safari on November 25, 2026; see app_verification.md. Final main-branch deployment and browser verification of later local display changes remain pending. If the project later needs different license terms, request clarification/permission from IGAC or use a separately licensed alternative; do not silently substitute CC BY-only terms. No request was sent to IGAC in this review.
+
+
+## December 2 deployment clarification
+
+Antonia reports that the instructor accepts deployment from any branch and the free Render URL. Main redeployment, a custom domain, and Student Developer Pack enrollment are not mandatory. Earlier main-deployment pending statements are historical. Subsequent November 29 static-chart Safari evidence is in app_verification.md; phone verification remains pending. This update does not change the licensing evidence or unexplained national-portal discrepancy.

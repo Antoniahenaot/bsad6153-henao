@@ -423,3 +423,20 @@ The HTTP health check returned **200 OK**, and the server stopped successfully. 
 - Results apply to Python 3.12.10 on this Mac and the identified commit, not every platform or future dependency resolution.
 - Effective Render exception suppression, keyboard accessibility, reciprocal-review follow-up, final main deployment, and other pending submission requirements remain unchanged.
 - The temporary environment was retained for inspection. No test was repeated during this documentation update.
+
+
+## December 2 peer-review implementation and offline verification
+
+Antonia approved separating freshness retrieval, adding controlled expiry/recovery tests, preserving the individual category regressions, and deferring layout changes until she checks a phone.
+
+- Historical context and freshness now use separate cached queries and read-only transactions, with unchanged app_reader enforcement and timeouts.
+- Freshness-query database errors show: “Freshness cannot be verified right now. Historical data remains available; current source conditions are unknown.” No green success indicator is shown for that failed check. Historical views continue when their own queries succeed; complete database outages are not masked.
+- Controlled Streamlit TTL clocks verify 600-second expiry for context, freshness, and views: cached values before expiry, updated query results afterward. No actual ten-minute wait or production settings change was used.
+- Offline failure→success tests verify recovery and subsequent caching for all three functions. The UI test verifies both tables/metrics survive freshness failure, synthetic private errors stay hidden, and successful subsequent retrieval removes the unavailable-freshness warning.
+- Existing 995/223 → 62/6 → 995/223 category/table/PNG tests remain. Chart layout and usage_log.md were unchanged.
+
+**Result:** Codex's complete offline suite passed **34 tests**, 0 failures/errors (24 app, 10 sync). Python syntax and whitespace checks passed. An initial new UI test expected green for an old timestamp; its recovery fixture was corrected before the passing run. Connections/HTTP calls were mocked or blocked. The controlled-clock test relies on an installed Streamlit internal hook, which needs review after library upgrades.
+
+No live database comparison, production failure simulation, or browser check of the new behavior occurred. Prior 31-test clean-start and browser evidence remain historical at their recorded commits. Effective production exception suppression, keyboard accessibility, phone readability, and empty-database/live-pipeline reproduction remain unverified. Prior complete-file personal review is preserved without claiming a new review of subsequent changes.
+
+**Revised assignment requirements:** Antonia reports that deployment from any branch and the free Render URL are sufficient, a custom domain is optional, and Student Developer Pack enrollment is not required. Earlier checklist items treating main-branch deployment as mandatory are superseded for that requirement only. Other incomplete requirements remain unchanged.

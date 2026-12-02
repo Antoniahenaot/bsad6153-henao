@@ -11,6 +11,7 @@ from unittest.mock import MagicMock, patch
 
 import psycopg
 from streamlit.testing.v1 import AppTest
+from streamlit.runtime.caching import cache_utils
 
 ROOT = Path(__file__).resolve().parents[1]
 SPEC = importlib.util.spec_from_file_location('pilot', ROOT / 'app/streamlit_app.py')
@@ -112,11 +113,62 @@ class AppTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 app.view_data(1, 'all', None)
 
+    def test_cache_expiration_refetches_changed_data(self):
+        # Patch Streamlit's TTL clock: exercise real cache expiry without sleeping.
+        for function, args in [(app.context_data, ()), (app.freshness_data, ()), (app.view_data, (1, 'all', None))]:
+            with self.subTest(function=function.__name__), patch.object(cache_utils, 'TTLCACHE_TIMER', return_value=1000.0) as clock:
+                app.st.cache_data.clear()
+                conn = connection()
+                with patch.object(app, 'reader') as reader:
+                    reader.return_value.__enter__.return_value = conn
+                    first = function(*args)
+                    original = conn.execute.side_effect
+
+                    def changed_execute(sql, params=None):
+                        result = original(sql, params)
+                        if 'SELECT DISTINCT' in sql:
+                            result.fetchall.return_value = [('new-block',)]
+                        elif 'r.finished_at' in sql:
+                            result.fetchone.return_value = (NOW + timedelta(hours=6), 1, date(2026, 8, 31))
+                        elif 'GROUP BY p.parcel_id' in sql:
+                            result.fetchall.return_value = [('parcel-a', 3)]
+                        elif 'GROUP BY b.construction_type' in sql:
+                            result.fetchall.return_value = [('Conventional', 3)]
+                        return result
+
+                    conn.execute.side_effect = changed_execute
+                    clock.return_value = 1599.0
+                    self.assertEqual(function(*args), first)
+                    self.assertEqual(reader.call_count, 1)
+                    clock.return_value = 1600.001
+                    self.assertNotEqual(function(*args), first)
+                    self.assertEqual(reader.call_count, 2)
+                app.st.cache_data.clear()
+
+    def test_query_failure_then_success_recovers_and_caches(self):
+        for function, args in [(app.context_data, ()), (app.freshness_data, ()), (app.view_data, (1, 'all', None))]:
+            with self.subTest(function=function.__name__):
+                app.st.cache_data.clear()
+                conn = connection()
+                original = conn.execute.side_effect
+                conn.execute.side_effect = psycopg.OperationalError('PRIVATE-QUERY-ERROR')
+                with patch.object(app, 'reader') as reader:
+                    reader.return_value.__enter__.return_value = conn
+                    with self.assertRaises(psycopg.OperationalError):
+                        function(*args)
+                    conn.execute.side_effect = original
+                    recovered = function(*args)
+                    self.assertIsNotNone(recovered)
+                    self.assertEqual(function(*args), recovered)
+                    self.assertEqual(reader.call_count, 2)
+
     def test_original_run_and_geography(self):
         conn = connection()
         with patch.object(app, 'reader') as reader:
             reader.return_value.__enter__.return_value = conn
             app.context_data()
+            self.assertFalse(any('sync_runs' in call.args[0] for call in conn.execute.call_args_list))
+            app.freshness_data()
         self.assertEqual(conn.execute.call_args_list[0].args[1], (app.ORIGINAL_RUN,))
         latest_sql = conn.execute.call_args_list[-1].args[0]
         self.assertIn('github_run_id IS NOT NULL', latest_sql)
@@ -273,6 +325,38 @@ class AppTests(unittest.TestCase):
         self.assertFalse(at.exception)
         self.assertNotIn('PRIVATE-CONNECTION-DETAIL', str(at.error))
         self.assertTrue(at.error)
+
+    def test_freshness_failure_keeps_views_and_recovers_on_rerun(self):
+        conn = connection()
+        original = conn.execute.side_effect
+        failed = [False]
+
+        def execute(sql, params=None):
+            if 'r.finished_at' in sql and not failed[0]:
+                failed[0] = True
+                raise psycopg.OperationalError('PRIVATE-FRESHNESS-ERROR')
+            result = original(sql, params)
+            if 'r.finished_at' in sql:
+                result.fetchone.return_value = (datetime.now(timezone.utc), 1, date(2026, 8, 31))
+            return result
+
+        conn.execute.side_effect = execute
+        with patch('dotenv.load_dotenv', return_value=False), patch.object(psycopg, 'connect') as connect:
+            connect.return_value.__enter__.return_value = conn
+            at = AppTest.from_file(str(ROOT / 'app/streamlit_app.py'), default_timeout=10).run()
+            self.assertFalse(at.exception)
+            self.assertFalse(at.error)
+            self.assertFalse(at.success)
+            self.assertTrue(any('Freshness cannot be verified' in item.value for item in at.warning))
+            self.assertNotIn('PRIVATE-FRESHNESS-ERROR', str(at.warning))
+            self.assertEqual(len(at.metric), 4)
+            self.assertEqual(len(at.dataframe), 2)
+            self.assertEqual(at.dataframe[1].value.to_dict('records'), [{'Category': 'Conventional', 'Building records': 2}])
+            at.run()
+            self.assertFalse(at.exception)
+            self.assertFalse(any('Freshness cannot be verified' in item.value for item in at.warning))
+            self.assertTrue(at.success)
+            self.assertEqual(len(at.dataframe), 2)
 
     def test_ui_wrong_role(self):
         at = self.run_ui(connection(role=False))

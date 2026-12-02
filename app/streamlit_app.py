@@ -86,6 +86,13 @@ def context_data():
                 "WHERE snapshot_id = %s ORDER BY manzana_codigo NULLS LAST",
                 (snapshot[0],)
             ).fetchall()]
+    return snapshot, blocks
+
+
+@st.cache_data(ttl=CACHE_SECONDS, show_spinner=False)
+def freshness_data():
+    """Keep operational monitoring independent of historical-data availability."""
+    with reader() as conn:
         latest = conn.execute(
             "SELECT r.finished_at, r.snapshot_id, s.release_date "
             "FROM igac.sync_runs r JOIN igac.cadastral_snapshots s "
@@ -94,7 +101,7 @@ def context_data():
             "AND r.github_run_id IS NOT NULL "
             "ORDER BY r.finished_at DESC, r.run_id DESC LIMIT 1", ("success",)
         ).fetchone()
-    return snapshot, blocks, latest
+    return latest
 
 
 # Fixed SQL structure; user choices are always bound parameters.
@@ -177,11 +184,16 @@ def main():
         st.info("Data is unavailable: the read-only database connection is not configured.")
         return
     try:
-        snapshot, blocks, latest = context_data()
-        freshness_banner(latest, snapshot[0] if snapshot else None)
+        snapshot, blocks = context_data()
         if snapshot is None:
             st.info("The original saved Pasto snapshot is unavailable. Another snapshot will not be substituted.")
             return
+        try:
+            latest = freshness_data()
+        except psycopg.Error:
+            st.warning("Freshness cannot be verified right now. Historical data remains available; current source conditions are unknown.")
+        else:
+            freshness_banner(latest, snapshot[0])
         st.write(f"Displayed historical snapshot: {snapshot[0]} · Pasto (52001) · IGAC release: {snapshot[2]}")
         st.caption(f"Original run: {ORIGINAL_RUN}. Downloaded: {snapshot[3].astimezone(timezone.utc):%Y-%m-%d %H:%M} UTC.")
         options = [(ALL_BLOCKS, None)] + [(MISSING_BLOCK if b is None else "code", b) for b in blocks]

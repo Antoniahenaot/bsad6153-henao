@@ -211,3 +211,18 @@ Antonia explicitly confirmed personally reading all 13 files changed in Mileston
 This complete-file review follows her earlier excerpt-based review. She confirmed understanding the implementation, evidence, AI assistance, and limitations, including the identified outdated historical statements. Earlier dated descriptions of complete-file review as pending are historical and are superseded only for this review requirement. Earlier code excerpts, test results, and browser observations remain intact.
 
 This confirmation does not establish personal execution of Codex's tests, independent repetition of SQL checks, full clean-start reproduction, effective production exception suppression, keyboard accessibility, reciprocal peer-review completion, final main deployment, or completion of other pending requirements. No new tests, database operations, or deployment checks were performed during this review update.
+
+
+## December 2 peer-review reliability correction
+
+This map supersedes earlier application line references: historical context is at app lines **73–89**, independent freshness retrieval at **92–104**, shared parameterized scope/queries at **107–138**, freshness banner at **141–160**, About at **163–171**, and main at **174–231**. Lines **187–196** isolate freshness failure. Category table/PNG rendering is at **216–223**. The unchanged reader safeguards are at **57–70**.
+
+`context_data()` now returns snapshot/block context only. `freshness_data()` opens a separate cached read-only transaction. A database error in freshness retrieval displays an explicit warning that freshness cannot be verified and source conditions are unknown. It does not display a success indicator; historical views continue only if their own reads succeed. Wrong-role rejection is not bypassed. A complete database outage can still block historical reads.
+
+All three cached functions use the existing 600-second TTL. Controlled-clock tests verify cached values before expiry and new query results after expiry. Failure→success tests verify recovery and subsequent caching. A UI test verifies both views remain visible during freshness-query failure and recover on rerun. The existing individual-category table/PNG regression remains unchanged, as does chart layout.
+
+**Offline evidence:** all **34 tests passed** (24 app, 10 sync), with database/HTTP calls mocked or blocked. One initial new UI test expected green using an old timestamp; Codex corrected that fixture before the successful run. Syntax/whitespace checks passed. This does not establish production failure recovery or phone readability. The TTL test uses an internal Streamlit clock hook that may require review after upgrades.
+
+Antonia approved the two code/test changes and results. Her earlier complete-file review applies to the previously reviewed version, not independent complete-file inspection of subsequent edits. New personal-review and mobile checks are not marked complete.
+
+Under the revised instructor requirements reported December 2, any deployed branch and the free Render URL are acceptable. Main redeployment, a custom domain, and Student Developer Pack enrollment are not mandatory; earlier main-deployment pending statements are historical.

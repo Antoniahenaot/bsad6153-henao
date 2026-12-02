@@ -75,8 +75,34 @@ Credential-pattern checks found no matches in the eleven changed files. This was
 - [x] Three comments published personally by Antonia and verified through GitHub.
 - [x] Antonia's personal visual freshness-configuration check recorded.
 - [x] AI assistance and the initially missed usability suggestion disclosed.
-- [ ] Tate's response and any resulting changes verified.
-- [ ] Tate's review of Antonia's PR #6 received and verified.
+- [x] Tate's published replies and merged source changes inspected December 2; tests/deployment not independently executed.
+- [x] Tate's reciprocal review and four inline comments received and inspected December 2.
 - [ ] Antonia's response to Tate's review documented.
 
 At the November 29, 2026 check, PR #6 had no published discussion comments, inline review comments, or submitted reviews returned by GitHub. Therefore, Antonia's response to Tate's review remains **pending**; no completion is inferred from activity elsewhere.
+
+
+## Reciprocal review and approved decisions — December 2, 2026
+
+Tate submitted a COMMENTED review of [Antonia's PR #6](https://github.com/Antoniahenaot/bsad6153-henao/pull/6) at December 2 01:42:12 UTC (December 1 20:42:12 Colombia time), against d8aef65. This is feedback, not an approval or request-changes decision.
+
+| Published comment | Decision and evidence |
+|---|---|
+| [Separate freshness](https://github.com/Antoniahenaot/bsad6153-henao/pull/6#discussion_r4763470219) | Valid reliability concern; accepted. Separate cached read-only freshness retrieval and an explicit warning preserve historical views when their own queries succeed. Offline UI failure/recovery test passes. Production behavior remains unverified. |
+| [Individual categories](https://github.com/Antoniahenaot/bsad6153-henao/pull/6#discussion_r4763485116) | Valid principle, already substantially covered; no duplicate test. Existing filter-aware test checks 995/223 → 62/6 → 995/223 and table/image agreement. Earlier live SQL and Safari observations are separate evidence. |
+| [Cache expiry/recovery](https://github.com/Antoniahenaot/bsad6153-henao/pull/6#discussion_r4763500482) | Valid gap; accepted controlled offline tests for 600-second TTL and query failure→success across all three cached functions. No production failure or ten-minute wait. |
+| [Mobile readability](https://github.com/Antoniahenaot/bsad6153-henao/pull/6#discussion_r4763519781) | Valid potential concern; layout changes deferred until Antonia checks her phone. Desktop narrowed-window evidence is not mobile-device verification. |
+
+Codex implemented the approved changes and ran **34 passing offline tests** (24 app, 10 sync). Antonia approved the decisions; no review replies have been posted by Codex or confirmed as posted by Antonia. Her published response remains pending.
+
+## Tate's replies and independently inspected fixes
+
+Tate's PR #7 is merged. On December 2, Codex inspected source and tests at `f9703673aec03839c7b0bf9e4aa0767aa6f41bd3`, without running Tate's code/tests or accessing his database.
+
+| Published response | Source evidence inspected | Limits |
+|---|---|---|
+| [Freshness setting](https://github.com/tatecuffy/bsad6153-cuffy/pull/7#issuecomment-7340333560), December 2 09:04:24 UTC | app/dashboard_data.py lines 92–109 reads/validates FRESHNESS_HOURS with 24-hour fallback; app/streamlit_app.py lines 44–45 uses it; tests/test_dashboard.py lines 70–87 tests fallback and six-hour boundary. | Implementation confirmed by source/test inspection, not independent runtime/deployment testing. |
+| [Unused prompts](https://github.com/tatecuffy/bsad6153-cuffy/pull/7#issuecomment-7340333945), 09:04:25 UTC | render.yaml lines 12–18 now includes only Python, freshness, and private reader URL; tests/test_dashboard.py lines 154–167 unsets the unused variables and checks rendering/warnings. | Source prompts removed; actual Render environment not inspected. |
+| [Country selector](https://github.com/tatecuffy/bsad6153-cuffy/pull/7#issuecomment-7340334358), 09:04:26 UTC | app/streamlit_app.py lines 129–134 excludes the first country, preserves a valid selection or chooses an eligible default. tests/test_dashboard.py from line 169 covers defaults/transitions. | Tests inspected, not executed. Not independent human discovery. |
+
+These observations supersede the historical November 29 absence-of-feedback statement. The initial Codex review missed the selector opportunity, identified with ChatGPT assistance; independent human discovery remains unestablished. Antonia's reply and phone verification remain pending. The revised instructor deployment rules accept any branch/free Render URL; custom domains and Student Developer Pack enrollment are not mandatory.
