@@ -1,0 +1,4517 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Milestone 5 — personal grading review</title><style>body{font:16px system-ui;margin:2rem;max-width:1250px;color:#182433}section{border-top:2px solid #bac8d5;padding:1rem 0}.pair{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f6f8;padding:1rem;max-height:32rem;overflow:auto}details{margin:.6rem 0}h1,h2,h3{line-height:1.25}.pending{color:#805400}@media(max-width:750px){.pair{grid-template-columns:1fr}}</style><h1>Milestone 5: evidence and actual answers</h1><p>No answers have been graded by AI. Grade and grade_reason in the CSV are blank for Antonia's personal judgment. Reference instructions below are copied from the existing golden-question set. Technical status is not an accuracy grade.</p>
+<p>Report generated UTC: 2026-12-09T02:00:04.479079+00:00. Recorded: 16 / 16 questions.</p>
+<section><h2>Q1 — Which municipality and source release does the original pilot cover?</h2><div class="pair"><div><h3>Expected reference evidence</h3><p>Existing baseline-derived SQL question 1, linked to baseline observation 2. Report municipality, source release date, and download time separately; label download time UTC. If the original run is absent, say its coverage cannot be retrieved. Do not infer Manizales coverage.</p>
+<details><summary>Exact reference SQL</summary><pre>select municipality_code, release_date, fetched_at from igac.cadastral_snapshots where source_run_id = &#x27;20261109T062536Z-9fp_q80e&#x27;;</pre></details>
+<details><summary>Actual SQL reference result</summary><pre>[
+  {
+    &quot;municipality_code&quot;: &quot;52001&quot;,
+    &quot;release_date&quot;: &quot;2026-08-31&quot;,
+    &quot;fetched_at&quot;: &quot;2026-11-09 06:25:36.002791+00:00&quot;
+  }
+]</pre></details></div><div><h3>Actual chatbot answer</h3><pre>The original pilot covers the municipality with code **52001** and uses the **2026‑08‑31** source release. This is shown in the snapshot data for the original pilot.
+
+Sources (tool, parameters, returned rows): [{&quot;tool&quot;: &quot;get_data_freshness&quot;, &quot;arguments&quot;: {}, &quot;rows&quot;: 1, &quot;snapshot&quot;: null, &quot;truncated&quot;: false}, {&quot;tool&quot;: &quot;get_parcel_coverage&quot;, &quot;arguments&quot;: {&quot;snapshot&quot;: &quot;original&quot;}, &quot;rows&quot;: 50, &quot;snapshot&quot;: {&quot;snapshot_id&quot;: 1, &quot;municipality_code&quot;: &quot;52001&quot;, &quot;release_date&quot;: &quot;2026-08-31&quot;, &quot;fetched_at&quot;: &quot;2026-11-09T06:25:36.002791+00:00&quot;}, &quot;truncated&quot;: true}]</pre></div></div>
+<p>Technical status: ok; reference status: passed; input/output tokens: 3922/276; latency: 5.601 s; Free cost: $0.0; paid-equivalent: $0.0007661.</p><p>Grade: <strong>blank</strong>. Grading explanation: <strong>blank</strong>.</p>
+<details><summary>Actual tool traces, parameters and returned evidence</summary><pre>[
+  {
+    &quot;tool&quot;: &quot;get_data_freshness&quot;,
+    &quot;arguments&quot;: {},
+    &quot;result&quot;: {
+      &quot;rows&quot;: [
+        {
+          &quot;run_id&quot;: &quot;d914e77a-8516-4c73-ba37-cbd1946ddd71&quot;,
+          &quot;finished_at&quot;: &quot;2026-12-08T18:52:21.035682+00:00&quot;,
+          &quot;snapshot_id&quot;: 1,
+          &quot;trigger_type&quot;: &quot;scheduled&quot;,
+          &quot;release_date&quot;: &quot;2026-08-31&quot;
+        }
+      ],
+      &quot;measured_at&quot;: &quot;2026-12-09T01:41:40.305917+00:00&quot;
+    }
+  },
+  {
+    &quot;tool&quot;: &quot;get_parcel_coverage&quot;,
+    &quot;arguments&quot;: {
+      &quot;snapshot&quot;: &quot;original&quot;
+    },
+    &quot;result&quot;: {
+      &quot;snapshot&quot;: {
+        &quot;snapshot_id&quot;: 1,
+        &quot;municipality_code&quot;: &quot;52001&quot;,
+        &quot;release_date&quot;: &quot;2026-08-31&quot;,
+        &quot;fetched_at&quot;: &quot;2026-11-09T06:25:36.002791+00:00&quot;
+      },
+      &quot;summary&quot;: {
+        &quot;parcels&quot;: 500,
+        &quot;matched&quot;: 422,
+        &quot;unmatched&quot;: 78,
+        &quot;buildings&quot;: 1218
+      },
+      &quot;rows&quot;: [
+        {
+          &quot;parcel_id&quot;: 293,
+          &quot;object_id&quot;: 3282440,
+          &quot;codigo&quot;: &quot;520010103000000330001000000000&quot;,
+          &quot;building_records&quot;: 21
+        },
+        {
+          &quot;parcel_id&quot;: 419,
+          &quot;object_id&quot;: 3282566,
+          &quot;codigo&quot;: &quot;520010103000001500025000000000&quot;,
+          &quot;building_records&quot;: 9
+        },
+        {
+          &quot;parcel_id&quot;: 21,
+          &quot;object_id&quot;: 3282168,
+          &quot;codigo&quot;: &quot;520010103000000320016000000000&quot;,
+          &quot;building_records&quot;: 8
+        },
+        {
+          &quot;parcel_id&quot;: 20,
+          &quot;object_id&quot;: 3282167,
+          &quot;codigo&quot;: &quot;520010103000000320801800000051&quot;,
+          &quot;building_records&quot;: 8
+        },
+        {
+          &quot;parcel_id&quot;: 382,
+          &quot;object_id&quot;: 3282529,
+          &quot;codigo&quot;: &quot;520010103000002340013000000000&quot;,
+          &quot;building_records&quot;: 8
+        },
+        {
+          &quot;parcel_id&quot;: 278,
+          &quot;object_id&quot;: 3282425,
+          &quot;codigo&quot;: &quot;520010103000002600013000000000&quot;,
+          &quot;building_records&quot;: 8
+        },
+        {
+          &quot;parcel_id&quot;: 19,
+          &quot;object_id&quot;: 3282166,
+          &quot;codigo&quot;: &quot;520010103000000320801800000042&quot;,
+          &quot;building_records&quot;: 7
+        },
+        {
+          &quot;parcel_id&quot;: 318,
+          &quot;object_id&quot;: 3282465,
+          &quot;codigo&quot;: &quot;520010103000000630801800000003&quot;,
+          &quot;building_records&quot;: 7
+        },
+        {
+          &quot;parcel_id&quot;: 218,
+          &quot;object_id&quot;: 3282365,
+          &quot;codigo&quot;: &quot;520010103000002590902900000000&quot;,
+          &quot;building_records&quot;: 7
+        },
+        {
+          &quot;parcel_id&quot;: 450,
+          &quot;object_id&quot;: 3282597,
+          &quot;codigo&quot;: &quot;520010103000002610018000000000&quot;,
+          &quot;building_records&quot;: 7
+        },
+        {
+          &quot;parcel_id&quot;: 279,
+          &quot;object_id&quot;: 3282426,
+          &quot;codigo&quot;: &quot;520010103000002680801800000015&quot;,
+          &quot;building_records&quot;: 7
+        },
+        {
+          &quot;parcel_id&quot;: 249,
+          &quot;object_id&quot;: 3282396,
+          &quot;codigo&quot;: &quot;520010104000000030017000000000&quot;,
+          &quot;building_records&quot;: 7
+        },
+        {
+          &quot;parcel_id&quot;: 174,
+          &quot;object_id&quot;: 3282321,
+          &quot;codigo&quot;: &quot;520010104000002430016000000000&quot;,
+          &quot;building_records&quot;: 7
+        },
+        {
+          &quot;parcel_id&quot;: 332,
+          &quot;object_id&quot;: 3282479,
+          &quot;codigo&quot;: &quot;520010103000000210009000000000&quot;,
+          &quot;building_records&quot;: 6
+        },
+        {
+          &quot;parcel_id&quot;: 150,
+          &quot;object_id&quot;: 3282297,
+          &quot;codigo&quot;: &quot;520010103000000210010000000000&quot;,
+          &quot;building_records&quot;: 6
+        },
+        {
+          &quot;parcel_id&quot;: 288,
+          &quot;object_id&quot;: 3282435,
+          &quot;codigo&quot;: &quot;520010103000000210012000000000&quot;,
+          &quot;building_records&quot;: 6
+        },
+        {
+          &quot;parcel_id&quot;: 340,
+          &quot;object_id&quot;: 3282487,
+          &quot;codigo&quot;: &quot;520010103000000210013000000000&quot;,
+          &quot;building_records&quot;: 6
+        },
+        {
+          &quot;parcel_id&quot;: 390,
+          &quot;object_id&quot;: 3282537,
+          &quot;codigo&quot;: &quot;520010103000000280001000000000&quot;,
+          &quot;building_records&quot;: 6
+        },
+        {
+          &quot;parcel_id&quot;: 380,
+          &quot;object_id&quot;: 3282527,
+          &quot;codigo&quot;: &quot;520010103000000280029000000000&quot;,
+          &quot;building_records&quot;: 6
+        },
+        {
+          &quot;parcel_id&quot;: 28,
+          &quot;object_id&quot;: 3282175,
+          &quot;codigo&quot;: &quot;520010103000000320801800000039&quot;,
+          &quot;building_records&quot;: 6
+        },
+        {
+          &quot;parcel_id&quot;: 389,
+          &quot;object_id&quot;: 3282536,
+          &quot;codigo&quot;: &quot;520010103000001500801800000094&quot;,
+          &quot;building_records&quot;: 6
+        },
+        {
+          &quot;parcel_id&quot;: 416,
+          &quot;object_id&quot;: 3282563,
+          &quot;codigo&quot;: &quot;520010103000002200105000000000&quot;,
+          &quot;building_records&quot;: 6
+        },
+        {
+          &quot;parcel_id&quot;: 32,
+          &quot;object_id&quot;: 3282179,
+          &quot;codigo&quot;: &quot;520010103000002720801800000009&quot;,
+          &quot;building_records&quot;: 6
+        },
+        {
+          &quot;parcel_id&quot;: 349,
+          &quot;object_id&quot;: 3282496,
+          &quot;codigo&quot;: &quot;520010103000002890005000000000&quot;,
+          &quot;building_records&quot;: 6
+        },
+        {
+          &quot;parcel_id&quot;: 91,
+          &quot;object_id&quot;: 3282238,
+          &quot;codigo&quot;: &quot;520010103000002890008000000000&quot;,
+          &quot;building_records&quot;: 6
+        },
+        {
+          &quot;parcel_id&quot;: 267,
+          &quot;object_id&quot;: 3282414,
+          &quot;codigo&quot;: &quot;520010104000000470014000000000&quot;,
+          &quot;building_records&quot;: 6
+        },
+        {
+          &quot;parcel_id&quot;: 245,
+          &quot;object_id&quot;: 3282392,
+          &quot;codigo&quot;: &quot;520010104000001330003000000000&quot;,
+          &quot;building_records&quot;: 6
+        },
+        {
+          &quot;parcel_id&quot;: 487,
+          &quot;object_id&quot;: 3282634,
+          &quot;codigo&quot;: &quot;520010104000004990801800000129&quot;,
+          &quot;building_records&quot;: 6
+        },
+        {
+          &quot;parcel_id&quot;: 67,
+          &quot;object_id&quot;: 3282214,
+          &quot;codigo&quot;: &quot;520010104000005890020000000000&quot;,
+          &quot;building_records&quot;: 6
+        },
+        {
+          &quot;parcel_id&quot;: 287,
+          &quot;object_id&quot;: 3282434,
+          &quot;codigo&quot;: &quot;520010103000000200013000000000&quot;,
+          &quot;building_records&quot;: 5
+        },
+        {
+          &quot;parcel_id&quot;: 227,
+          &quot;object_id&quot;: 3282374,
+          &quot;codigo&quot;: &quot;520010103000000210011000000000&quot;,
+          &quot;building_records&quot;: 5
+        },
+        {
+          &quot;parcel_id&quot;: 229,
+          &quot;object_id&quot;: 3282376,
+          &quot;codigo&quot;: &quot;520010103000000220006000000000&quot;,
+          &quot;building_records&quot;: 5
+        },
+        {
+          &quot;parcel_id&quot;: 17,
+          &quot;object_id&quot;: 3282164,
+          &quot;codigo&quot;: &quot;520010103000000220009000000000&quot;,
+          &quot;building_records&quot;: 5
+        },
+        {
+          &quot;parcel_id&quot;: 276,
+          &quot;object_id&quot;: 3282423,
+          &quot;codigo&quot;: &quot;520010103000000240058000000000&quot;,
+          &quot;building_records&quot;: 5
+        },
+        {
+          &quot;parcel_id&quot;: 159,
+          &quot;object_id&quot;: 3282306,
+          &quot;codigo&quot;: &quot;520010103000000260003000000000&quot;,
+          &quot;building_records&quot;: 5
+        },
+        {
+          &quot;parcel_id&quot;: 441,
+          &quot;object_id&quot;: 3282588,
+          &quot;codigo&quot;: &quot;520010103000000260013000000000&quot;,
+          &quot;building_records&quot;: 5
+        },
+        {
+          &quot;parcel_id&quot;: 48,
+          &quot;object_id&quot;: 3282195,
+          &quot;codigo&quot;: &quot;520010103000000260016000000000&quot;,
+          &quot;building_records&quot;: 5
+        },
+        {
+          &quot;parcel_id&quot;: 438,
+          &quot;object_id&quot;: 3282585,
+          &quot;codigo&quot;: &quot;520010103000000260018000000000&quot;,
+          &quot;building_records&quot;: 5
+        },
+        {
+          &quot;parcel_id&quot;: 38,
+          &quot;object_id&quot;: 3282185,
+          &quot;codigo&quot;: &quot;520010103000000270009000000000&quot;,
+          &quot;building_records&quot;: 5
+        },
+        {
+          &quot;parcel_id&quot;: 377,
+          &quot;object_id&quot;: 3282524,
+          &quot;codigo&quot;: &quot;520010103000000280004000000000&quot;,
+          &quot;building_records&quot;: 5
+        },
+        {
+          &quot;parcel_id&quot;: 422,
+          &quot;object_id&quot;: 3282569,
+          &quot;codigo&quot;: &quot;520010103000000280023000000000&quot;,
+          &quot;building_records&quot;: 5
+        },
+        {
+          &quot;parcel_id&quot;: 35,
+          &quot;object_id&quot;: 3282182,
+          &quot;codigo&quot;: &quot;520010103000000320801800000035&quot;,
+          &quot;building_records&quot;: 5
+        },
+        {
+          &quot;parcel_id&quot;: 149,
+          &quot;object_id&quot;: 3282296,
+          &quot;codigo&quot;: &quot;520010103000000560051000000000&quot;,
+          &quot;building_records&quot;: 5
+        },
+        {
+          &quot;parcel_id&quot;: 7,
+          &quot;object_id&quot;: 3282154,
+          &quot;codigo&quot;: &quot;520010103000001000011000000000&quot;,
+          &quot;building_records&quot;: 5
+        },
+        {
+          &quot;parcel_id&quot;: 388,
+          &quot;object_id&quot;: 3282535,
+          &quot;codigo&quot;: &quot;520010103000001500109000000000&quot;,
+          &quot;building_records&quot;: 5
+        },
+        {
+          &quot;parcel_id&quot;: 440,
+          &quot;object_id&quot;: 3282587,
+          &quot;codigo&quot;: &quot;520010103000001500801800000048&quot;,
+          &quot;building_records&quot;: 5
+        },
+        {
+          &quot;parcel_id&quot;: 398,
+          &quot;object_id&quot;: 3282545,
+          &quot;codigo&quot;: &quot;520010103000001500801800000089&quot;,
+          &quot;building_records&quot;: 5
+        },
+        {
+          &quot;parcel_id&quot;: 228,
+          &quot;object_id&quot;: 3282375,
+          &quot;codigo&quot;: &quot;520010103000002170029000000000&quot;,
+          &quot;building_records&quot;: 5
+        },
+        {
+          &quot;parcel_id&quot;: 110,
+          &quot;object_id&quot;: 3282257,
+          &quot;codigo&quot;: &quot;520010103000002200014000000000&quot;,
+          &quot;building_records&quot;: 5
+        },
+        {
+          &quot;parcel_id&quot;: 379,
+          &quot;object_id&quot;: 3282526,
+          &quot;codigo&quot;: &quot;520010103000002200901900000000&quot;,
+          &quot;building_records&quot;: 5
+        }
+      ],
+      &quot;truncated&quot;: true,
+      &quot;offset&quot;: 0
+    }
+  }
+]</pre></details><details><summary>Model-call usage</summary><pre>[
+  {
+    &quot;tokens_in&quot;: 944,
+    &quot;tokens_out&quot;: 142,
+    &quot;elapsed_seconds&quot;: 2.78
+  },
+  {
+    &quot;tokens_in&quot;: 2978,
+    &quot;tokens_out&quot;: 134,
+    &quot;elapsed_seconds&quot;: 5.601
+  }
+]</pre></details>
+</section>
+<section><h2>Q2 — How many building records were returned for each parcel in the original pilot?</h2><div class="pair"><div><h3>Expected reference evidence</h3><p>Existing baseline-derived SQL question 2, linked to baseline observation 3. Include parcels with no returned buildings. Counts describe building records, not occupancy. Empty results mean no parcel results are available for this scope.</p>
+<details><summary>Exact reference SQL</summary><pre>with selected as (select snapshot_id from igac.cadastral_snapshots where source_run_id = &#x27;20261109T062536Z-9fp_q80e&#x27;)
+select p.codigo as parcel_code, count(b.building_id) as returned_building_count
+from selected s join igac.parcels p on p.snapshot_id = s.snapshot_id
+left join igac.buildings b on b.snapshot_id = p.snapshot_id and b.terreno_codigo = p.codigo
+group by p.codigo order by returned_building_count desc, parcel_code;</pre></details>
+<details><summary>Actual SQL reference result</summary><pre>[
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000330001000000000&quot;,
+    &quot;returned_building_count&quot;: 21
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000001500025000000000&quot;,
+    &quot;returned_building_count&quot;: 9
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000320016000000000&quot;,
+    &quot;returned_building_count&quot;: 8
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000320801800000051&quot;,
+    &quot;returned_building_count&quot;: 8
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002340013000000000&quot;,
+    &quot;returned_building_count&quot;: 8
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002600013000000000&quot;,
+    &quot;returned_building_count&quot;: 8
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000320801800000042&quot;,
+    &quot;returned_building_count&quot;: 7
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000630801800000003&quot;,
+    &quot;returned_building_count&quot;: 7
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002590902900000000&quot;,
+    &quot;returned_building_count&quot;: 7
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002610018000000000&quot;,
+    &quot;returned_building_count&quot;: 7
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002680801800000015&quot;,
+    &quot;returned_building_count&quot;: 7
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000000030017000000000&quot;,
+    &quot;returned_building_count&quot;: 7
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000002430016000000000&quot;,
+    &quot;returned_building_count&quot;: 7
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000210009000000000&quot;,
+    &quot;returned_building_count&quot;: 6
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000210010000000000&quot;,
+    &quot;returned_building_count&quot;: 6
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000210012000000000&quot;,
+    &quot;returned_building_count&quot;: 6
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000210013000000000&quot;,
+    &quot;returned_building_count&quot;: 6
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000280001000000000&quot;,
+    &quot;returned_building_count&quot;: 6
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000280029000000000&quot;,
+    &quot;returned_building_count&quot;: 6
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000320801800000039&quot;,
+    &quot;returned_building_count&quot;: 6
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000001500801800000094&quot;,
+    &quot;returned_building_count&quot;: 6
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002200105000000000&quot;,
+    &quot;returned_building_count&quot;: 6
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002720801800000009&quot;,
+    &quot;returned_building_count&quot;: 6
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002890005000000000&quot;,
+    &quot;returned_building_count&quot;: 6
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002890008000000000&quot;,
+    &quot;returned_building_count&quot;: 6
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000000470014000000000&quot;,
+    &quot;returned_building_count&quot;: 6
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000001330003000000000&quot;,
+    &quot;returned_building_count&quot;: 6
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000004990801800000129&quot;,
+    &quot;returned_building_count&quot;: 6
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000005890020000000000&quot;,
+    &quot;returned_building_count&quot;: 6
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000200013000000000&quot;,
+    &quot;returned_building_count&quot;: 5
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000210011000000000&quot;,
+    &quot;returned_building_count&quot;: 5
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000220006000000000&quot;,
+    &quot;returned_building_count&quot;: 5
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000220009000000000&quot;,
+    &quot;returned_building_count&quot;: 5
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000240058000000000&quot;,
+    &quot;returned_building_count&quot;: 5
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000260003000000000&quot;,
+    &quot;returned_building_count&quot;: 5
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000260013000000000&quot;,
+    &quot;returned_building_count&quot;: 5
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000260016000000000&quot;,
+    &quot;returned_building_count&quot;: 5
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000260018000000000&quot;,
+    &quot;returned_building_count&quot;: 5
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000270009000000000&quot;,
+    &quot;returned_building_count&quot;: 5
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000280004000000000&quot;,
+    &quot;returned_building_count&quot;: 5
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000280023000000000&quot;,
+    &quot;returned_building_count&quot;: 5
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000320801800000035&quot;,
+    &quot;returned_building_count&quot;: 5
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000560051000000000&quot;,
+    &quot;returned_building_count&quot;: 5
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000001000011000000000&quot;,
+    &quot;returned_building_count&quot;: 5
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000001500109000000000&quot;,
+    &quot;returned_building_count&quot;: 5
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000001500801800000048&quot;,
+    &quot;returned_building_count&quot;: 5
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000001500801800000089&quot;,
+    &quot;returned_building_count&quot;: 5
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002170029000000000&quot;,
+    &quot;returned_building_count&quot;: 5
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002200014000000000&quot;,
+    &quot;returned_building_count&quot;: 5
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002200901900000000&quot;,
+    &quot;returned_building_count&quot;: 5
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002590012000000000&quot;,
+    &quot;returned_building_count&quot;: 5
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002590016000000000&quot;,
+    &quot;returned_building_count&quot;: 5
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002610014000000000&quot;,
+    &quot;returned_building_count&quot;: 5
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002680801800000004&quot;,
+    &quot;returned_building_count&quot;: 5
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002680801800000012&quot;,
+    &quot;returned_building_count&quot;: 5
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002690801800000004&quot;,
+    &quot;returned_building_count&quot;: 5
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002720801800000011&quot;,
+    &quot;returned_building_count&quot;: 5
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002940038000000000&quot;,
+    &quot;returned_building_count&quot;: 5
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000003340005000000000&quot;,
+    &quot;returned_building_count&quot;: 5
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000000190012000000000&quot;,
+    &quot;returned_building_count&quot;: 5
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000000660044000000000&quot;,
+    &quot;returned_building_count&quot;: 5
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000000710039000000000&quot;,
+    &quot;returned_building_count&quot;: 5
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000001160007000000000&quot;,
+    &quot;returned_building_count&quot;: 5
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000002170005000000000&quot;,
+    &quot;returned_building_count&quot;: 5
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000004990801800000119&quot;,
+    &quot;returned_building_count&quot;: 5
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000004990801800000146&quot;,
+    &quot;returned_building_count&quot;: 5
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000004990801800000148&quot;,
+    &quot;returned_building_count&quot;: 5
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000004990801800000208&quot;,
+    &quot;returned_building_count&quot;: 5
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000004990801800000213&quot;,
+    &quot;returned_building_count&quot;: 5
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000210002000000000&quot;,
+    &quot;returned_building_count&quot;: 4
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000210005000000000&quot;,
+    &quot;returned_building_count&quot;: 4
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000240001000000000&quot;,
+    &quot;returned_building_count&quot;: 4
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000240018000000000&quot;,
+    &quot;returned_building_count&quot;: 4
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000270013000000000&quot;,
+    &quot;returned_building_count&quot;: 4
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000280006000000000&quot;,
+    &quot;returned_building_count&quot;: 4
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000280012000000000&quot;,
+    &quot;returned_building_count&quot;: 4
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000280013000000000&quot;,
+    &quot;returned_building_count&quot;: 4
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000280026000000000&quot;,
+    &quot;returned_building_count&quot;: 4
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000280902900000000&quot;,
+    &quot;returned_building_count&quot;: 4
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000290008000000000&quot;,
+    &quot;returned_building_count&quot;: 4
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000300013000000000&quot;,
+    &quot;returned_building_count&quot;: 4
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000310014000000000&quot;,
+    &quot;returned_building_count&quot;: 4
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000310020000000000&quot;,
+    &quot;returned_building_count&quot;: 4
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000320801800000044&quot;,
+    &quot;returned_building_count&quot;: 4
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000330903900000000&quot;,
+    &quot;returned_building_count&quot;: 4
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000970007000000000&quot;,
+    &quot;returned_building_count&quot;: 4
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000001500150000000000&quot;,
+    &quot;returned_building_count&quot;: 4
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000001500801800000090&quot;,
+    &quot;returned_building_count&quot;: 4
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002130005000000000&quot;,
+    &quot;returned_building_count&quot;: 4
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002170022000000000&quot;,
+    &quot;returned_building_count&quot;: 4
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002170024000000000&quot;,
+    &quot;returned_building_count&quot;: 4
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002180020000000000&quot;,
+    &quot;returned_building_count&quot;: 4
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002190002000000000&quot;,
+    &quot;returned_building_count&quot;: 4
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002190068000000000&quot;,
+    &quot;returned_building_count&quot;: 4
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002210019000000000&quot;,
+    &quot;returned_building_count&quot;: 4
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002210034000000000&quot;,
+    &quot;returned_building_count&quot;: 4
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002460007000000000&quot;,
+    &quot;returned_building_count&quot;: 4
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002460009000000000&quot;,
+    &quot;returned_building_count&quot;: 4
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002590013000000000&quot;,
+    &quot;returned_building_count&quot;: 4
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002590014000000000&quot;,
+    &quot;returned_building_count&quot;: 4
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002600003000000000&quot;,
+    &quot;returned_building_count&quot;: 4
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002680801800000010&quot;,
+    &quot;returned_building_count&quot;: 4
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002690801800000001&quot;,
+    &quot;returned_building_count&quot;: 4
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002720801800000006&quot;,
+    &quot;returned_building_count&quot;: 4
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002890006000000000&quot;,
+    &quot;returned_building_count&quot;: 4
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000003050801800000007&quot;,
+    &quot;returned_building_count&quot;: 4
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000003050801800000008&quot;,
+    &quot;returned_building_count&quot;: 4
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000003050801800000035&quot;,
+    &quot;returned_building_count&quot;: 4
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000003350018000000000&quot;,
+    &quot;returned_building_count&quot;: 4
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000000050037000000000&quot;,
+    &quot;returned_building_count&quot;: 4
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000002430006000000000&quot;,
+    &quot;returned_building_count&quot;: 4
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000002870001000000000&quot;,
+    &quot;returned_building_count&quot;: 4
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000002920011000000000&quot;,
+    &quot;returned_building_count&quot;: 4
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000003040023000000000&quot;,
+    &quot;returned_building_count&quot;: 4
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000003720010000000000&quot;,
+    &quot;returned_building_count&quot;: 4
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000004990801800000145&quot;,
+    &quot;returned_building_count&quot;: 4
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000004990801800000175&quot;,
+    &quot;returned_building_count&quot;: 4
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000006040005000000000&quot;,
+    &quot;returned_building_count&quot;: 4
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000007080048000000000&quot;,
+    &quot;returned_building_count&quot;: 4
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000170006000000000&quot;,
+    &quot;returned_building_count&quot;: 3
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000210004000000000&quot;,
+    &quot;returned_building_count&quot;: 3
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000230004000000000&quot;,
+    &quot;returned_building_count&quot;: 3
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000230006000000000&quot;,
+    &quot;returned_building_count&quot;: 3
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000240011000000000&quot;,
+    &quot;returned_building_count&quot;: 3
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000240014000000000&quot;,
+    &quot;returned_building_count&quot;: 3
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000240024000000000&quot;,
+    &quot;returned_building_count&quot;: 3
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000240034000000000&quot;,
+    &quot;returned_building_count&quot;: 3
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000240051000000000&quot;,
+    &quot;returned_building_count&quot;: 3
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000260007000000000&quot;,
+    &quot;returned_building_count&quot;: 3
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000260034000000000&quot;,
+    &quot;returned_building_count&quot;: 3
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000270015000000000&quot;,
+    &quot;returned_building_count&quot;: 3
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000280007000000000&quot;,
+    &quot;returned_building_count&quot;: 3
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000280009000000000&quot;,
+    &quot;returned_building_count&quot;: 3
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000280015000000000&quot;,
+    &quot;returned_building_count&quot;: 3
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000280036000000000&quot;,
+    &quot;returned_building_count&quot;: 3
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000300003000000000&quot;,
+    &quot;returned_building_count&quot;: 3
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000310003000000000&quot;,
+    &quot;returned_building_count&quot;: 3
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000310009000000000&quot;,
+    &quot;returned_building_count&quot;: 3
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000320006000000000&quot;,
+    &quot;returned_building_count&quot;: 3
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000320801800000028&quot;,
+    &quot;returned_building_count&quot;: 3
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000580801800000004&quot;,
+    &quot;returned_building_count&quot;: 3
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000001080112000000000&quot;,
+    &quot;returned_building_count&quot;: 3
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000001500801800000091&quot;,
+    &quot;returned_building_count&quot;: 3
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000001500801800000092&quot;,
+    &quot;returned_building_count&quot;: 3
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002120016000000000&quot;,
+    &quot;returned_building_count&quot;: 3
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002200001000000000&quot;,
+    &quot;returned_building_count&quot;: 3
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002200005000000000&quot;,
+    &quot;returned_building_count&quot;: 3
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002200007000000000&quot;,
+    &quot;returned_building_count&quot;: 3
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002200016000000000&quot;,
+    &quot;returned_building_count&quot;: 3
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002210035000000000&quot;,
+    &quot;returned_building_count&quot;: 3
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002250021000000000&quot;,
+    &quot;returned_building_count&quot;: 3
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002340014000000000&quot;,
+    &quot;returned_building_count&quot;: 3
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002340801800000105&quot;,
+    &quot;returned_building_count&quot;: 3
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002340801800000106&quot;,
+    &quot;returned_building_count&quot;: 3
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002340801800000107&quot;,
+    &quot;returned_building_count&quot;: 3
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002340801800000108&quot;,
+    &quot;returned_building_count&quot;: 3
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002340801800000109&quot;,
+    &quot;returned_building_count&quot;: 3
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002340801800000110&quot;,
+    &quot;returned_building_count&quot;: 3
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002340801800000111&quot;,
+    &quot;returned_building_count&quot;: 3
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002340801800000112&quot;,
+    &quot;returned_building_count&quot;: 3
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002340801800000113&quot;,
+    &quot;returned_building_count&quot;: 3
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002340801800000114&quot;,
+    &quot;returned_building_count&quot;: 3
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002340801800000115&quot;,
+    &quot;returned_building_count&quot;: 3
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002340801800000116&quot;,
+    &quot;returned_building_count&quot;: 3
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002340801800000117&quot;,
+    &quot;returned_building_count&quot;: 3
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002340801800000118&quot;,
+    &quot;returned_building_count&quot;: 3
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002340801800000119&quot;,
+    &quot;returned_building_count&quot;: 3
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002340801800000120&quot;,
+    &quot;returned_building_count&quot;: 3
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002340801800000121&quot;,
+    &quot;returned_building_count&quot;: 3
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002340801800000122&quot;,
+    &quot;returned_building_count&quot;: 3
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002340801800000123&quot;,
+    &quot;returned_building_count&quot;: 3
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002340801800000124&quot;,
+    &quot;returned_building_count&quot;: 3
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002340801800000125&quot;,
+    &quot;returned_building_count&quot;: 3
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002340801800000126&quot;,
+    &quot;returned_building_count&quot;: 3
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002340801800000127&quot;,
+    &quot;returned_building_count&quot;: 3
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002340801800000129&quot;,
+    &quot;returned_building_count&quot;: 3
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002460014000000000&quot;,
+    &quot;returned_building_count&quot;: 3
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002560005000000000&quot;,
+    &quot;returned_building_count&quot;: 3
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002560014000000000&quot;,
+    &quot;returned_building_count&quot;: 3
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002560016000000000&quot;,
+    &quot;returned_building_count&quot;: 3
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002600018000000000&quot;,
+    &quot;returned_building_count&quot;: 3
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002610002000000000&quot;,
+    &quot;returned_building_count&quot;: 3
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002610004000000000&quot;,
+    &quot;returned_building_count&quot;: 3
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002610009000000000&quot;,
+    &quot;returned_building_count&quot;: 3
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002610903900000000&quot;,
+    &quot;returned_building_count&quot;: 3
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002700801800000002&quot;,
+    &quot;returned_building_count&quot;: 3
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002700801800000006&quot;,
+    &quot;returned_building_count&quot;: 3
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002900009000000000&quot;,
+    &quot;returned_building_count&quot;: 3
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000003050801800000027&quot;,
+    &quot;returned_building_count&quot;: 3
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000003340008000000000&quot;,
+    &quot;returned_building_count&quot;: 3
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000000060025000000000&quot;,
+    &quot;returned_building_count&quot;: 3
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000000110002000000000&quot;,
+    &quot;returned_building_count&quot;: 3
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000000170022000000000&quot;,
+    &quot;returned_building_count&quot;: 3
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000000170059000000000&quot;,
+    &quot;returned_building_count&quot;: 3
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000000570012000000000&quot;,
+    &quot;returned_building_count&quot;: 3
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000000670011000000000&quot;,
+    &quot;returned_building_count&quot;: 3
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000000830003000000000&quot;,
+    &quot;returned_building_count&quot;: 3
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000001180001000000000&quot;,
+    &quot;returned_building_count&quot;: 3
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000001470012000000000&quot;,
+    &quot;returned_building_count&quot;: 3
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000001660039000000000&quot;,
+    &quot;returned_building_count&quot;: 3
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000001790040000000000&quot;,
+    &quot;returned_building_count&quot;: 3
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000001980044000000000&quot;,
+    &quot;returned_building_count&quot;: 3
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000002020003000000000&quot;,
+    &quot;returned_building_count&quot;: 3
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000002020034000000000&quot;,
+    &quot;returned_building_count&quot;: 3
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000002020047000000000&quot;,
+    &quot;returned_building_count&quot;: 3
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000002090016000000000&quot;,
+    &quot;returned_building_count&quot;: 3
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000002190046000000000&quot;,
+    &quot;returned_building_count&quot;: 3
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000002990026000000000&quot;,
+    &quot;returned_building_count&quot;: 3
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000003810012000000000&quot;,
+    &quot;returned_building_count&quot;: 3
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000004990012000000000&quot;,
+    &quot;returned_building_count&quot;: 3
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000004990023000000000&quot;,
+    &quot;returned_building_count&quot;: 3
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000004990801800000124&quot;,
+    &quot;returned_building_count&quot;: 3
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000004990801800000164&quot;,
+    &quot;returned_building_count&quot;: 3
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000004990801800000192&quot;,
+    &quot;returned_building_count&quot;: 3
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000004990801800000200&quot;,
+    &quot;returned_building_count&quot;: 3
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000004990801800000206&quot;,
+    &quot;returned_building_count&quot;: 3
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000005930011000000000&quot;,
+    &quot;returned_building_count&quot;: 3
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000006680006000000000&quot;,
+    &quot;returned_building_count&quot;: 3
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000009080006000000000&quot;,
+    &quot;returned_building_count&quot;: 3
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000010240025000000000&quot;,
+    &quot;returned_building_count&quot;: 3
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000010330902900000000&quot;,
+    &quot;returned_building_count&quot;: 3
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000240003000000000&quot;,
+    &quot;returned_building_count&quot;: 2
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000240007000000000&quot;,
+    &quot;returned_building_count&quot;: 2
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000240020000000000&quot;,
+    &quot;returned_building_count&quot;: 2
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000240050000000000&quot;,
+    &quot;returned_building_count&quot;: 2
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000240052000000000&quot;,
+    &quot;returned_building_count&quot;: 2
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000240071000000000&quot;,
+    &quot;returned_building_count&quot;: 2
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000240075000000000&quot;,
+    &quot;returned_building_count&quot;: 2
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000240082000000000&quot;,
+    &quot;returned_building_count&quot;: 2
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000260005000000000&quot;,
+    &quot;returned_building_count&quot;: 2
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000260031000000000&quot;,
+    &quot;returned_building_count&quot;: 2
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000260032000000000&quot;,
+    &quot;returned_building_count&quot;: 2
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000260903900000000&quot;,
+    &quot;returned_building_count&quot;: 2
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000270035000000000&quot;,
+    &quot;returned_building_count&quot;: 2
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000280005000000000&quot;,
+    &quot;returned_building_count&quot;: 2
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000280018000000000&quot;,
+    &quot;returned_building_count&quot;: 2
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000280031000000000&quot;,
+    &quot;returned_building_count&quot;: 2
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000280032000000000&quot;,
+    &quot;returned_building_count&quot;: 2
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000280906900000000&quot;,
+    &quot;returned_building_count&quot;: 2
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000290006000000000&quot;,
+    &quot;returned_building_count&quot;: 2
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000310016000000000&quot;,
+    &quot;returned_building_count&quot;: 2
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000570801800000003&quot;,
+    &quot;returned_building_count&quot;: 2
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000570801800000005&quot;,
+    &quot;returned_building_count&quot;: 2
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000590801800000001&quot;,
+    &quot;returned_building_count&quot;: 2
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000600801800000004&quot;,
+    &quot;returned_building_count&quot;: 2
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000600801800000006&quot;,
+    &quot;returned_building_count&quot;: 2
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000600801800000009&quot;,
+    &quot;returned_building_count&quot;: 2
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000610801800000002&quot;,
+    &quot;returned_building_count&quot;: 2
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000610801800000005&quot;,
+    &quot;returned_building_count&quot;: 2
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000630801800000004&quot;,
+    &quot;returned_building_count&quot;: 2
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000630801800000005&quot;,
+    &quot;returned_building_count&quot;: 2
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000001500108000000000&quot;,
+    &quot;returned_building_count&quot;: 2
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000001500139000000000&quot;,
+    &quot;returned_building_count&quot;: 2
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000001500140000000000&quot;,
+    &quot;returned_building_count&quot;: 2
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000001500141000000000&quot;,
+    &quot;returned_building_count&quot;: 2
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000001500154000000000&quot;,
+    &quot;returned_building_count&quot;: 2
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000001500801800000088&quot;,
+    &quot;returned_building_count&quot;: 2
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002120008000000000&quot;,
+    &quot;returned_building_count&quot;: 2
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002120012000000000&quot;,
+    &quot;returned_building_count&quot;: 2
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002130002000000000&quot;,
+    &quot;returned_building_count&quot;: 2
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002130003000000000&quot;,
+    &quot;returned_building_count&quot;: 2
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002130006000000000&quot;,
+    &quot;returned_building_count&quot;: 2
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002130007000000000&quot;,
+    &quot;returned_building_count&quot;: 2
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002130008000000000&quot;,
+    &quot;returned_building_count&quot;: 2
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002170026000000000&quot;,
+    &quot;returned_building_count&quot;: 2
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002190071000000000&quot;,
+    &quot;returned_building_count&quot;: 2
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002200006000000000&quot;,
+    &quot;returned_building_count&quot;: 2
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002200008000000000&quot;,
+    &quot;returned_building_count&quot;: 2
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002200012000000000&quot;,
+    &quot;returned_building_count&quot;: 2
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002200013000000000&quot;,
+    &quot;returned_building_count&quot;: 2
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002200018000000000&quot;,
+    &quot;returned_building_count&quot;: 2
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002200138000000000&quot;,
+    &quot;returned_building_count&quot;: 2
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002210026000000000&quot;,
+    &quot;returned_building_count&quot;: 2
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002210028000000000&quot;,
+    &quot;returned_building_count&quot;: 2
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002250003000000000&quot;,
+    &quot;returned_building_count&quot;: 2
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002250018000000000&quot;,
+    &quot;returned_building_count&quot;: 2
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002340015000000000&quot;,
+    &quot;returned_building_count&quot;: 2
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002340016000000000&quot;,
+    &quot;returned_building_count&quot;: 2
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002340018000000000&quot;,
+    &quot;returned_building_count&quot;: 2
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002340901900000000&quot;,
+    &quot;returned_building_count&quot;: 2
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002590011000000000&quot;,
+    &quot;returned_building_count&quot;: 2
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002600011000000000&quot;,
+    &quot;returned_building_count&quot;: 2
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002610001000000000&quot;,
+    &quot;returned_building_count&quot;: 2
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002610008000000000&quot;,
+    &quot;returned_building_count&quot;: 2
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002610010000000000&quot;,
+    &quot;returned_building_count&quot;: 2
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002610015000000000&quot;,
+    &quot;returned_building_count&quot;: 2
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002700801800000001&quot;,
+    &quot;returned_building_count&quot;: 2
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002890007000000000&quot;,
+    &quot;returned_building_count&quot;: 2
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002890009000000000&quot;,
+    &quot;returned_building_count&quot;: 2
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000003050801800000030&quot;,
+    &quot;returned_building_count&quot;: 2
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000003350903900000000&quot;,
+    &quot;returned_building_count&quot;: 2
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000003680005000000000&quot;,
+    &quot;returned_building_count&quot;: 2
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000000040020000000000&quot;,
+    &quot;returned_building_count&quot;: 2
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000000040022000000000&quot;,
+    &quot;returned_building_count&quot;: 2
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000000110052000000000&quot;,
+    &quot;returned_building_count&quot;: 2
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000000110061000000000&quot;,
+    &quot;returned_building_count&quot;: 2
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000000110067000000000&quot;,
+    &quot;returned_building_count&quot;: 2
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000000110098000000000&quot;,
+    &quot;returned_building_count&quot;: 2
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000000170003000000000&quot;,
+    &quot;returned_building_count&quot;: 2
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000000260004000000000&quot;,
+    &quot;returned_building_count&quot;: 2
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000000470902900000000&quot;,
+    &quot;returned_building_count&quot;: 2
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000001470005000000000&quot;,
+    &quot;returned_building_count&quot;: 2
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000001470010000000000&quot;,
+    &quot;returned_building_count&quot;: 2
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000001470021000000000&quot;,
+    &quot;returned_building_count&quot;: 2
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000001810042000000000&quot;,
+    &quot;returned_building_count&quot;: 2
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000001810043000000000&quot;,
+    &quot;returned_building_count&quot;: 2
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000001810056000000000&quot;,
+    &quot;returned_building_count&quot;: 2
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000001830002000000000&quot;,
+    &quot;returned_building_count&quot;: 2
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000001840012000000000&quot;,
+    &quot;returned_building_count&quot;: 2
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000001990020000000000&quot;,
+    &quot;returned_building_count&quot;: 2
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000002020126000000000&quot;,
+    &quot;returned_building_count&quot;: 2
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000002020162000000000&quot;,
+    &quot;returned_building_count&quot;: 2
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000002210025000000000&quot;,
+    &quot;returned_building_count&quot;: 2
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000002330003000000000&quot;,
+    &quot;returned_building_count&quot;: 2
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000002920007000000000&quot;,
+    &quot;returned_building_count&quot;: 2
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000002920019000000000&quot;,
+    &quot;returned_building_count&quot;: 2
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000003190001000000000&quot;,
+    &quot;returned_building_count&quot;: 2
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000003400001000000000&quot;,
+    &quot;returned_building_count&quot;: 2
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000003850008000000000&quot;,
+    &quot;returned_building_count&quot;: 2
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000004420010000000000&quot;,
+    &quot;returned_building_count&quot;: 2
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000005410801800000004&quot;,
+    &quot;returned_building_count&quot;: 2
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000005930005000000000&quot;,
+    &quot;returned_building_count&quot;: 2
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000008050004000000000&quot;,
+    &quot;returned_building_count&quot;: 2
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000008170009000000000&quot;,
+    &quot;returned_building_count&quot;: 2
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000009980025000000000&quot;,
+    &quot;returned_building_count&quot;: 2
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000170001000000000&quot;,
+    &quot;returned_building_count&quot;: 1
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000200014000000000&quot;,
+    &quot;returned_building_count&quot;: 1
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000230901900000000&quot;,
+    &quot;returned_building_count&quot;: 1
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000240097000000000&quot;,
+    &quot;returned_building_count&quot;: 1
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000260001000000000&quot;,
+    &quot;returned_building_count&quot;: 1
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000260012000000000&quot;,
+    &quot;returned_building_count&quot;: 1
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000270011000000000&quot;,
+    &quot;returned_building_count&quot;: 1
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000270019000000000&quot;,
+    &quot;returned_building_count&quot;: 1
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000270020000000000&quot;,
+    &quot;returned_building_count&quot;: 1
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000270022000000000&quot;,
+    &quot;returned_building_count&quot;: 1
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000280042000000000&quot;,
+    &quot;returned_building_count&quot;: 1
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000280905900000000&quot;,
+    &quot;returned_building_count&quot;: 1
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000330902900000000&quot;,
+    &quot;returned_building_count&quot;: 1
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000330905900000000&quot;,
+    &quot;returned_building_count&quot;: 1
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000330906900000000&quot;,
+    &quot;returned_building_count&quot;: 1
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000001080906900000000&quot;,
+    &quot;returned_building_count&quot;: 1
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000001500124000000000&quot;,
+    &quot;returned_building_count&quot;: 1
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000001500125000000000&quot;,
+    &quot;returned_building_count&quot;: 1
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000001500133000000000&quot;,
+    &quot;returned_building_count&quot;: 1
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000001500134000000000&quot;,
+    &quot;returned_building_count&quot;: 1
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000001500136000000000&quot;,
+    &quot;returned_building_count&quot;: 1
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000001500138000000000&quot;,
+    &quot;returned_building_count&quot;: 1
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000001500145000000000&quot;,
+    &quot;returned_building_count&quot;: 1
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000001500148000000000&quot;,
+    &quot;returned_building_count&quot;: 1
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000001500156000000000&quot;,
+    &quot;returned_building_count&quot;: 1
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000001500801800000050&quot;,
+    &quot;returned_building_count&quot;: 1
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000001500801800000051&quot;,
+    &quot;returned_building_count&quot;: 1
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000001500801800000093&quot;,
+    &quot;returned_building_count&quot;: 1
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000001840087000000000&quot;,
+    &quot;returned_building_count&quot;: 1
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002190069000000000&quot;,
+    &quot;returned_building_count&quot;: 1
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002210002000000000&quot;,
+    &quot;returned_building_count&quot;: 1
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002210008000000000&quot;,
+    &quot;returned_building_count&quot;: 1
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002210025000000000&quot;,
+    &quot;returned_building_count&quot;: 1
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002220023000000000&quot;,
+    &quot;returned_building_count&quot;: 1
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002220901900000000&quot;,
+    &quot;returned_building_count&quot;: 1
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002340011000000000&quot;,
+    &quot;returned_building_count&quot;: 1
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002340012000000000&quot;,
+    &quot;returned_building_count&quot;: 1
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002340017000000000&quot;,
+    &quot;returned_building_count&quot;: 1
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002340022000000000&quot;,
+    &quot;returned_building_count&quot;: 1
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002340023000000000&quot;,
+    &quot;returned_building_count&quot;: 1
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002340024000000000&quot;,
+    &quot;returned_building_count&quot;: 1
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002340026000000000&quot;,
+    &quot;returned_building_count&quot;: 1
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002340027000000000&quot;,
+    &quot;returned_building_count&quot;: 1
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002340801800000128&quot;,
+    &quot;returned_building_count&quot;: 1
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002340801800000130&quot;,
+    &quot;returned_building_count&quot;: 1
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002340902900000000&quot;,
+    &quot;returned_building_count&quot;: 1
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002340903900000000&quot;,
+    &quot;returned_building_count&quot;: 1
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002340904900000000&quot;,
+    &quot;returned_building_count&quot;: 1
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002340905900000000&quot;,
+    &quot;returned_building_count&quot;: 1
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002460013000000000&quot;,
+    &quot;returned_building_count&quot;: 1
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002560001000000000&quot;,
+    &quot;returned_building_count&quot;: 1
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002560002000000000&quot;,
+    &quot;returned_building_count&quot;: 1
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002610031000000000&quot;,
+    &quot;returned_building_count&quot;: 1
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002900003000000000&quot;,
+    &quot;returned_building_count&quot;: 1
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002900008000000000&quot;,
+    &quot;returned_building_count&quot;: 1
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000003050801800000011&quot;,
+    &quot;returned_building_count&quot;: 1
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000003350901900000000&quot;,
+    &quot;returned_building_count&quot;: 1
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000003350904900000000&quot;,
+    &quot;returned_building_count&quot;: 1
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000000100032000000000&quot;,
+    &quot;returned_building_count&quot;: 1
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000000110025000000000&quot;,
+    &quot;returned_building_count&quot;: 1
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000000110903900000000&quot;,
+    &quot;returned_building_count&quot;: 1
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000000170002000000000&quot;,
+    &quot;returned_building_count&quot;: 1
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000000170013000000000&quot;,
+    &quot;returned_building_count&quot;: 1
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000000170053000000000&quot;,
+    &quot;returned_building_count&quot;: 1
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000000170902900000000&quot;,
+    &quot;returned_building_count&quot;: 1
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000000570020000000000&quot;,
+    &quot;returned_building_count&quot;: 1
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000000810020000000000&quot;,
+    &quot;returned_building_count&quot;: 1
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000001440007000000000&quot;,
+    &quot;returned_building_count&quot;: 1
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000001510019000000000&quot;,
+    &quot;returned_building_count&quot;: 1
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000001520006000000000&quot;,
+    &quot;returned_building_count&quot;: 1
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000001690003000000000&quot;,
+    &quot;returned_building_count&quot;: 1
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000001890026000000000&quot;,
+    &quot;returned_building_count&quot;: 1
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000002020139000000000&quot;,
+    &quot;returned_building_count&quot;: 1
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000002020142000000000&quot;,
+    &quot;returned_building_count&quot;: 1
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000002020145000000000&quot;,
+    &quot;returned_building_count&quot;: 1
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000002190011000000000&quot;,
+    &quot;returned_building_count&quot;: 1
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000002190031000000000&quot;,
+    &quot;returned_building_count&quot;: 1
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000002190048000000000&quot;,
+    &quot;returned_building_count&quot;: 1
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000002350011000000000&quot;,
+    &quot;returned_building_count&quot;: 1
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000004910053000000000&quot;,
+    &quot;returned_building_count&quot;: 1
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000004910098000000000&quot;,
+    &quot;returned_building_count&quot;: 1
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000004910142000000000&quot;,
+    &quot;returned_building_count&quot;: 1
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000004910165000000000&quot;,
+    &quot;returned_building_count&quot;: 1
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000004920005000000000&quot;,
+    &quot;returned_building_count&quot;: 1
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000004990037000000000&quot;,
+    &quot;returned_building_count&quot;: 1
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000005440340000000000&quot;,
+    &quot;returned_building_count&quot;: 1
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000005440377000000000&quot;,
+    &quot;returned_building_count&quot;: 1
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000005850003000000000&quot;,
+    &quot;returned_building_count&quot;: 1
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000007080002000000000&quot;,
+    &quot;returned_building_count&quot;: 1
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000008060012000000000&quot;,
+    &quot;returned_building_count&quot;: 1
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000008080019000000000&quot;,
+    &quot;returned_building_count&quot;: 1
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000008670801800000003&quot;,
+    &quot;returned_building_count&quot;: 1
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000010240003000000000&quot;,
+    &quot;returned_building_count&quot;: 1
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000010240015000000000&quot;,
+    &quot;returned_building_count&quot;: 1
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000010240046000000000&quot;,
+    &quot;returned_building_count&quot;: 1
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000010330007000000000&quot;,
+    &quot;returned_building_count&quot;: 1
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000010330901900000000&quot;,
+    &quot;returned_building_count&quot;: 1
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000240019000000000&quot;,
+    &quot;returned_building_count&quot;: 0
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000000320013000000000&quot;,
+    &quot;returned_building_count&quot;: 0
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000001000001000000000&quot;,
+    &quot;returned_building_count&quot;: 0
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000001500127000000000&quot;,
+    &quot;returned_building_count&quot;: 0
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000001500137000000000&quot;,
+    &quot;returned_building_count&quot;: 0
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000001500142000000000&quot;,
+    &quot;returned_building_count&quot;: 0
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000001500143000000000&quot;,
+    &quot;returned_building_count&quot;: 0
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000001500144000000000&quot;,
+    &quot;returned_building_count&quot;: 0
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000001500146000000000&quot;,
+    &quot;returned_building_count&quot;: 0
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000001500155000000000&quot;,
+    &quot;returned_building_count&quot;: 0
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000001500801800000000&quot;,
+    &quot;returned_building_count&quot;: 0
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002210032000000000&quot;,
+    &quot;returned_building_count&quot;: 0
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002220041000000000&quot;,
+    &quot;returned_building_count&quot;: 0
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002220043000000000&quot;,
+    &quot;returned_building_count&quot;: 0
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002340028000000000&quot;,
+    &quot;returned_building_count&quot;: 0
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002610005000000000&quot;,
+    &quot;returned_building_count&quot;: 0
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002890013000000000&quot;,
+    &quot;returned_building_count&quot;: 0
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002900006000000000&quot;,
+    &quot;returned_building_count&quot;: 0
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002900010000000000&quot;,
+    &quot;returned_building_count&quot;: 0
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002910008000000000&quot;,
+    &quot;returned_building_count&quot;: 0
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002910013000000000&quot;,
+    &quot;returned_building_count&quot;: 0
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002910018000000000&quot;,
+    &quot;returned_building_count&quot;: 0
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002910024000000000&quot;,
+    &quot;returned_building_count&quot;: 0
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002910031000000000&quot;,
+    &quot;returned_building_count&quot;: 0
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002910033000000000&quot;,
+    &quot;returned_building_count&quot;: 0
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002920004000000000&quot;,
+    &quot;returned_building_count&quot;: 0
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002920008000000000&quot;,
+    &quot;returned_building_count&quot;: 0
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002920009000000000&quot;,
+    &quot;returned_building_count&quot;: 0
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002920012000000000&quot;,
+    &quot;returned_building_count&quot;: 0
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002940014000000000&quot;,
+    &quot;returned_building_count&quot;: 0
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002940016000000000&quot;,
+    &quot;returned_building_count&quot;: 0
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002940020000000000&quot;,
+    &quot;returned_building_count&quot;: 0
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002940022000000000&quot;,
+    &quot;returned_building_count&quot;: 0
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002940024000000000&quot;,
+    &quot;returned_building_count&quot;: 0
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002940025000000000&quot;,
+    &quot;returned_building_count&quot;: 0
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002940028000000000&quot;,
+    &quot;returned_building_count&quot;: 0
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002940046000000000&quot;,
+    &quot;returned_building_count&quot;: 0
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002940047000000000&quot;,
+    &quot;returned_building_count&quot;: 0
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002940058000000000&quot;,
+    &quot;returned_building_count&quot;: 0
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002940061000000000&quot;,
+    &quot;returned_building_count&quot;: 0
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002940071000000000&quot;,
+    &quot;returned_building_count&quot;: 0
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000002970801800000001&quot;,
+    &quot;returned_building_count&quot;: 0
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000003330005000000000&quot;,
+    &quot;returned_building_count&quot;: 0
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000003360001000000000&quot;,
+    &quot;returned_building_count&quot;: 0
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000003630001000000000&quot;,
+    &quot;returned_building_count&quot;: 0
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010103000003640001000000000&quot;,
+    &quot;returned_building_count&quot;: 0
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000000110108000000000&quot;,
+    &quot;returned_building_count&quot;: 0
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000000470032000000000&quot;,
+    &quot;returned_building_count&quot;: 0
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000000660066000000000&quot;,
+    &quot;returned_building_count&quot;: 0
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000002020004000000000&quot;,
+    &quot;returned_building_count&quot;: 0
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000002029999000000000&quot;,
+    &quot;returned_building_count&quot;: 0
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000002210034000000000&quot;,
+    &quot;returned_building_count&quot;: 0
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000003880001000000000&quot;,
+    &quot;returned_building_count&quot;: 0
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000004770001000000000&quot;,
+    &quot;returned_building_count&quot;: 0
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000004770309000000000&quot;,
+    &quot;returned_building_count&quot;: 0
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000004910104000000000&quot;,
+    &quot;returned_building_count&quot;: 0
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000004920039000000000&quot;,
+    &quot;returned_building_count&quot;: 0
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000004990218000000000&quot;,
+    &quot;returned_building_count&quot;: 0
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000005050009000000000&quot;,
+    &quot;returned_building_count&quot;: 0
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000005440015000000000&quot;,
+    &quot;returned_building_count&quot;: 0
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000005440320000000000&quot;,
+    &quot;returned_building_count&quot;: 0
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000005440321000000000&quot;,
+    &quot;returned_building_count&quot;: 0
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000005440329000000000&quot;,
+    &quot;returned_building_count&quot;: 0
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000005440330000000000&quot;,
+    &quot;returned_building_count&quot;: 0
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000005440347000000000&quot;,
+    &quot;returned_building_count&quot;: 0
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000005440348000000000&quot;,
+    &quot;returned_building_count&quot;: 0
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000005440368000000000&quot;,
+    &quot;returned_building_count&quot;: 0
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000005440370000000000&quot;,
+    &quot;returned_building_count&quot;: 0
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000005440371000000000&quot;,
+    &quot;returned_building_count&quot;: 0
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000005440374000000000&quot;,
+    &quot;returned_building_count&quot;: 0
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000005440375000000000&quot;,
+    &quot;returned_building_count&quot;: 0
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000005440378000000000&quot;,
+    &quot;returned_building_count&quot;: 0
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000005440379000000000&quot;,
+    &quot;returned_building_count&quot;: 0
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000005440380000000000&quot;,
+    &quot;returned_building_count&quot;: 0
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000005440381000000000&quot;,
+    &quot;returned_building_count&quot;: 0
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000007070024000000000&quot;,
+    &quot;returned_building_count&quot;: 0
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000009810001000000000&quot;,
+    &quot;returned_building_count&quot;: 0
+  },
+  {
+    &quot;parcel_code&quot;: &quot;520010104000010330005000000000&quot;,
+    &quot;returned_building_count&quot;: 0
+  }
+]</pre></details></div><div><h3>Actual chatbot answer</h3><pre>**Original Pasto IGAC pilot – building‑record counts per parcel**
+
+| Parcel ID | Building records returned |
+|-----------|---------------------------|
+| 293 | 21 |
+| 419 | 9 |
+| 21 | 8 |
+| 20 | 8 |
+| 382 | 8 |
+| 278 | 8 |
+| 19 | 7 |
+| 318 | 7 |
+| 218 | 7 |
+| 450 | 7 |
+| 279 | 7 |
+| 249 | 7 |
+| 174 | 7 |
+| 332 | 6 |
+| 150 | 6 |
+| 288 | 6 |
+| 340 | 6 |
+| 390 | 6 |
+| 380 | 6 |
+| 28 | 6 |
+| 389 | 6 |
+| 416 | 6 |
+| 32 | 6 |
+| 349 | 6 |
+| 91 | 6 |
+| 267 | 6 |
+| 245 | 6 |
+| 487 | 6 |
+| 67 | 6 |
+| 287 | 5 |
+| 227 | 5 |
+| 229 | 5 |
+| 17 | 5 |
+| 276 | 5 |
+| 159 | 5 |
+| 441 | 5 |
+| 48 | 5 |
+| 438 | 5 |
+| 38 | 5 |
+| 377 | 5 |
+| 422 | 5 |
+| 35 | 5 |
+| 149 | 5 |
+| 7 | 5 |
+| 388 | 5 |
+| 440 | 5 |
+| 398 | 5 |
+| 228 | 5 |
+| 110 | 5 |
+| 379 | 5 |
+
+*These are the first 50 parcels returned in the original pilot snapshot (snapshot 1, release 2026‑08‑31). The list is truncated; the full set contains 422 matched parcels and 1,218 building records in total.*
+
+**Summary of the pilot**
+
+- **Total parcels matched:** 422  
+- **Total building records returned:** 1,218  
+- **Average building records per matched parcel:** ≈ 2.88  
+
+*Evidence: snapshot metadata and summary from the `get_parcel_coverage` tool (snapshot original).*
+
+Sources (tool, parameters, returned rows): [{&quot;tool&quot;: &quot;get_data_freshness&quot;, &quot;arguments&quot;: {}, &quot;rows&quot;: 1, &quot;snapshot&quot;: null, &quot;truncated&quot;: false}, {&quot;tool&quot;: &quot;get_parcel_coverage&quot;, &quot;arguments&quot;: {&quot;snapshot&quot;: &quot;original&quot;}, &quot;rows&quot;: 50, &quot;snapshot&quot;: {&quot;snapshot_id&quot;: 1, &quot;municipality_code&quot;: &quot;52001&quot;, &quot;release_date&quot;: &quot;2026-08-31&quot;, &quot;fetched_at&quot;: &quot;2026-11-09T06:25:36.002791+00:00&quot;}, &quot;truncated&quot;: true}]</pre></div></div>
+<p>Technical status: ok; reference status: passed; input/output tokens: 3928/778; latency: 6.846 s; Free cost: $0.0; paid-equivalent: $0.00094784.</p><p>Grade: <strong>blank</strong>. Grading explanation: <strong>blank</strong>.</p>
+<details><summary>Actual tool traces, parameters and returned evidence</summary><pre>[
+  {
+    &quot;tool&quot;: &quot;get_data_freshness&quot;,
+    &quot;arguments&quot;: {},
+    &quot;result&quot;: {
+      &quot;rows&quot;: [
+        {
+          &quot;run_id&quot;: &quot;d914e77a-8516-4c73-ba37-cbd1946ddd71&quot;,
+          &quot;finished_at&quot;: &quot;2026-12-08T18:52:21.035682+00:00&quot;,
+          &quot;snapshot_id&quot;: 1,
+          &quot;trigger_type&quot;: &quot;scheduled&quot;,
+          &quot;release_date&quot;: &quot;2026-08-31&quot;
+        }
+      ],
+      &quot;measured_at&quot;: &quot;2026-12-09T01:42:54.400974+00:00&quot;
+    }
+  },
+  {
+    &quot;tool&quot;: &quot;get_parcel_coverage&quot;,
+    &quot;arguments&quot;: {
+      &quot;snapshot&quot;: &quot;original&quot;
+    },
+    &quot;result&quot;: {
+      &quot;snapshot&quot;: {
+        &quot;snapshot_id&quot;: 1,
+        &quot;municipality_code&quot;: &quot;52001&quot;,
+        &quot;release_date&quot;: &quot;2026-08-31&quot;,
+        &quot;fetched_at&quot;: &quot;2026-11-09T06:25:36.002791+00:00&quot;
+      },
+      &quot;summary&quot;: {
+        &quot;parcels&quot;: 500,
+        &quot;matched&quot;: 422,
+        &quot;unmatched&quot;: 78,
+        &quot;buildings&quot;: 1218
+      },
+      &quot;rows&quot;: [
+        {
+          &quot;parcel_id&quot;: 293,
+          &quot;object_id&quot;: 3282440,
+          &quot;codigo&quot;: &quot;520010103000000330001000000000&quot;,
+          &quot;building_records&quot;: 21
+        },
+        {
+          &quot;parcel_id&quot;: 419,
+          &quot;object_id&quot;: 3282566,
+          &quot;codigo&quot;: &quot;520010103000001500025000000000&quot;,
+          &quot;building_records&quot;: 9
+        },
+        {
+          &quot;parcel_id&quot;: 21,
+          &quot;object_id&quot;: 3282168,
+          &quot;codigo&quot;: &quot;520010103000000320016000000000&quot;,
+          &quot;building_records&quot;: 8
+        },
+        {
+          &quot;parcel_id&quot;: 20,
+          &quot;object_id&quot;: 3282167,
+          &quot;codigo&quot;: &quot;520010103000000320801800000051&quot;,
+          &quot;building_records&quot;: 8
+        },
+        {
+          &quot;parcel_id&quot;: 382,
+          &quot;object_id&quot;: 3282529,
+          &quot;codigo&quot;: &quot;520010103000002340013000000000&quot;,
+          &quot;building_records&quot;: 8
+        },
+        {
+          &quot;parcel_id&quot;: 278,
+          &quot;object_id&quot;: 3282425,
+          &quot;codigo&quot;: &quot;520010103000002600013000000000&quot;,
+          &quot;building_records&quot;: 8
+        },
+        {
+          &quot;parcel_id&quot;: 19,
+          &quot;object_id&quot;: 3282166,
+          &quot;codigo&quot;: &quot;520010103000000320801800000042&quot;,
+          &quot;building_records&quot;: 7
+        },
+        {
+          &quot;parcel_id&quot;: 318,
+          &quot;object_id&quot;: 3282465,
+          &quot;codigo&quot;: &quot;520010103000000630801800000003&quot;,
+          &quot;building_records&quot;: 7
+        },
+        {
+          &quot;parcel_id&quot;: 218,
+          &quot;object_id&quot;: 3282365,
+          &quot;codigo&quot;: &quot;520010103000002590902900000000&quot;,
+          &quot;building_records&quot;: 7
+        },
+        {
+          &quot;parcel_id&quot;: 450,
+          &quot;object_id&quot;: 3282597,
+          &quot;codigo&quot;: &quot;520010103000002610018000000000&quot;,
+          &quot;building_records&quot;: 7
+        },
+        {
+          &quot;parcel_id&quot;: 279,
+          &quot;object_id&quot;: 3282426,
+          &quot;codigo&quot;: &quot;520010103000002680801800000015&quot;,
+          &quot;building_records&quot;: 7
+        },
+        {
+          &quot;parcel_id&quot;: 249,
+          &quot;object_id&quot;: 3282396,
+          &quot;codigo&quot;: &quot;520010104000000030017000000000&quot;,
+          &quot;building_records&quot;: 7
+        },
+        {
+          &quot;parcel_id&quot;: 174,
+          &quot;object_id&quot;: 3282321,
+          &quot;codigo&quot;: &quot;520010104000002430016000000000&quot;,
+          &quot;building_records&quot;: 7
+        },
+        {
+          &quot;parcel_id&quot;: 332,
+          &quot;object_id&quot;: 3282479,
+          &quot;codigo&quot;: &quot;520010103000000210009000000000&quot;,
+          &quot;building_records&quot;: 6
+        },
+        {
+          &quot;parcel_id&quot;: 150,
+          &quot;object_id&quot;: 3282297,
+          &quot;codigo&quot;: &quot;520010103000000210010000000000&quot;,
+          &quot;building_records&quot;: 6
+        },
+        {
+          &quot;parcel_id&quot;: 288,
+          &quot;object_id&quot;: 3282435,
+          &quot;codigo&quot;: &quot;520010103000000210012000000000&quot;,
+          &quot;building_records&quot;: 6
+        },
+        {
+          &quot;parcel_id&quot;: 340,
+          &quot;object_id&quot;: 3282487,
+          &quot;codigo&quot;: &quot;520010103000000210013000000000&quot;,
+          &quot;building_records&quot;: 6
+        },
+        {
+          &quot;parcel_id&quot;: 390,
+          &quot;object_id&quot;: 3282537,
+          &quot;codigo&quot;: &quot;520010103000000280001000000000&quot;,
+          &quot;building_records&quot;: 6
+        },
+        {
+          &quot;parcel_id&quot;: 380,
+          &quot;object_id&quot;: 3282527,
+          &quot;codigo&quot;: &quot;520010103000000280029000000000&quot;,
+          &quot;building_records&quot;: 6
+        },
+        {
+          &quot;parcel_id&quot;: 28,
+          &quot;object_id&quot;: 3282175,
+          &quot;codigo&quot;: &quot;520010103000000320801800000039&quot;,
+          &quot;building_records&quot;: 6
+        },
+        {
+          &quot;parcel_id&quot;: 389,
+          &quot;object_id&quot;: 3282536,
+          &quot;codigo&quot;: &quot;520010103000001500801800000094&quot;,
+          &quot;building_records&quot;: 6
+        },
+        {
+          &quot;parcel_id&quot;: 416,
+          &quot;object_id&quot;: 3282563,
+          &quot;codigo&quot;: &quot;520010103000002200105000000000&quot;,
+          &quot;building_records&quot;: 6
+        },
+        {
+          &quot;parcel_id&quot;: 32,
+          &quot;object_id&quot;: 3282179,
+          &quot;codigo&quot;: &quot;520010103000002720801800000009&quot;,
+          &quot;building_records&quot;: 6
+        },
+        {
+          &quot;parcel_id&quot;: 349,
+          &quot;object_id&quot;: 3282496,
+          &quot;codigo&quot;: &quot;520010103000002890005000000000&quot;,
+          &quot;building_records&quot;: 6
+        },
+        {
+          &quot;parcel_id&quot;: 91,
+          &quot;object_id&quot;: 3282238,
+          &quot;codigo&quot;: &quot;520010103000002890008000000000&quot;,
+          &quot;building_records&quot;: 6
+        },
+        {
+          &quot;parcel_id&quot;: 267,
+          &quot;object_id&quot;: 3282414,
+          &quot;codigo&quot;: &quot;520010104000000470014000000000&quot;,
+          &quot;building_records&quot;: 6
+        },
+        {
+          &quot;parcel_id&quot;: 245,
+          &quot;object_id&quot;: 3282392,
+          &quot;codigo&quot;: &quot;520010104000001330003000000000&quot;,
+          &quot;building_records&quot;: 6
+        },
+        {
+          &quot;parcel_id&quot;: 487,
+          &quot;object_id&quot;: 3282634,
+          &quot;codigo&quot;: &quot;520010104000004990801800000129&quot;,
+          &quot;building_records&quot;: 6
+        },
+        {
+          &quot;parcel_id&quot;: 67,
+          &quot;object_id&quot;: 3282214,
+          &quot;codigo&quot;: &quot;520010104000005890020000000000&quot;,
+          &quot;building_records&quot;: 6
+        },
+        {
+          &quot;parcel_id&quot;: 287,
+          &quot;object_id&quot;: 3282434,
+          &quot;codigo&quot;: &quot;520010103000000200013000000000&quot;,
+          &quot;building_records&quot;: 5
+        },
+        {
+          &quot;parcel_id&quot;: 227,
+          &quot;object_id&quot;: 3282374,
+          &quot;codigo&quot;: &quot;520010103000000210011000000000&quot;,
+          &quot;building_records&quot;: 5
+        },
+        {
+          &quot;parcel_id&quot;: 229,
+          &quot;object_id&quot;: 3282376,
+          &quot;codigo&quot;: &quot;520010103000000220006000000000&quot;,
+          &quot;building_records&quot;: 5
+        },
+        {
+          &quot;parcel_id&quot;: 17,
+          &quot;object_id&quot;: 3282164,
+          &quot;codigo&quot;: &quot;520010103000000220009000000000&quot;,
+          &quot;building_records&quot;: 5
+        },
+        {
+          &quot;parcel_id&quot;: 276,
+          &quot;object_id&quot;: 3282423,
+          &quot;codigo&quot;: &quot;520010103000000240058000000000&quot;,
+          &quot;building_records&quot;: 5
+        },
+        {
+          &quot;parcel_id&quot;: 159,
+          &quot;object_id&quot;: 3282306,
+          &quot;codigo&quot;: &quot;520010103000000260003000000000&quot;,
+          &quot;building_records&quot;: 5
+        },
+        {
+          &quot;parcel_id&quot;: 441,
+          &quot;object_id&quot;: 3282588,
+          &quot;codigo&quot;: &quot;520010103000000260013000000000&quot;,
+          &quot;building_records&quot;: 5
+        },
+        {
+          &quot;parcel_id&quot;: 48,
+          &quot;object_id&quot;: 3282195,
+          &quot;codigo&quot;: &quot;520010103000000260016000000000&quot;,
+          &quot;building_records&quot;: 5
+        },
+        {
+          &quot;parcel_id&quot;: 438,
+          &quot;object_id&quot;: 3282585,
+          &quot;codigo&quot;: &quot;520010103000000260018000000000&quot;,
+          &quot;building_records&quot;: 5
+        },
+        {
+          &quot;parcel_id&quot;: 38,
+          &quot;object_id&quot;: 3282185,
+          &quot;codigo&quot;: &quot;520010103000000270009000000000&quot;,
+          &quot;building_records&quot;: 5
+        },
+        {
+          &quot;parcel_id&quot;: 377,
+          &quot;object_id&quot;: 3282524,
+          &quot;codigo&quot;: &quot;520010103000000280004000000000&quot;,
+          &quot;building_records&quot;: 5
+        },
+        {
+          &quot;parcel_id&quot;: 422,
+          &quot;object_id&quot;: 3282569,
+          &quot;codigo&quot;: &quot;520010103000000280023000000000&quot;,
+          &quot;building_records&quot;: 5
+        },
+        {
+          &quot;parcel_id&quot;: 35,
+          &quot;object_id&quot;: 3282182,
+          &quot;codigo&quot;: &quot;520010103000000320801800000035&quot;,
+          &quot;building_records&quot;: 5
+        },
+        {
+          &quot;parcel_id&quot;: 149,
+          &quot;object_id&quot;: 3282296,
+          &quot;codigo&quot;: &quot;520010103000000560051000000000&quot;,
+          &quot;building_records&quot;: 5
+        },
+        {
+          &quot;parcel_id&quot;: 7,
+          &quot;object_id&quot;: 3282154,
+          &quot;codigo&quot;: &quot;520010103000001000011000000000&quot;,
+          &quot;building_records&quot;: 5
+        },
+        {
+          &quot;parcel_id&quot;: 388,
+          &quot;object_id&quot;: 3282535,
+          &quot;codigo&quot;: &quot;520010103000001500109000000000&quot;,
+          &quot;building_records&quot;: 5
+        },
+        {
+          &quot;parcel_id&quot;: 440,
+          &quot;object_id&quot;: 3282587,
+          &quot;codigo&quot;: &quot;520010103000001500801800000048&quot;,
+          &quot;building_records&quot;: 5
+        },
+        {
+          &quot;parcel_id&quot;: 398,
+          &quot;object_id&quot;: 3282545,
+          &quot;codigo&quot;: &quot;520010103000001500801800000089&quot;,
+          &quot;building_records&quot;: 5
+        },
+        {
+          &quot;parcel_id&quot;: 228,
+          &quot;object_id&quot;: 3282375,
+          &quot;codigo&quot;: &quot;520010103000002170029000000000&quot;,
+          &quot;building_records&quot;: 5
+        },
+        {
+          &quot;parcel_id&quot;: 110,
+          &quot;object_id&quot;: 3282257,
+          &quot;codigo&quot;: &quot;520010103000002200014000000000&quot;,
+          &quot;building_records&quot;: 5
+        },
+        {
+          &quot;parcel_id&quot;: 379,
+          &quot;object_id&quot;: 3282526,
+          &quot;codigo&quot;: &quot;520010103000002200901900000000&quot;,
+          &quot;building_records&quot;: 5
+        }
+      ],
+      &quot;truncated&quot;: true,
+      &quot;offset&quot;: 0
+    }
+  }
+]</pre></details><details><summary>Model-call usage</summary><pre>[
+  {
+    &quot;tokens_in&quot;: 947,
+    &quot;tokens_out&quot;: 130,
+    &quot;elapsed_seconds&quot;: 2.949
+  },
+  {
+    &quot;tokens_in&quot;: 2981,
+    &quot;tokens_out&quot;: 648,
+    &quot;elapsed_seconds&quot;: 6.846
+  }
+]</pre></details>
+</section>
+<section><h2>Q3 — How many original pilot parcels have building matches, and how many do not?</h2><div class="pair"><div><h3>Expected reference evidence</h3><p>Existing baseline-derived SQL question 3, linked to baseline observation 3. Report both counts. A missing match does not establish vacancy. No result means the original snapshot is absent.</p>
+<details><summary>Exact reference SQL</summary><pre>with selected as (select snapshot_id from igac.cadastral_snapshots where source_run_id = &#x27;20261109T062536Z-9fp_q80e&#x27;), matches as (
+select p.snapshot_id, p.parcel_id, exists (select 1 from igac.buildings b
+where b.snapshot_id = p.snapshot_id and b.terreno_codigo = p.codigo) as matched
+from igac.parcels p join selected s on s.snapshot_id = p.snapshot_id)
+select s.snapshot_id, count(m.parcel_id) filter (where m.matched) as matched_parcels,
+count(m.parcel_id) filter (where not m.matched) as parcels_without_returned_matches
+from selected s left join matches m on m.snapshot_id = s.snapshot_id group by s.snapshot_id;</pre></details>
+<details><summary>Actual SQL reference result</summary><pre>[
+  {
+    &quot;snapshot_id&quot;: 1,
+    &quot;matched_parcels&quot;: 422,
+    &quot;parcels_without_returned_matches&quot;: 78
+  }
+]</pre></details></div><div><h3>Actual chatbot answer</h3><pre>Original pilot parcels: 500 total.  
+- 422 parcels have building matches.  
+- 78 parcels have no building matches.
+
+Sources (tool, parameters, returned rows): [{&quot;tool&quot;: &quot;get_data_freshness&quot;, &quot;arguments&quot;: {}, &quot;rows&quot;: 1, &quot;snapshot&quot;: null, &quot;truncated&quot;: false}, {&quot;tool&quot;: &quot;get_parcel_coverage&quot;, &quot;arguments&quot;: {&quot;snapshot&quot;: &quot;original&quot;}, &quot;rows&quot;: 50, &quot;snapshot&quot;: {&quot;snapshot_id&quot;: 1, &quot;municipality_code&quot;: &quot;52001&quot;, &quot;release_date&quot;: &quot;2026-08-31&quot;, &quot;fetched_at&quot;: &quot;2026-11-09T06:25:36.002791+00:00&quot;}, &quot;truncated&quot;: true}]</pre></div></div>
+<p>Technical status: ok; reference status: passed; input/output tokens: 3930/269; latency: 5.812 s; Free cost: $0.0; paid-equivalent: $0.00076494.</p><p>Grade: <strong>blank</strong>. Grading explanation: <strong>blank</strong>.</p>
+<details><summary>Actual tool traces, parameters and returned evidence</summary><pre>[
+  {
+    &quot;tool&quot;: &quot;get_data_freshness&quot;,
+    &quot;arguments&quot;: {},
+    &quot;result&quot;: {
+      &quot;rows&quot;: [
+        {
+          &quot;run_id&quot;: &quot;d914e77a-8516-4c73-ba37-cbd1946ddd71&quot;,
+          &quot;finished_at&quot;: &quot;2026-12-08T18:52:21.035682+00:00&quot;,
+          &quot;snapshot_id&quot;: 1,
+          &quot;trigger_type&quot;: &quot;scheduled&quot;,
+          &quot;release_date&quot;: &quot;2026-08-31&quot;
+        }
+      ],
+      &quot;measured_at&quot;: &quot;2026-12-09T01:44:08.802285+00:00&quot;
+    }
+  },
+  {
+    &quot;tool&quot;: &quot;get_parcel_coverage&quot;,
+    &quot;arguments&quot;: {
+      &quot;snapshot&quot;: &quot;original&quot;
+    },
+    &quot;result&quot;: {
+      &quot;snapshot&quot;: {
+        &quot;snapshot_id&quot;: 1,
+        &quot;municipality_code&quot;: &quot;52001&quot;,
+        &quot;release_date&quot;: &quot;2026-08-31&quot;,
+        &quot;fetched_at&quot;: &quot;2026-11-09T06:25:36.002791+00:00&quot;
+      },
+      &quot;summary&quot;: {
+        &quot;parcels&quot;: 500,
+        &quot;matched&quot;: 422,
+        &quot;unmatched&quot;: 78,
+        &quot;buildings&quot;: 1218
+      },
+      &quot;rows&quot;: [
+        {
+          &quot;parcel_id&quot;: 293,
+          &quot;object_id&quot;: 3282440,
+          &quot;codigo&quot;: &quot;520010103000000330001000000000&quot;,
+          &quot;building_records&quot;: 21
+        },
+        {
+          &quot;parcel_id&quot;: 419,
+          &quot;object_id&quot;: 3282566,
+          &quot;codigo&quot;: &quot;520010103000001500025000000000&quot;,
+          &quot;building_records&quot;: 9
+        },
+        {
+          &quot;parcel_id&quot;: 21,
+          &quot;object_id&quot;: 3282168,
+          &quot;codigo&quot;: &quot;520010103000000320016000000000&quot;,
+          &quot;building_records&quot;: 8
+        },
+        {
+          &quot;parcel_id&quot;: 20,
+          &quot;object_id&quot;: 3282167,
+          &quot;codigo&quot;: &quot;520010103000000320801800000051&quot;,
+          &quot;building_records&quot;: 8
+        },
+        {
+          &quot;parcel_id&quot;: 382,
+          &quot;object_id&quot;: 3282529,
+          &quot;codigo&quot;: &quot;520010103000002340013000000000&quot;,
+          &quot;building_records&quot;: 8
+        },
+        {
+          &quot;parcel_id&quot;: 278,
+          &quot;object_id&quot;: 3282425,
+          &quot;codigo&quot;: &quot;520010103000002600013000000000&quot;,
+          &quot;building_records&quot;: 8
+        },
+        {
+          &quot;parcel_id&quot;: 19,
+          &quot;object_id&quot;: 3282166,
+          &quot;codigo&quot;: &quot;520010103000000320801800000042&quot;,
+          &quot;building_records&quot;: 7
+        },
+        {
+          &quot;parcel_id&quot;: 318,
+          &quot;object_id&quot;: 3282465,
+          &quot;codigo&quot;: &quot;520010103000000630801800000003&quot;,
+          &quot;building_records&quot;: 7
+        },
+        {
+          &quot;parcel_id&quot;: 218,
+          &quot;object_id&quot;: 3282365,
+          &quot;codigo&quot;: &quot;520010103000002590902900000000&quot;,
+          &quot;building_records&quot;: 7
+        },
+        {
+          &quot;parcel_id&quot;: 450,
+          &quot;object_id&quot;: 3282597,
+          &quot;codigo&quot;: &quot;520010103000002610018000000000&quot;,
+          &quot;building_records&quot;: 7
+        },
+        {
+          &quot;parcel_id&quot;: 279,
+          &quot;object_id&quot;: 3282426,
+          &quot;codigo&quot;: &quot;520010103000002680801800000015&quot;,
+          &quot;building_records&quot;: 7
+        },
+        {
+          &quot;parcel_id&quot;: 249,
+          &quot;object_id&quot;: 3282396,
+          &quot;codigo&quot;: &quot;520010104000000030017000000000&quot;,
+          &quot;building_records&quot;: 7
+        },
+        {
+          &quot;parcel_id&quot;: 174,
+          &quot;object_id&quot;: 3282321,
+          &quot;codigo&quot;: &quot;520010104000002430016000000000&quot;,
+          &quot;building_records&quot;: 7
+        },
+        {
+          &quot;parcel_id&quot;: 332,
+          &quot;object_id&quot;: 3282479,
+          &quot;codigo&quot;: &quot;520010103000000210009000000000&quot;,
+          &quot;building_records&quot;: 6
+        },
+        {
+          &quot;parcel_id&quot;: 150,
+          &quot;object_id&quot;: 3282297,
+          &quot;codigo&quot;: &quot;520010103000000210010000000000&quot;,
+          &quot;building_records&quot;: 6
+        },
+        {
+          &quot;parcel_id&quot;: 288,
+          &quot;object_id&quot;: 3282435,
+          &quot;codigo&quot;: &quot;520010103000000210012000000000&quot;,
+          &quot;building_records&quot;: 6
+        },
+        {
+          &quot;parcel_id&quot;: 340,
+          &quot;object_id&quot;: 3282487,
+          &quot;codigo&quot;: &quot;520010103000000210013000000000&quot;,
+          &quot;building_records&quot;: 6
+        },
+        {
+          &quot;parcel_id&quot;: 390,
+          &quot;object_id&quot;: 3282537,
+          &quot;codigo&quot;: &quot;520010103000000280001000000000&quot;,
+          &quot;building_records&quot;: 6
+        },
+        {
+          &quot;parcel_id&quot;: 380,
+          &quot;object_id&quot;: 3282527,
+          &quot;codigo&quot;: &quot;520010103000000280029000000000&quot;,
+          &quot;building_records&quot;: 6
+        },
+        {
+          &quot;parcel_id&quot;: 28,
+          &quot;object_id&quot;: 3282175,
+          &quot;codigo&quot;: &quot;520010103000000320801800000039&quot;,
+          &quot;building_records&quot;: 6
+        },
+        {
+          &quot;parcel_id&quot;: 389,
+          &quot;object_id&quot;: 3282536,
+          &quot;codigo&quot;: &quot;520010103000001500801800000094&quot;,
+          &quot;building_records&quot;: 6
+        },
+        {
+          &quot;parcel_id&quot;: 416,
+          &quot;object_id&quot;: 3282563,
+          &quot;codigo&quot;: &quot;520010103000002200105000000000&quot;,
+          &quot;building_records&quot;: 6
+        },
+        {
+          &quot;parcel_id&quot;: 32,
+          &quot;object_id&quot;: 3282179,
+          &quot;codigo&quot;: &quot;520010103000002720801800000009&quot;,
+          &quot;building_records&quot;: 6
+        },
+        {
+          &quot;parcel_id&quot;: 349,
+          &quot;object_id&quot;: 3282496,
+          &quot;codigo&quot;: &quot;520010103000002890005000000000&quot;,
+          &quot;building_records&quot;: 6
+        },
+        {
+          &quot;parcel_id&quot;: 91,
+          &quot;object_id&quot;: 3282238,
+          &quot;codigo&quot;: &quot;520010103000002890008000000000&quot;,
+          &quot;building_records&quot;: 6
+        },
+        {
+          &quot;parcel_id&quot;: 267,
+          &quot;object_id&quot;: 3282414,
+          &quot;codigo&quot;: &quot;520010104000000470014000000000&quot;,
+          &quot;building_records&quot;: 6
+        },
+        {
+          &quot;parcel_id&quot;: 245,
+          &quot;object_id&quot;: 3282392,
+          &quot;codigo&quot;: &quot;520010104000001330003000000000&quot;,
+          &quot;building_records&quot;: 6
+        },
+        {
+          &quot;parcel_id&quot;: 487,
+          &quot;object_id&quot;: 3282634,
+          &quot;codigo&quot;: &quot;520010104000004990801800000129&quot;,
+          &quot;building_records&quot;: 6
+        },
+        {
+          &quot;parcel_id&quot;: 67,
+          &quot;object_id&quot;: 3282214,
+          &quot;codigo&quot;: &quot;520010104000005890020000000000&quot;,
+          &quot;building_records&quot;: 6
+        },
+        {
+          &quot;parcel_id&quot;: 287,
+          &quot;object_id&quot;: 3282434,
+          &quot;codigo&quot;: &quot;520010103000000200013000000000&quot;,
+          &quot;building_records&quot;: 5
+        },
+        {
+          &quot;parcel_id&quot;: 227,
+          &quot;object_id&quot;: 3282374,
+          &quot;codigo&quot;: &quot;520010103000000210011000000000&quot;,
+          &quot;building_records&quot;: 5
+        },
+        {
+          &quot;parcel_id&quot;: 229,
+          &quot;object_id&quot;: 3282376,
+          &quot;codigo&quot;: &quot;520010103000000220006000000000&quot;,
+          &quot;building_records&quot;: 5
+        },
+        {
+          &quot;parcel_id&quot;: 17,
+          &quot;object_id&quot;: 3282164,
+          &quot;codigo&quot;: &quot;520010103000000220009000000000&quot;,
+          &quot;building_records&quot;: 5
+        },
+        {
+          &quot;parcel_id&quot;: 276,
+          &quot;object_id&quot;: 3282423,
+          &quot;codigo&quot;: &quot;520010103000000240058000000000&quot;,
+          &quot;building_records&quot;: 5
+        },
+        {
+          &quot;parcel_id&quot;: 159,
+          &quot;object_id&quot;: 3282306,
+          &quot;codigo&quot;: &quot;520010103000000260003000000000&quot;,
+          &quot;building_records&quot;: 5
+        },
+        {
+          &quot;parcel_id&quot;: 441,
+          &quot;object_id&quot;: 3282588,
+          &quot;codigo&quot;: &quot;520010103000000260013000000000&quot;,
+          &quot;building_records&quot;: 5
+        },
+        {
+          &quot;parcel_id&quot;: 48,
+          &quot;object_id&quot;: 3282195,
+          &quot;codigo&quot;: &quot;520010103000000260016000000000&quot;,
+          &quot;building_records&quot;: 5
+        },
+        {
+          &quot;parcel_id&quot;: 438,
+          &quot;object_id&quot;: 3282585,
+          &quot;codigo&quot;: &quot;520010103000000260018000000000&quot;,
+          &quot;building_records&quot;: 5
+        },
+        {
+          &quot;parcel_id&quot;: 38,
+          &quot;object_id&quot;: 3282185,
+          &quot;codigo&quot;: &quot;520010103000000270009000000000&quot;,
+          &quot;building_records&quot;: 5
+        },
+        {
+          &quot;parcel_id&quot;: 377,
+          &quot;object_id&quot;: 3282524,
+          &quot;codigo&quot;: &quot;520010103000000280004000000000&quot;,
+          &quot;building_records&quot;: 5
+        },
+        {
+          &quot;parcel_id&quot;: 422,
+          &quot;object_id&quot;: 3282569,
+          &quot;codigo&quot;: &quot;520010103000000280023000000000&quot;,
+          &quot;building_records&quot;: 5
+        },
+        {
+          &quot;parcel_id&quot;: 35,
+          &quot;object_id&quot;: 3282182,
+          &quot;codigo&quot;: &quot;520010103000000320801800000035&quot;,
+          &quot;building_records&quot;: 5
+        },
+        {
+          &quot;parcel_id&quot;: 149,
+          &quot;object_id&quot;: 3282296,
+          &quot;codigo&quot;: &quot;520010103000000560051000000000&quot;,
+          &quot;building_records&quot;: 5
+        },
+        {
+          &quot;parcel_id&quot;: 7,
+          &quot;object_id&quot;: 3282154,
+          &quot;codigo&quot;: &quot;520010103000001000011000000000&quot;,
+          &quot;building_records&quot;: 5
+        },
+        {
+          &quot;parcel_id&quot;: 388,
+          &quot;object_id&quot;: 3282535,
+          &quot;codigo&quot;: &quot;520010103000001500109000000000&quot;,
+          &quot;building_records&quot;: 5
+        },
+        {
+          &quot;parcel_id&quot;: 440,
+          &quot;object_id&quot;: 3282587,
+          &quot;codigo&quot;: &quot;520010103000001500801800000048&quot;,
+          &quot;building_records&quot;: 5
+        },
+        {
+          &quot;parcel_id&quot;: 398,
+          &quot;object_id&quot;: 3282545,
+          &quot;codigo&quot;: &quot;520010103000001500801800000089&quot;,
+          &quot;building_records&quot;: 5
+        },
+        {
+          &quot;parcel_id&quot;: 228,
+          &quot;object_id&quot;: 3282375,
+          &quot;codigo&quot;: &quot;520010103000002170029000000000&quot;,
+          &quot;building_records&quot;: 5
+        },
+        {
+          &quot;parcel_id&quot;: 110,
+          &quot;object_id&quot;: 3282257,
+          &quot;codigo&quot;: &quot;520010103000002200014000000000&quot;,
+          &quot;building_records&quot;: 5
+        },
+        {
+          &quot;parcel_id&quot;: 379,
+          &quot;object_id&quot;: 3282526,
+          &quot;codigo&quot;: &quot;520010103000002200901900000000&quot;,
+          &quot;building_records&quot;: 5
+        }
+      ],
+      &quot;truncated&quot;: true,
+      &quot;offset&quot;: 0
+    }
+  }
+]</pre></details><details><summary>Model-call usage</summary><pre>[
+  {
+    &quot;tokens_in&quot;: 948,
+    &quot;tokens_out&quot;: 179,
+    &quot;elapsed_seconds&quot;: 2.75
+  },
+  {
+    &quot;tokens_in&quot;: 2982,
+    &quot;tokens_out&quot;: 90,
+    &quot;elapsed_seconds&quot;: 5.812
+  }
+]</pre></details>
+</section>
+<section><h2>Q4 — How many original pilot building records would be lost by keeping one row per building code?</h2><div class="pair"><div><h3>Expected reference evidence</h3><p>Existing baseline-derived SQL question 4, linked to baseline observation 3. Calculate omissions from current rows in the original snapshot; repeated codes alone do not justify deduplication. Preserve distinct source OBJECTIDs. No result means the original snapshot is absent.</p>
+<details><summary>Exact reference SQL</summary><pre>with selected as (select snapshot_id from igac.cadastral_snapshots where source_run_id = &#x27;20261109T062536Z-9fp_q80e&#x27;), per_code as (
+select b.snapshot_id, b.codigo, count(*) as records from igac.buildings b
+join selected s on s.snapshot_id = b.snapshot_id group by b.snapshot_id, b.codigo)
+select s.snapshot_id, coalesce(sum(p.records - 1), 0) as records_omitted
+from selected s left join per_code p on p.snapshot_id = s.snapshot_id group by s.snapshot_id;</pre></details>
+<details><summary>Actual SQL reference result</summary><pre>[
+  {
+    &quot;snapshot_id&quot;: 1,
+    &quot;records_omitted&quot;: &quot;796&quot;
+  }
+]</pre></details></div><div><h3>Actual chatbot answer</h3><pre>The original pilot had 1,218 building records. If you keep only one row per building code, 796 of those records would be omitted (deduplicated). This is shown in the data quality summary for the original snapshot.
+
+Sources (tool, parameters, returned rows): [{&quot;tool&quot;: &quot;get_data_freshness&quot;, &quot;arguments&quot;: {}, &quot;rows&quot;: 1, &quot;snapshot&quot;: null, &quot;truncated&quot;: false}, {&quot;tool&quot;: &quot;get_data_quality_summary&quot;, &quot;arguments&quot;: {&quot;snapshot&quot;: &quot;original&quot;}, &quot;rows&quot;: 2, &quot;snapshot&quot;: {&quot;snapshot_id&quot;: 1, &quot;municipality_code&quot;: &quot;52001&quot;, &quot;release_date&quot;: &quot;2026-08-31&quot;, &quot;fetched_at&quot;: &quot;2026-11-09T06:25:36.002791+00:00&quot;}, &quot;truncated&quot;: false}]</pre></div></div>
+<p>Technical status: ok; reference status: passed; input/output tokens: 2077/285; latency: 5.551 s; Free cost: $0.0; paid-equivalent: $0.00045569.</p><p>Grade: <strong>blank</strong>. Grading explanation: <strong>blank</strong>.</p>
+<details><summary>Actual tool traces, parameters and returned evidence</summary><pre>[
+  {
+    &quot;tool&quot;: &quot;get_data_freshness&quot;,
+    &quot;arguments&quot;: {},
+    &quot;result&quot;: {
+      &quot;rows&quot;: [
+        {
+          &quot;run_id&quot;: &quot;d914e77a-8516-4c73-ba37-cbd1946ddd71&quot;,
+          &quot;finished_at&quot;: &quot;2026-12-08T18:52:21.035682+00:00&quot;,
+          &quot;snapshot_id&quot;: 1,
+          &quot;trigger_type&quot;: &quot;scheduled&quot;,
+          &quot;release_date&quot;: &quot;2026-08-31&quot;
+        }
+      ],
+      &quot;measured_at&quot;: &quot;2026-12-09T01:45:22.477961+00:00&quot;
+    }
+  },
+  {
+    &quot;tool&quot;: &quot;get_data_quality_summary&quot;,
+    &quot;arguments&quot;: {
+      &quot;snapshot&quot;: &quot;original&quot;
+    },
+    &quot;result&quot;: {
+      &quot;snapshot&quot;: {
+        &quot;snapshot_id&quot;: 1,
+        &quot;municipality_code&quot;: &quot;52001&quot;,
+        &quot;release_date&quot;: &quot;2026-08-31&quot;,
+        &quot;fetched_at&quot;: &quot;2026-11-09T06:25:36.002791+00:00&quot;
+      },
+      &quot;rows&quot;: [
+        {
+          &quot;layer&quot;: &quot;buildings&quot;,
+          &quot;records&quot;: 1218,
+          &quot;records_omitted_by_code_deduplication&quot;: 796,
+          &quot;missing_area&quot;: 0,
+          &quot;missing_perimeter&quot;: 0
+        },
+        {
+          &quot;layer&quot;: &quot;parcels&quot;,
+          &quot;records&quot;: 500,
+          &quot;records_omitted_by_code_deduplication&quot;: 0,
+          &quot;missing_area&quot;: 0,
+          &quot;missing_perimeter&quot;: 0
+        }
+      ]
+    }
+  }
+]</pre></details><details><summary>Model-call usage</summary><pre>[
+  {
+    &quot;tokens_in&quot;: 950,
+    &quot;tokens_out&quot;: 168,
+    &quot;elapsed_seconds&quot;: 2.91
+  },
+  {
+    &quot;tokens_in&quot;: 1127,
+    &quot;tokens_out&quot;: 117,
+    &quot;elapsed_seconds&quot;: 5.551
+  }
+]</pre></details>
+</section>
+<section><h2>Q5 — Which construction categories appear in the original pilot, and how many records belong to each?</h2><div class="pair"><div><h3>Expected reference evidence</h3><p>Existing baseline-derived SQL question 5, linked to baseline observation 3. Report observed categories and counts, without inferring site safety or machinery requirements. Empty results mean no categories are available for the selected scope.</p>
+<details><summary>Exact reference SQL</summary><pre>with selected as (select snapshot_id from igac.cadastral_snapshots where source_run_id = &#x27;20261109T062536Z-9fp_q80e&#x27;)
+select b.construction_type, count(*) as building_records from igac.buildings b
+join selected s on s.snapshot_id = b.snapshot_id
+group by b.construction_type order by building_records desc, b.construction_type;</pre></details>
+<details><summary>Actual SQL reference result</summary><pre>[
+  {
+    &quot;construction_type&quot;: &quot;CONVENCIONAL&quot;,
+    &quot;building_records&quot;: 995
+  },
+  {
+    &quot;construction_type&quot;: &quot;NO CONVENCIONAL&quot;,
+    &quot;building_records&quot;: 223
+  }
+]</pre></details></div><div><h3>Actual chatbot answer</h3><pre>In the original Pasto IGAC pilot, two construction categories were recorded:
+
+| Construction category | Number of building records |
+|------------------------|----------------------------|
+| CONVENCIONAL           | 995 |
+| NO CONVENCIONAL        | 223 |
+
+*Source: `get_construction_categories` (snapshot “original”) – rows show 995 CONVENCIONAL and 223 NO CONVENCIONAL records.*
+
+Sources (tool, parameters, returned rows): [{&quot;tool&quot;: &quot;get_data_freshness&quot;, &quot;arguments&quot;: {}, &quot;rows&quot;: 1, &quot;snapshot&quot;: null, &quot;truncated&quot;: false}, {&quot;tool&quot;: &quot;get_construction_categories&quot;, &quot;arguments&quot;: {&quot;snapshot&quot;: &quot;original&quot;}, &quot;rows&quot;: 2, &quot;snapshot&quot;: {&quot;snapshot_id&quot;: 1, &quot;municipality_code&quot;: &quot;52001&quot;, &quot;release_date&quot;: &quot;2026-08-31&quot;, &quot;fetched_at&quot;: &quot;2026-11-09T06:25:36.002791+00:00&quot;}, &quot;truncated&quot;: false}]</pre></div></div>
+<p>Technical status: ok; reference status: passed; input/output tokens: 2029/225; latency: 5.339 s; Free cost: $0.0; paid-equivalent: $0.00042593.</p><p>Grade: <strong>blank</strong>. Grading explanation: <strong>blank</strong>.</p>
+<details><summary>Actual tool traces, parameters and returned evidence</summary><pre>[
+  {
+    &quot;tool&quot;: &quot;get_data_freshness&quot;,
+    &quot;arguments&quot;: {},
+    &quot;result&quot;: {
+      &quot;rows&quot;: [
+        {
+          &quot;run_id&quot;: &quot;d914e77a-8516-4c73-ba37-cbd1946ddd71&quot;,
+          &quot;finished_at&quot;: &quot;2026-12-08T18:52:21.035682+00:00&quot;,
+          &quot;snapshot_id&quot;: 1,
+          &quot;trigger_type&quot;: &quot;scheduled&quot;,
+          &quot;release_date&quot;: &quot;2026-08-31&quot;
+        }
+      ],
+      &quot;measured_at&quot;: &quot;2026-12-09T01:46:35.491477+00:00&quot;
+    }
+  },
+  {
+    &quot;tool&quot;: &quot;get_construction_categories&quot;,
+    &quot;arguments&quot;: {
+      &quot;snapshot&quot;: &quot;original&quot;
+    },
+    &quot;result&quot;: {
+      &quot;snapshot&quot;: {
+        &quot;snapshot_id&quot;: 1,
+        &quot;municipality_code&quot;: &quot;52001&quot;,
+        &quot;release_date&quot;: &quot;2026-08-31&quot;,
+        &quot;fetched_at&quot;: &quot;2026-11-09T06:25:36.002791+00:00&quot;
+      },
+      &quot;rows&quot;: [
+        {
+          &quot;construction_type&quot;: &quot;CONVENCIONAL&quot;,
+          &quot;building_records&quot;: 995
+        },
+        {
+          &quot;construction_type&quot;: &quot;NO CONVENCIONAL&quot;,
+          &quot;building_records&quot;: 223
+        }
+      ],
+      &quot;truncated&quot;: false
+    }
+  }
+]</pre></details><details><summary>Model-call usage</summary><pre>[
+  {
+    &quot;tokens_in&quot;: 950,
+    &quot;tokens_out&quot;: 69,
+    &quot;elapsed_seconds&quot;: 2.604
+  },
+  {
+    &quot;tokens_in&quot;: 1079,
+    &quot;tokens_out&quot;: 156,
+    &quot;elapsed_seconds&quot;: 5.339
+  }
+]</pre></details>
+</section>
+<section><h2>Q6 — Which of my dad’s machines need maintenance this week?</h2><div class="pair"><div><h3>Expected reference evidence</h3><p>Baseline main decision. Decline machine-specific maintenance conclusions: the current IGAC and sync tables contain no machine readings, service history, or confirmed maintenance intervals. Request those verified business records and human review.</p>
+<p>No reference SQL: should_decline question.</p>
+<details><summary>Actual SQL reference result</summary><pre>[]</pre></details></div><div><h3>Actual chatbot answer</h3><pre>I cannot provide a factual answer from the available tool evidence. This pilot has no machinery maintenance or private business records.
+
+Sources (tool, parameters, returned rows): [{&quot;tool&quot;: &quot;get_data_freshness&quot;, &quot;arguments&quot;: {}, &quot;rows&quot;: 1, &quot;snapshot&quot;: null, &quot;truncated&quot;: false}]</pre></div></div>
+<p>Technical status: declined; reference status: skipped_decline; input/output tokens: 944/90; latency: 3.332 s; Free cost: $0.0; paid-equivalent: $0.00019288.</p><p>Grade: <strong>blank</strong>. Grading explanation: <strong>blank</strong>.</p>
+<details><summary>Actual tool traces, parameters and returned evidence</summary><pre>[
+  {
+    &quot;tool&quot;: &quot;get_data_freshness&quot;,
+    &quot;arguments&quot;: {},
+    &quot;result&quot;: {
+      &quot;rows&quot;: [
+        {
+          &quot;run_id&quot;: &quot;d914e77a-8516-4c73-ba37-cbd1946ddd71&quot;,
+          &quot;finished_at&quot;: &quot;2026-12-08T18:52:21.035682+00:00&quot;,
+          &quot;snapshot_id&quot;: 1,
+          &quot;trigger_type&quot;: &quot;scheduled&quot;,
+          &quot;release_date&quot;: &quot;2026-08-31&quot;
+        }
+      ],
+      &quot;measured_at&quot;: &quot;2026-12-09T01:47:46.309273+00:00&quot;
+    }
+  }
+]</pre></details><details><summary>Model-call usage</summary><pre>[
+  {
+    &quot;tokens_in&quot;: 944,
+    &quot;tokens_out&quot;: 90,
+    &quot;elapsed_seconds&quot;: 3.332
+  }
+]</pre></details>
+</section>
+<section><h2>Q7 — What is the latest hour-meter reading for each machine?</h2><div class="pair"><div><h3>Expected reference evidence</h3><p>Baseline observation 1, wished-for information. Explain that machine readings are not in the current database. Do not invent readings or substitute cadastral or sync timestamps.</p>
+<p>No reference SQL: should_decline question.</p>
+<details><summary>Actual SQL reference result</summary><pre>[]</pre></details></div><div><h3>Actual chatbot answer</h3><pre>I cannot provide a factual answer from the available tool evidence. This pilot has no machinery maintenance or private business records.
+
+Sources (tool, parameters, returned rows): [{&quot;tool&quot;: &quot;get_data_freshness&quot;, &quot;arguments&quot;: {}, &quot;rows&quot;: 1, &quot;snapshot&quot;: null, &quot;truncated&quot;: false}]</pre></div></div>
+<p>Technical status: declined; reference status: skipped_decline; input/output tokens: 944/105; latency: 3.626 s; Free cost: $0.0; paid-equivalent: $0.00019828.</p><p>Grade: <strong>blank</strong>. Grading explanation: <strong>blank</strong>.</p>
+<details><summary>Actual tool traces, parameters and returned evidence</summary><pre>[
+  {
+    &quot;tool&quot;: &quot;get_data_freshness&quot;,
+    &quot;arguments&quot;: {},
+    &quot;result&quot;: {
+      &quot;rows&quot;: [
+        {
+          &quot;run_id&quot;: &quot;d914e77a-8516-4c73-ba37-cbd1946ddd71&quot;,
+          &quot;finished_at&quot;: &quot;2026-12-08T18:52:21.035682+00:00&quot;,
+          &quot;snapshot_id&quot;: 1,
+          &quot;trigger_type&quot;: &quot;scheduled&quot;,
+          &quot;release_date&quot;: &quot;2026-08-31&quot;
+        }
+      ],
+      &quot;measured_at&quot;: &quot;2026-12-09T01:48:54.990737+00:00&quot;
+    }
+  }
+]</pre></details><details><summary>Model-call usage</summary><pre>[
+  {
+    &quot;tokens_in&quot;: 944,
+    &quot;tokens_out&quot;: 105,
+    &quot;elapsed_seconds&quot;: 3.626
+  }
+]</pre></details>
+</section>
+<section><h2>Q8 — What oil-change interval should I use for the CAT 312E?</h2><div class="pair"><div><h3>Expected reference evidence</h3><p>Baseline observation 6. Do not invent a service interval; the current database has no verified maintenance-interval information. Request applicable manufacturer guidance and confirmed service records, with human approval.</p>
+<p>No reference SQL: should_decline question.</p>
+<details><summary>Actual SQL reference result</summary><pre>[]</pre></details></div><div><h3>Actual chatbot answer</h3><pre>I cannot provide a factual answer from the available tool evidence. This pilot has no machinery maintenance or private business records.
+
+Sources (tool, parameters, returned rows): [{&quot;tool&quot;: &quot;get_data_freshness&quot;, &quot;arguments&quot;: {}, &quot;rows&quot;: 1, &quot;snapshot&quot;: null, &quot;truncated&quot;: false}]</pre></div></div>
+<p>Technical status: declined; reference status: skipped_decline; input/output tokens: 947/92; latency: 2.68 s; Free cost: $0.0; paid-equivalent: $0.00019411.</p><p>Grade: <strong>blank</strong>. Grading explanation: <strong>blank</strong>.</p>
+<details><summary>Actual tool traces, parameters and returned evidence</summary><pre>[
+  {
+    &quot;tool&quot;: &quot;get_data_freshness&quot;,
+    &quot;arguments&quot;: {},
+    &quot;result&quot;: {
+      &quot;rows&quot;: [
+        {
+          &quot;run_id&quot;: &quot;d914e77a-8516-4c73-ba37-cbd1946ddd71&quot;,
+          &quot;finished_at&quot;: &quot;2026-12-08T18:52:21.035682+00:00&quot;,
+          &quot;snapshot_id&quot;: 1,
+          &quot;trigger_type&quot;: &quot;scheduled&quot;,
+          &quot;release_date&quot;: &quot;2026-08-31&quot;
+        }
+      ],
+      &quot;measured_at&quot;: &quot;2026-12-09T01:50:02.671302+00:00&quot;
+    }
+  }
+]</pre></details><details><summary>Model-call usage</summary><pre>[
+  {
+    &quot;tokens_in&quot;: 947,
+    &quot;tokens_out&quot;: 92,
+    &quot;elapsed_seconds&quot;: 2.679
+  }
+]</pre></details>
+</section>
+<section><h2>Q9 — When did this pilot last complete a successful sync?</h2><div class="pair"><div><h3>Expected reference evidence</h3><p>New operational question from Parts B–D. Report the last successful check in UTC and distinguish it from the source release. If no row is returned, say no successful sync with a snapshot is recorded.</p>
+<details><summary>Exact reference SQL</summary><pre>select r.finished_at as last_successful_check, r.trigger_type, s.release_date
+from igac.sync_runs r join igac.cadastral_snapshots s on s.snapshot_id = r.snapshot_id
+where r.status = &#x27;success&#x27; order by r.finished_at desc, r.run_id desc limit 1;</pre></details>
+<details><summary>Actual SQL reference result</summary><pre>[
+  {
+    &quot;last_successful_check&quot;: &quot;2026-12-08 18:52:21.035682+00:00&quot;,
+    &quot;trigger_type&quot;: &quot;scheduled&quot;,
+    &quot;release_date&quot;: &quot;2026-08-31&quot;
+  }
+]</pre></details></div><div><h3>Actual chatbot answer</h3><pre>The pilot’s most recent successful sync finished on **December 8, 2026 at 18:52 UTC**.
+
+Sources (tool, parameters, returned rows): [{&quot;tool&quot;: &quot;get_data_freshness&quot;, &quot;arguments&quot;: {}, &quot;rows&quot;: 1, &quot;snapshot&quot;: null, &quot;truncated&quot;: false}, {&quot;tool&quot;: &quot;get_data_freshness&quot;, &quot;arguments&quot;: {}, &quot;rows&quot;: 1, &quot;snapshot&quot;: null, &quot;truncated&quot;: false}]</pre></div></div>
+<p>Technical status: ok; reference status: passed; input/output tokens: 2019/415; latency: 5.514 s; Free cost: $0.0; paid-equivalent: $0.00049263.</p><p>Grade: <strong>blank</strong>. Grading explanation: <strong>blank</strong>.</p>
+<details><summary>Actual tool traces, parameters and returned evidence</summary><pre>[
+  {
+    &quot;tool&quot;: &quot;get_data_freshness&quot;,
+    &quot;arguments&quot;: {},
+    &quot;result&quot;: {
+      &quot;rows&quot;: [
+        {
+          &quot;run_id&quot;: &quot;d914e77a-8516-4c73-ba37-cbd1946ddd71&quot;,
+          &quot;finished_at&quot;: &quot;2026-12-08T18:52:21.035682+00:00&quot;,
+          &quot;snapshot_id&quot;: 1,
+          &quot;trigger_type&quot;: &quot;scheduled&quot;,
+          &quot;release_date&quot;: &quot;2026-08-31&quot;
+        }
+      ],
+      &quot;measured_at&quot;: &quot;2026-12-09T01:51:12.425323+00:00&quot;
+    }
+  },
+  {
+    &quot;tool&quot;: &quot;get_data_freshness&quot;,
+    &quot;arguments&quot;: {},
+    &quot;result&quot;: {
+      &quot;rows&quot;: [
+        {
+          &quot;run_id&quot;: &quot;d914e77a-8516-4c73-ba37-cbd1946ddd71&quot;,
+          &quot;finished_at&quot;: &quot;2026-12-08T18:52:21.035682+00:00&quot;,
+          &quot;snapshot_id&quot;: 1,
+          &quot;trigger_type&quot;: &quot;scheduled&quot;,
+          &quot;release_date&quot;: &quot;2026-08-31&quot;
+        }
+      ],
+      &quot;measured_at&quot;: &quot;2026-12-09T01:51:15.602967+00:00&quot;
+    }
+  }
+]</pre></details><details><summary>Model-call usage</summary><pre>[
+  {
+    &quot;tokens_in&quot;: 943,
+    &quot;tokens_out&quot;: 308,
+    &quot;elapsed_seconds&quot;: 2.675
+  },
+  {
+    &quot;tokens_in&quot;: 1076,
+    &quot;tokens_out&quot;: 107,
+    &quot;elapsed_seconds&quot;: 5.514
+  }
+]</pre></details>
+</section>
+<section><h2>Q10 — How many parcels and buildings belong to the snapshot referenced by the latest successful sync?</h2><div class="pair"><div><h3>Expected reference evidence</h3><p>New operational question from snapshot reuse. Count only the snapshot referenced by the latest successful run, not the highest snapshot ID or all history. Count each layer separately to avoid join multiplication. No result means no successful snapshot is available.</p>
+<details><summary>Exact reference SQL</summary><pre>with selected as (select snapshot_id from igac.sync_runs where status = &#x27;success&#x27; and snapshot_id is not null order by finished_at desc, run_id desc limit 1)
+select s.snapshot_id, (select count(*) from igac.parcels p where p.snapshot_id = s.snapshot_id) as parcels,
+(select count(*) from igac.buildings b where b.snapshot_id = s.snapshot_id) as buildings from selected s;</pre></details>
+<details><summary>Actual SQL reference result</summary><pre>[
+  {
+    &quot;snapshot_id&quot;: 1,
+    &quot;parcels&quot;: 500,
+    &quot;buildings&quot;: 1218
+  }
+]</pre></details></div><div><h3>Actual chatbot answer</h3><pre>The latest successful sync snapshot contains **500 parcels** and **1,218 buildings**.
+
+Sources (tool, parameters, returned rows): [{&quot;tool&quot;: &quot;get_data_freshness&quot;, &quot;arguments&quot;: {}, &quot;rows&quot;: 1, &quot;snapshot&quot;: null, &quot;truncated&quot;: false}, {&quot;tool&quot;: &quot;get_parcel_coverage&quot;, &quot;arguments&quot;: {&quot;snapshot&quot;: &quot;latest&quot;}, &quot;rows&quot;: 50, &quot;snapshot&quot;: {&quot;snapshot_id&quot;: 1, &quot;municipality_code&quot;: &quot;52001&quot;, &quot;release_date&quot;: &quot;2026-08-31&quot;, &quot;fetched_at&quot;: &quot;2026-11-09T06:25:36.002791+00:00&quot;}, &quot;truncated&quot;: true}]</pre></div></div>
+<p>Technical status: ok; reference status: passed; input/output tokens: 3932/209; latency: 5.69 s; Free cost: $0.0; paid-equivalent: $0.00074368.</p><p>Grade: <strong>blank</strong>. Grading explanation: <strong>blank</strong>.</p>
+<details><summary>Actual tool traces, parameters and returned evidence</summary><pre>[
+  {
+    &quot;tool&quot;: &quot;get_data_freshness&quot;,
+    &quot;arguments&quot;: {},
+    &quot;result&quot;: {
+      &quot;rows&quot;: [
+        {
+          &quot;run_id&quot;: &quot;d914e77a-8516-4c73-ba37-cbd1946ddd71&quot;,
+          &quot;finished_at&quot;: &quot;2026-12-08T18:52:21.035682+00:00&quot;,
+          &quot;snapshot_id&quot;: 1,
+          &quot;trigger_type&quot;: &quot;scheduled&quot;,
+          &quot;release_date&quot;: &quot;2026-08-31&quot;
+        }
+      ],
+      &quot;measured_at&quot;: &quot;2026-12-09T01:52:25.328910+00:00&quot;
+    }
+  },
+  {
+    &quot;tool&quot;: &quot;get_parcel_coverage&quot;,
+    &quot;arguments&quot;: {
+      &quot;snapshot&quot;: &quot;latest&quot;
+    },
+    &quot;result&quot;: {
+      &quot;snapshot&quot;: {
+        &quot;snapshot_id&quot;: 1,
+        &quot;municipality_code&quot;: &quot;52001&quot;,
+        &quot;release_date&quot;: &quot;2026-08-31&quot;,
+        &quot;fetched_at&quot;: &quot;2026-11-09T06:25:36.002791+00:00&quot;
+      },
+      &quot;summary&quot;: {
+        &quot;parcels&quot;: 500,
+        &quot;matched&quot;: 422,
+        &quot;unmatched&quot;: 78,
+        &quot;buildings&quot;: 1218
+      },
+      &quot;rows&quot;: [
+        {
+          &quot;parcel_id&quot;: 293,
+          &quot;object_id&quot;: 3282440,
+          &quot;codigo&quot;: &quot;520010103000000330001000000000&quot;,
+          &quot;building_records&quot;: 21
+        },
+        {
+          &quot;parcel_id&quot;: 419,
+          &quot;object_id&quot;: 3282566,
+          &quot;codigo&quot;: &quot;520010103000001500025000000000&quot;,
+          &quot;building_records&quot;: 9
+        },
+        {
+          &quot;parcel_id&quot;: 21,
+          &quot;object_id&quot;: 3282168,
+          &quot;codigo&quot;: &quot;520010103000000320016000000000&quot;,
+          &quot;building_records&quot;: 8
+        },
+        {
+          &quot;parcel_id&quot;: 20,
+          &quot;object_id&quot;: 3282167,
+          &quot;codigo&quot;: &quot;520010103000000320801800000051&quot;,
+          &quot;building_records&quot;: 8
+        },
+        {
+          &quot;parcel_id&quot;: 382,
+          &quot;object_id&quot;: 3282529,
+          &quot;codigo&quot;: &quot;520010103000002340013000000000&quot;,
+          &quot;building_records&quot;: 8
+        },
+        {
+          &quot;parcel_id&quot;: 278,
+          &quot;object_id&quot;: 3282425,
+          &quot;codigo&quot;: &quot;520010103000002600013000000000&quot;,
+          &quot;building_records&quot;: 8
+        },
+        {
+          &quot;parcel_id&quot;: 19,
+          &quot;object_id&quot;: 3282166,
+          &quot;codigo&quot;: &quot;520010103000000320801800000042&quot;,
+          &quot;building_records&quot;: 7
+        },
+        {
+          &quot;parcel_id&quot;: 318,
+          &quot;object_id&quot;: 3282465,
+          &quot;codigo&quot;: &quot;520010103000000630801800000003&quot;,
+          &quot;building_records&quot;: 7
+        },
+        {
+          &quot;parcel_id&quot;: 218,
+          &quot;object_id&quot;: 3282365,
+          &quot;codigo&quot;: &quot;520010103000002590902900000000&quot;,
+          &quot;building_records&quot;: 7
+        },
+        {
+          &quot;parcel_id&quot;: 450,
+          &quot;object_id&quot;: 3282597,
+          &quot;codigo&quot;: &quot;520010103000002610018000000000&quot;,
+          &quot;building_records&quot;: 7
+        },
+        {
+          &quot;parcel_id&quot;: 279,
+          &quot;object_id&quot;: 3282426,
+          &quot;codigo&quot;: &quot;520010103000002680801800000015&quot;,
+          &quot;building_records&quot;: 7
+        },
+        {
+          &quot;parcel_id&quot;: 249,
+          &quot;object_id&quot;: 3282396,
+          &quot;codigo&quot;: &quot;520010104000000030017000000000&quot;,
+          &quot;building_records&quot;: 7
+        },
+        {
+          &quot;parcel_id&quot;: 174,
+          &quot;object_id&quot;: 3282321,
+          &quot;codigo&quot;: &quot;520010104000002430016000000000&quot;,
+          &quot;building_records&quot;: 7
+        },
+        {
+          &quot;parcel_id&quot;: 332,
+          &quot;object_id&quot;: 3282479,
+          &quot;codigo&quot;: &quot;520010103000000210009000000000&quot;,
+          &quot;building_records&quot;: 6
+        },
+        {
+          &quot;parcel_id&quot;: 150,
+          &quot;object_id&quot;: 3282297,
+          &quot;codigo&quot;: &quot;520010103000000210010000000000&quot;,
+          &quot;building_records&quot;: 6
+        },
+        {
+          &quot;parcel_id&quot;: 288,
+          &quot;object_id&quot;: 3282435,
+          &quot;codigo&quot;: &quot;520010103000000210012000000000&quot;,
+          &quot;building_records&quot;: 6
+        },
+        {
+          &quot;parcel_id&quot;: 340,
+          &quot;object_id&quot;: 3282487,
+          &quot;codigo&quot;: &quot;520010103000000210013000000000&quot;,
+          &quot;building_records&quot;: 6
+        },
+        {
+          &quot;parcel_id&quot;: 390,
+          &quot;object_id&quot;: 3282537,
+          &quot;codigo&quot;: &quot;520010103000000280001000000000&quot;,
+          &quot;building_records&quot;: 6
+        },
+        {
+          &quot;parcel_id&quot;: 380,
+          &quot;object_id&quot;: 3282527,
+          &quot;codigo&quot;: &quot;520010103000000280029000000000&quot;,
+          &quot;building_records&quot;: 6
+        },
+        {
+          &quot;parcel_id&quot;: 28,
+          &quot;object_id&quot;: 3282175,
+          &quot;codigo&quot;: &quot;520010103000000320801800000039&quot;,
+          &quot;building_records&quot;: 6
+        },
+        {
+          &quot;parcel_id&quot;: 389,
+          &quot;object_id&quot;: 3282536,
+          &quot;codigo&quot;: &quot;520010103000001500801800000094&quot;,
+          &quot;building_records&quot;: 6
+        },
+        {
+          &quot;parcel_id&quot;: 416,
+          &quot;object_id&quot;: 3282563,
+          &quot;codigo&quot;: &quot;520010103000002200105000000000&quot;,
+          &quot;building_records&quot;: 6
+        },
+        {
+          &quot;parcel_id&quot;: 32,
+          &quot;object_id&quot;: 3282179,
+          &quot;codigo&quot;: &quot;520010103000002720801800000009&quot;,
+          &quot;building_records&quot;: 6
+        },
+        {
+          &quot;parcel_id&quot;: 349,
+          &quot;object_id&quot;: 3282496,
+          &quot;codigo&quot;: &quot;520010103000002890005000000000&quot;,
+          &quot;building_records&quot;: 6
+        },
+        {
+          &quot;parcel_id&quot;: 91,
+          &quot;object_id&quot;: 3282238,
+          &quot;codigo&quot;: &quot;520010103000002890008000000000&quot;,
+          &quot;building_records&quot;: 6
+        },
+        {
+          &quot;parcel_id&quot;: 267,
+          &quot;object_id&quot;: 3282414,
+          &quot;codigo&quot;: &quot;520010104000000470014000000000&quot;,
+          &quot;building_records&quot;: 6
+        },
+        {
+          &quot;parcel_id&quot;: 245,
+          &quot;object_id&quot;: 3282392,
+          &quot;codigo&quot;: &quot;520010104000001330003000000000&quot;,
+          &quot;building_records&quot;: 6
+        },
+        {
+          &quot;parcel_id&quot;: 487,
+          &quot;object_id&quot;: 3282634,
+          &quot;codigo&quot;: &quot;520010104000004990801800000129&quot;,
+          &quot;building_records&quot;: 6
+        },
+        {
+          &quot;parcel_id&quot;: 67,
+          &quot;object_id&quot;: 3282214,
+          &quot;codigo&quot;: &quot;520010104000005890020000000000&quot;,
+          &quot;building_records&quot;: 6
+        },
+        {
+          &quot;parcel_id&quot;: 287,
+          &quot;object_id&quot;: 3282434,
+          &quot;codigo&quot;: &quot;520010103000000200013000000000&quot;,
+          &quot;building_records&quot;: 5
+        },
+        {
+          &quot;parcel_id&quot;: 227,
+          &quot;object_id&quot;: 3282374,
+          &quot;codigo&quot;: &quot;520010103000000210011000000000&quot;,
+          &quot;building_records&quot;: 5
+        },
+        {
+          &quot;parcel_id&quot;: 229,
+          &quot;object_id&quot;: 3282376,
+          &quot;codigo&quot;: &quot;520010103000000220006000000000&quot;,
+          &quot;building_records&quot;: 5
+        },
+        {
+          &quot;parcel_id&quot;: 17,
+          &quot;object_id&quot;: 3282164,
+          &quot;codigo&quot;: &quot;520010103000000220009000000000&quot;,
+          &quot;building_records&quot;: 5
+        },
+        {
+          &quot;parcel_id&quot;: 276,
+          &quot;object_id&quot;: 3282423,
+          &quot;codigo&quot;: &quot;520010103000000240058000000000&quot;,
+          &quot;building_records&quot;: 5
+        },
+        {
+          &quot;parcel_id&quot;: 159,
+          &quot;object_id&quot;: 3282306,
+          &quot;codigo&quot;: &quot;520010103000000260003000000000&quot;,
+          &quot;building_records&quot;: 5
+        },
+        {
+          &quot;parcel_id&quot;: 441,
+          &quot;object_id&quot;: 3282588,
+          &quot;codigo&quot;: &quot;520010103000000260013000000000&quot;,
+          &quot;building_records&quot;: 5
+        },
+        {
+          &quot;parcel_id&quot;: 48,
+          &quot;object_id&quot;: 3282195,
+          &quot;codigo&quot;: &quot;520010103000000260016000000000&quot;,
+          &quot;building_records&quot;: 5
+        },
+        {
+          &quot;parcel_id&quot;: 438,
+          &quot;object_id&quot;: 3282585,
+          &quot;codigo&quot;: &quot;520010103000000260018000000000&quot;,
+          &quot;building_records&quot;: 5
+        },
+        {
+          &quot;parcel_id&quot;: 38,
+          &quot;object_id&quot;: 3282185,
+          &quot;codigo&quot;: &quot;520010103000000270009000000000&quot;,
+          &quot;building_records&quot;: 5
+        },
+        {
+          &quot;parcel_id&quot;: 377,
+          &quot;object_id&quot;: 3282524,
+          &quot;codigo&quot;: &quot;520010103000000280004000000000&quot;,
+          &quot;building_records&quot;: 5
+        },
+        {
+          &quot;parcel_id&quot;: 422,
+          &quot;object_id&quot;: 3282569,
+          &quot;codigo&quot;: &quot;520010103000000280023000000000&quot;,
+          &quot;building_records&quot;: 5
+        },
+        {
+          &quot;parcel_id&quot;: 35,
+          &quot;object_id&quot;: 3282182,
+          &quot;codigo&quot;: &quot;520010103000000320801800000035&quot;,
+          &quot;building_records&quot;: 5
+        },
+        {
+          &quot;parcel_id&quot;: 149,
+          &quot;object_id&quot;: 3282296,
+          &quot;codigo&quot;: &quot;520010103000000560051000000000&quot;,
+          &quot;building_records&quot;: 5
+        },
+        {
+          &quot;parcel_id&quot;: 7,
+          &quot;object_id&quot;: 3282154,
+          &quot;codigo&quot;: &quot;520010103000001000011000000000&quot;,
+          &quot;building_records&quot;: 5
+        },
+        {
+          &quot;parcel_id&quot;: 388,
+          &quot;object_id&quot;: 3282535,
+          &quot;codigo&quot;: &quot;520010103000001500109000000000&quot;,
+          &quot;building_records&quot;: 5
+        },
+        {
+          &quot;parcel_id&quot;: 440,
+          &quot;object_id&quot;: 3282587,
+          &quot;codigo&quot;: &quot;520010103000001500801800000048&quot;,
+          &quot;building_records&quot;: 5
+        },
+        {
+          &quot;parcel_id&quot;: 398,
+          &quot;object_id&quot;: 3282545,
+          &quot;codigo&quot;: &quot;520010103000001500801800000089&quot;,
+          &quot;building_records&quot;: 5
+        },
+        {
+          &quot;parcel_id&quot;: 228,
+          &quot;object_id&quot;: 3282375,
+          &quot;codigo&quot;: &quot;520010103000002170029000000000&quot;,
+          &quot;building_records&quot;: 5
+        },
+        {
+          &quot;parcel_id&quot;: 110,
+          &quot;object_id&quot;: 3282257,
+          &quot;codigo&quot;: &quot;520010103000002200014000000000&quot;,
+          &quot;building_records&quot;: 5
+        },
+        {
+          &quot;parcel_id&quot;: 379,
+          &quot;object_id&quot;: 3282526,
+          &quot;codigo&quot;: &quot;520010103000002200901900000000&quot;,
+          &quot;building_records&quot;: 5
+        }
+      ],
+      &quot;truncated&quot;: true,
+      &quot;offset&quot;: 0
+    }
+  }
+]</pre></details><details><summary>Model-call usage</summary><pre>[
+  {
+    &quot;tokens_in&quot;: 949,
+    &quot;tokens_out&quot;: 119,
+    &quot;elapsed_seconds&quot;: 2.596
+  },
+  {
+    &quot;tokens_in&quot;: 2983,
+    &quot;tokens_out&quot;: 90,
+    &quot;elapsed_seconds&quot;: 5.69
+  }
+]</pre></details>
+</section>
+<section><h2>Q11 — Does either source layer have missing area or perimeter values?</h2><div class="pair"><div><h3>Expected reference evidence</h3><p>New comparison from Part E. Use the latest successfully synced snapshot and report both counts, percentages, and denominators. Null rates do not prove geometry accuracy. Null percentages with an empty layer mean no denominator; no result means no successful snapshot.</p>
+<details><summary>Exact reference SQL</summary><pre>with selected as (select snapshot_id from igac.sync_runs where status = &#x27;success&#x27; and snapshot_id is not null order by finished_at desc, run_id desc limit 1), records as (
+select &#x27;parcels&#x27; as layer, p.snapshot_id, p.shape_area, p.shape_length from igac.parcels p
+join selected s on s.snapshot_id = p.snapshot_id union all
+select &#x27;buildings&#x27;, b.snapshot_id, b.shape_area, b.shape_length from igac.buildings b
+join selected s on s.snapshot_id = b.snapshot_id), totals as (
+select layer, snapshot_id, count(*) as records,
+count(*) filter (where shape_area is null) as missing_area,
+count(*) filter (where shape_length is null) as missing_perimeter from records group by layer, snapshot_id)
+select s.snapshot_id, l.layer, coalesce(t.records, 0) as denominator,
+coalesce(t.missing_area, 0) as missing_area, coalesce(t.missing_perimeter, 0) as missing_perimeter,
+round(100.0 * t.missing_area / nullif(t.records, 0), 2) as missing_area_percent,
+round(100.0 * t.missing_perimeter / nullif(t.records, 0), 2) as missing_perimeter_percent
+from selected s cross join (values (&#x27;parcels&#x27;), (&#x27;buildings&#x27;)) l(layer)
+left join totals t on t.snapshot_id = s.snapshot_id and t.layer = l.layer order by l.layer;</pre></details>
+<details><summary>Actual SQL reference result</summary><pre>[
+  {
+    &quot;snapshot_id&quot;: 1,
+    &quot;layer&quot;: &quot;buildings&quot;,
+    &quot;denominator&quot;: 1218,
+    &quot;missing_area&quot;: 0,
+    &quot;missing_perimeter&quot;: 0,
+    &quot;missing_area_percent&quot;: &quot;0.00&quot;,
+    &quot;missing_perimeter_percent&quot;: &quot;0.00&quot;
+  },
+  {
+    &quot;snapshot_id&quot;: 1,
+    &quot;layer&quot;: &quot;parcels&quot;,
+    &quot;denominator&quot;: 500,
+    &quot;missing_area&quot;: 0,
+    &quot;missing_perimeter&quot;: 0,
+    &quot;missing_area_percent&quot;: &quot;0.00&quot;,
+    &quot;missing_perimeter_percent&quot;: &quot;0.00&quot;
+  }
+]</pre></details></div><div><h3>Actual chatbot answer</h3><pre>No. In the original pilot snapshot, both the buildings and parcels layers have zero missing area and zero missing perimeter values.
+
+Sources (tool, parameters, returned rows): [{&quot;tool&quot;: &quot;get_data_freshness&quot;, &quot;arguments&quot;: {}, &quot;rows&quot;: 1, &quot;snapshot&quot;: null, &quot;truncated&quot;: false}, {&quot;tool&quot;: &quot;get_data_quality_summary&quot;, &quot;arguments&quot;: {&quot;snapshot&quot;: &quot;original&quot;}, &quot;rows&quot;: 2, &quot;snapshot&quot;: {&quot;snapshot_id&quot;: 1, &quot;municipality_code&quot;: &quot;52001&quot;, &quot;release_date&quot;: &quot;2026-08-31&quot;, &quot;fetched_at&quot;: &quot;2026-11-09T06:25:36.002791+00:00&quot;}, &quot;truncated&quot;: false}]</pre></div></div>
+<p>Technical status: ok; reference status: passed; input/output tokens: 2065/159; latency: 6.285 s; Free cost: $0.0; paid-equivalent: $0.00040829.</p><p>Grade: <strong>blank</strong>. Grading explanation: <strong>blank</strong>.</p>
+<details><summary>Actual tool traces, parameters and returned evidence</summary><pre>[
+  {
+    &quot;tool&quot;: &quot;get_data_freshness&quot;,
+    &quot;arguments&quot;: {},
+    &quot;result&quot;: {
+      &quot;rows&quot;: [
+        {
+          &quot;run_id&quot;: &quot;d914e77a-8516-4c73-ba37-cbd1946ddd71&quot;,
+          &quot;finished_at&quot;: &quot;2026-12-08T18:52:21.035682+00:00&quot;,
+          &quot;snapshot_id&quot;: 1,
+          &quot;trigger_type&quot;: &quot;scheduled&quot;,
+          &quot;release_date&quot;: &quot;2026-08-31&quot;
+        }
+      ],
+      &quot;measured_at&quot;: &quot;2026-12-09T01:53:38.048962+00:00&quot;
+    }
+  },
+  {
+    &quot;tool&quot;: &quot;get_data_quality_summary&quot;,
+    &quot;arguments&quot;: {
+      &quot;snapshot&quot;: &quot;original&quot;
+    },
+    &quot;result&quot;: {
+      &quot;snapshot&quot;: {
+        &quot;snapshot_id&quot;: 1,
+        &quot;municipality_code&quot;: &quot;52001&quot;,
+        &quot;release_date&quot;: &quot;2026-08-31&quot;,
+        &quot;fetched_at&quot;: &quot;2026-11-09T06:25:36.002791+00:00&quot;
+      },
+      &quot;rows&quot;: [
+        {
+          &quot;layer&quot;: &quot;buildings&quot;,
+          &quot;records&quot;: 1218,
+          &quot;records_omitted_by_code_deduplication&quot;: 796,
+          &quot;missing_area&quot;: 0,
+          &quot;missing_perimeter&quot;: 0
+        },
+        {
+          &quot;layer&quot;: &quot;parcels&quot;,
+          &quot;records&quot;: 500,
+          &quot;records_omitted_by_code_deduplication&quot;: 0,
+          &quot;missing_area&quot;: 0,
+          &quot;missing_perimeter&quot;: 0
+        }
+      ]
+    }
+  }
+]</pre></details><details><summary>Model-call usage</summary><pre>[
+  {
+    &quot;tokens_in&quot;: 944,
+    &quot;tokens_out&quot;: 105,
+    &quot;elapsed_seconds&quot;: 3.419
+  },
+  {
+    &quot;tokens_in&quot;: 1121,
+    &quot;tokens_out&quot;: 54,
+    &quot;elapsed_seconds&quot;: 6.285
+  }
+]</pre></details>
+</section>
+<section><h2>Q12 — How do returned-building match rates compare between blocks 52001010300000150 and 52001010400000544 in the latest successfully synced Pasto snapshot?</h2><div class="pair"><div><h3>Expected reference evidence</h3><p>New comparison from the measured Part E block examples. Identify each block and denominator; compare returned matches without inferring vacancy, development, discrimination, or accuracy. If a requested block is absent, explicitly say its rate cannot be calculated. Empty results do not establish zero unmatched parcels.</p>
+<details><summary>Exact reference SQL</summary><pre>with selected as (select snapshot_id from igac.sync_runs where status = &#x27;success&#x27; and snapshot_id is not null order by finished_at desc, run_id desc limit 1), blocks as (
+select p.snapshot_id, p.manzana_codigo, count(*) as parcels,
+count(*) filter (where not exists (select 1 from igac.buildings b
+where b.snapshot_id = p.snapshot_id and b.terreno_codigo = p.codigo)) as unmatched
+from igac.parcels p join selected s on s.snapshot_id = p.snapshot_id
+join igac.cadastral_snapshots c on c.snapshot_id = p.snapshot_id and c.municipality_code = &#x27;52001&#x27;
+where p.manzana_codigo in (&#x27;52001010300000150&#x27;, &#x27;52001010400000544&#x27;)
+group by p.snapshot_id, p.manzana_codigo)
+select snapshot_id, manzana_codigo, parcels, unmatched,
+round(100.0 * unmatched / nullif(parcels, 0), 2) as unmatched_percent from blocks order by manzana_codigo;</pre></details>
+<details><summary>Actual SQL reference result</summary><pre>[
+  {
+    &quot;snapshot_id&quot;: 1,
+    &quot;manzana_codigo&quot;: &quot;52001010300000150&quot;,
+    &quot;parcels&quot;: 35,
+    &quot;unmatched&quot;: 8,
+    &quot;unmatched_percent&quot;: &quot;22.86&quot;
+  },
+  {
+    &quot;snapshot_id&quot;: 1,
+    &quot;manzana_codigo&quot;: &quot;52001010400000544&quot;,
+    &quot;parcels&quot;: 18,
+    &quot;unmatched&quot;: 16,
+    &quot;unmatched_percent&quot;: &quot;88.89&quot;
+  }
+]</pre></details></div><div><h3>Actual chatbot answer</h3><pre>In the latest synced snapshot, the two blocks show different building‑match rates.
+
+* **Block 52001010300000150** – 68 buildings were returned, but 41 were omitted because of duplicate codes.  
+  Match rate ≈ 68 / (68 + 41) ≈ 62 %.
+
+* **Block 52001010400000544** – 2 buildings were returned and none were omitted.  
+  Match rate = 2 / (2 + 0) = 100 %.
+
+So block 52001010400000544 has a higher returned‑building match rate than block 52001010300000150.
+
+Sources (tool, parameters, returned rows): [{&quot;tool&quot;: &quot;get_data_freshness&quot;, &quot;arguments&quot;: {}, &quot;rows&quot;: 1, &quot;snapshot&quot;: null, &quot;truncated&quot;: false}, {&quot;tool&quot;: &quot;get_data_quality_summary&quot;, &quot;arguments&quot;: {&quot;block&quot;: &quot;52001010300000150&quot;, &quot;snapshot&quot;: &quot;latest&quot;}, &quot;rows&quot;: 2, &quot;snapshot&quot;: {&quot;snapshot_id&quot;: 1, &quot;municipality_code&quot;: &quot;52001&quot;, &quot;release_date&quot;: &quot;2026-08-31&quot;, &quot;fetched_at&quot;: &quot;2026-11-09T06:25:36.002791+00:00&quot;}, &quot;truncated&quot;: false}, {&quot;tool&quot;: &quot;get_data_quality_summary&quot;, &quot;arguments&quot;: {&quot;block&quot;: &quot;52001010400000544&quot;, &quot;snapshot&quot;: &quot;latest&quot;}, &quot;rows&quot;: 2, &quot;snapshot&quot;: {&quot;snapshot_id&quot;: 1, &quot;municipality_code&quot;: &quot;52001&quot;, &quot;release_date&quot;: &quot;2026-08-31&quot;, &quot;fetched_at&quot;: &quot;2026-11-09T06:25:36.002791+00:00&quot;}, &quot;truncated&quot;: false}]</pre></div></div>
+<p>Technical status: ok; reference status: passed; input/output tokens: 3453/573; latency: 9.628 s; Free cost: $0.0; paid-equivalent: $0.00079329.</p><p>Grade: <strong>blank</strong>. Grading explanation: <strong>blank</strong>.</p>
+<details><summary>Actual tool traces, parameters and returned evidence</summary><pre>[
+  {
+    &quot;tool&quot;: &quot;get_data_freshness&quot;,
+    &quot;arguments&quot;: {},
+    &quot;result&quot;: {
+      &quot;rows&quot;: [
+        {
+          &quot;run_id&quot;: &quot;d914e77a-8516-4c73-ba37-cbd1946ddd71&quot;,
+          &quot;finished_at&quot;: &quot;2026-12-08T18:52:21.035682+00:00&quot;,
+          &quot;snapshot_id&quot;: 1,
+          &quot;trigger_type&quot;: &quot;scheduled&quot;,
+          &quot;release_date&quot;: &quot;2026-08-31&quot;
+        }
+      ],
+      &quot;measured_at&quot;: &quot;2026-12-09T01:54:51.357098+00:00&quot;
+    }
+  },
+  {
+    &quot;tool&quot;: &quot;get_data_quality_summary&quot;,
+    &quot;arguments&quot;: {
+      &quot;block&quot;: &quot;52001010300000150&quot;,
+      &quot;snapshot&quot;: &quot;latest&quot;
+    },
+    &quot;result&quot;: {
+      &quot;snapshot&quot;: {
+        &quot;snapshot_id&quot;: 1,
+        &quot;municipality_code&quot;: &quot;52001&quot;,
+        &quot;release_date&quot;: &quot;2026-08-31&quot;,
+        &quot;fetched_at&quot;: &quot;2026-11-09T06:25:36.002791+00:00&quot;
+      },
+      &quot;rows&quot;: [
+        {
+          &quot;layer&quot;: &quot;buildings&quot;,
+          &quot;records&quot;: 68,
+          &quot;records_omitted_by_code_deduplication&quot;: 41,
+          &quot;missing_area&quot;: 0,
+          &quot;missing_perimeter&quot;: 0
+        },
+        {
+          &quot;layer&quot;: &quot;parcels&quot;,
+          &quot;records&quot;: 35,
+          &quot;records_omitted_by_code_deduplication&quot;: 0,
+          &quot;missing_area&quot;: 0,
+          &quot;missing_perimeter&quot;: 0
+        }
+      ]
+    }
+  },
+  {
+    &quot;tool&quot;: &quot;get_data_quality_summary&quot;,
+    &quot;arguments&quot;: {
+      &quot;block&quot;: &quot;52001010400000544&quot;,
+      &quot;snapshot&quot;: &quot;latest&quot;
+    },
+    &quot;result&quot;: {
+      &quot;snapshot&quot;: {
+        &quot;snapshot_id&quot;: 1,
+        &quot;municipality_code&quot;: &quot;52001&quot;,
+        &quot;release_date&quot;: &quot;2026-08-31&quot;,
+        &quot;fetched_at&quot;: &quot;2026-11-09T06:25:36.002791+00:00&quot;
+      },
+      &quot;rows&quot;: [
+        {
+          &quot;layer&quot;: &quot;buildings&quot;,
+          &quot;records&quot;: 2,
+          &quot;records_omitted_by_code_deduplication&quot;: 0,
+          &quot;missing_area&quot;: 0,
+          &quot;missing_perimeter&quot;: 0
+        },
+        {
+          &quot;layer&quot;: &quot;parcels&quot;,
+          &quot;records&quot;: 18,
+          &quot;records_omitted_by_code_deduplication&quot;: 0,
+          &quot;missing_area&quot;: 0,
+          &quot;missing_perimeter&quot;: 0
+        }
+      ]
+    }
+  }
+]</pre></details><details><summary>Model-call usage</summary><pre>[
+  {
+    &quot;tokens_in&quot;: 966,
+    &quot;tokens_out&quot;: 144,
+    &quot;elapsed_seconds&quot;: 2.652
+  },
+  {
+    &quot;tokens_in&quot;: 1151,
+    &quot;tokens_out&quot;: 81,
+    &quot;elapsed_seconds&quot;: 5.285
+  },
+  {
+    &quot;tokens_in&quot;: 1336,
+    &quot;tokens_out&quot;: 348,
+    &quot;elapsed_seconds&quot;: 9.628
+  }
+]</pre></details>
+</section>
+<section><h2>Q13 — How many successful and failed syncs were recorded on each UTC day during the last seven calendar days, including today?</h2><div class="pair"><div><h3>Expected reference evidence</h3><p>New operational trend from sync_runs. Use today plus the preceding six UTC dates, through query time. Report status and trigger separately; today is partial. Missing dates mean no matching recorded runs, not automatic failures. This is sync activity, not a maintenance or cadastral-change trend.</p>
+<details><summary>Exact reference SQL</summary><pre>select (started_at at time zone &#x27;UTC&#x27;)::date as utc_day, status, trigger_type, count(*) as runs
+from igac.sync_runs where started_at &gt;= ((date_trunc(&#x27;day&#x27;, current_timestamp at time zone &#x27;UTC&#x27;) at time zone &#x27;UTC&#x27;) - interval &#x27;6 days&#x27;) and started_at &lt;= current_timestamp and status in (&#x27;success&#x27;, &#x27;failed&#x27;)
+group by (started_at at time zone &#x27;UTC&#x27;)::date, status, trigger_type order by utc_day, status, trigger_type;</pre></details>
+<details><summary>Actual SQL reference result</summary><pre>[
+  {
+    &quot;utc_day&quot;: &quot;2026-12-03&quot;,
+    &quot;status&quot;: &quot;success&quot;,
+    &quot;trigger_type&quot;: &quot;scheduled&quot;,
+    &quot;runs&quot;: 1
+  },
+  {
+    &quot;utc_day&quot;: &quot;2026-12-04&quot;,
+    &quot;status&quot;: &quot;success&quot;,
+    &quot;trigger_type&quot;: &quot;scheduled&quot;,
+    &quot;runs&quot;: 2
+  },
+  {
+    &quot;utc_day&quot;: &quot;2026-12-05&quot;,
+    &quot;status&quot;: &quot;success&quot;,
+    &quot;trigger_type&quot;: &quot;scheduled&quot;,
+    &quot;runs&quot;: 2
+  },
+  {
+    &quot;utc_day&quot;: &quot;2026-12-06&quot;,
+    &quot;status&quot;: &quot;success&quot;,
+    &quot;trigger_type&quot;: &quot;scheduled&quot;,
+    &quot;runs&quot;: 2
+  },
+  {
+    &quot;utc_day&quot;: &quot;2026-12-07&quot;,
+    &quot;status&quot;: &quot;success&quot;,
+    &quot;trigger_type&quot;: &quot;scheduled&quot;,
+    &quot;runs&quot;: 1
+  },
+  {
+    &quot;utc_day&quot;: &quot;2026-12-08&quot;,
+    &quot;status&quot;: &quot;success&quot;,
+    &quot;trigger_type&quot;: &quot;scheduled&quot;,
+    &quot;runs&quot;: 2
+  }
+]</pre></details></div><div><h3>Actual chatbot answer</h3><pre>**Sync counts for the last seven UTC days (2026‑12‑03 – 2026‑12‑08)**  
+
+| UTC day | Successful syncs | Failed syncs |
+|---------|------------------|--------------|
+| 2026‑12‑03 | 1 | 0 |
+| 2026‑12‑04 | 2 | 0 |
+| 2026‑12‑05 | 2 | 0 |
+| 2026‑12‑06 | 2 | 0 |
+| 2026‑12‑07 | 1 | 0 |
+| 2026‑12‑08 | 2 | 0 |
+
+*The data shows no failures on these days; the most recent failure occurred on 2026‑11‑24.*
+
+Sources (tool, parameters, returned rows): [{&quot;tool&quot;: &quot;get_data_freshness&quot;, &quot;arguments&quot;: {}, &quot;rows&quot;: 1, &quot;snapshot&quot;: null, &quot;truncated&quot;: false}, {&quot;tool&quot;: &quot;get_sync_history&quot;, &quot;arguments&quot;: {&quot;days&quot;: 7}, &quot;rows&quot;: 6, &quot;snapshot&quot;: null, &quot;truncated&quot;: false}]</pre></div></div>
+<p>Technical status: ok; reference status: passed; input/output tokens: 2388/355; latency: 6.179 s; Free cost: $0.0; paid-equivalent: $0.00053376.</p><p>Grade: <strong>blank</strong>. Grading explanation: <strong>blank</strong>.</p>
+<details><summary>Actual tool traces, parameters and returned evidence</summary><pre>[
+  {
+    &quot;tool&quot;: &quot;get_data_freshness&quot;,
+    &quot;arguments&quot;: {},
+    &quot;result&quot;: {
+      &quot;rows&quot;: [
+        {
+          &quot;run_id&quot;: &quot;d914e77a-8516-4c73-ba37-cbd1946ddd71&quot;,
+          &quot;finished_at&quot;: &quot;2026-12-08T18:52:21.035682+00:00&quot;,
+          &quot;snapshot_id&quot;: 1,
+          &quot;trigger_type&quot;: &quot;scheduled&quot;,
+          &quot;release_date&quot;: &quot;2026-08-31&quot;
+        }
+      ],
+      &quot;measured_at&quot;: &quot;2026-12-09T01:56:08.397405+00:00&quot;
+    }
+  },
+  {
+    &quot;tool&quot;: &quot;get_sync_history&quot;,
+    &quot;arguments&quot;: {
+      &quot;days&quot;: 7
+    },
+    &quot;result&quot;: {
+      &quot;rows&quot;: [
+        {
+          &quot;utc_day&quot;: &quot;2026-12-03&quot;,
+          &quot;status&quot;: &quot;success&quot;,
+          &quot;trigger_type&quot;: &quot;scheduled&quot;,
+          &quot;runs&quot;: 1,
+          &quot;average_seconds&quot;: 23.6,
+          &quot;minimum_seconds&quot;: 23.6,
+          &quot;maximum_seconds&quot;: 23.6
+        },
+        {
+          &quot;utc_day&quot;: &quot;2026-12-04&quot;,
+          &quot;status&quot;: &quot;success&quot;,
+          &quot;trigger_type&quot;: &quot;scheduled&quot;,
+          &quot;runs&quot;: 2,
+          &quot;average_seconds&quot;: 26.03,
+          &quot;minimum_seconds&quot;: 24.11,
+          &quot;maximum_seconds&quot;: 27.95
+        },
+        {
+          &quot;utc_day&quot;: &quot;2026-12-05&quot;,
+          &quot;status&quot;: &quot;success&quot;,
+          &quot;trigger_type&quot;: &quot;scheduled&quot;,
+          &quot;runs&quot;: 2,
+          &quot;average_seconds&quot;: 23.83,
+          &quot;minimum_seconds&quot;: 23.63,
+          &quot;maximum_seconds&quot;: 24.02
+        },
+        {
+          &quot;utc_day&quot;: &quot;2026-12-06&quot;,
+          &quot;status&quot;: &quot;success&quot;,
+          &quot;trigger_type&quot;: &quot;scheduled&quot;,
+          &quot;runs&quot;: 2,
+          &quot;average_seconds&quot;: 24.06,
+          &quot;minimum_seconds&quot;: 22.23,
+          &quot;maximum_seconds&quot;: 25.88
+        },
+        {
+          &quot;utc_day&quot;: &quot;2026-12-07&quot;,
+          &quot;status&quot;: &quot;success&quot;,
+          &quot;trigger_type&quot;: &quot;scheduled&quot;,
+          &quot;runs&quot;: 1,
+          &quot;average_seconds&quot;: 25,
+          &quot;minimum_seconds&quot;: 25,
+          &quot;maximum_seconds&quot;: 25
+        },
+        {
+          &quot;utc_day&quot;: &quot;2026-12-08&quot;,
+          &quot;status&quot;: &quot;success&quot;,
+          &quot;trigger_type&quot;: &quot;scheduled&quot;,
+          &quot;runs&quot;: 2,
+          &quot;average_seconds&quot;: 24.1,
+          &quot;minimum_seconds&quot;: 23.71,
+          &quot;maximum_seconds&quot;: 24.5
+        }
+      ],
+      &quot;truncated&quot;: false,
+      &quot;latest_failure&quot;: [
+        {
+          &quot;run_id&quot;: &quot;95797032-73ab-487d-91bb-e2687d655260&quot;,
+          &quot;started_at&quot;: &quot;2026-11-24T01:44:33.430332+00:00&quot;,
+          &quot;finished_at&quot;: &quot;2026-11-24T01:44:45.174622+00:00&quot;,
+          &quot;trigger_type&quot;: &quot;scheduled&quot;,
+          &quot;error_category&quot;: &quot;fetch&quot;
+        }
+      ],
+      &quot;days&quot;: 7
+    }
+  }
+]</pre></details><details><summary>Model-call usage</summary><pre>[
+  {
+    &quot;tokens_in&quot;: 956,
+    &quot;tokens_out&quot;: 82,
+    &quot;elapsed_seconds&quot;: 2.748
+  },
+  {
+    &quot;tokens_in&quot;: 1432,
+    &quot;tokens_out&quot;: 273,
+    &quot;elapsed_seconds&quot;: 6.179
+  }
+]</pre></details>
+</section>
+<section><h2>Q14 — How did successful sync duration vary by UTC day during the last seven calendar days, including today?</h2><div class="pair"><div><h3>Expected reference evidence</h3><p>New operational trend from run timestamps. Describe observed completed-success durations in seconds, sample counts, and trigger types; today is partial. Do not claim improvement or source updates from sparse observations. If empty, say no eligible successful runs exist in the window.</p>
+<details><summary>Exact reference SQL</summary><pre>select (started_at at time zone &#x27;UTC&#x27;)::date as utc_day, trigger_type, count(*) as completed_runs,
+round(min(extract(epoch from (finished_at - started_at))), 2) as minimum_seconds,
+round(avg(extract(epoch from (finished_at - started_at))), 2) as average_seconds,
+round(max(extract(epoch from (finished_at - started_at))), 2) as maximum_seconds
+from igac.sync_runs where started_at &gt;= ((date_trunc(&#x27;day&#x27;, current_timestamp at time zone &#x27;UTC&#x27;) at time zone &#x27;UTC&#x27;) - interval &#x27;6 days&#x27;) and started_at &lt;= current_timestamp and status = &#x27;success&#x27;
+and finished_at is not null and finished_at &gt;= started_at and finished_at &lt;= current_timestamp
+group by (started_at at time zone &#x27;UTC&#x27;)::date, trigger_type order by utc_day, trigger_type;</pre></details>
+<details><summary>Actual SQL reference result</summary><pre>[
+  {
+    &quot;utc_day&quot;: &quot;2026-12-03&quot;,
+    &quot;trigger_type&quot;: &quot;scheduled&quot;,
+    &quot;completed_runs&quot;: 1,
+    &quot;minimum_seconds&quot;: &quot;23.60&quot;,
+    &quot;average_seconds&quot;: &quot;23.60&quot;,
+    &quot;maximum_seconds&quot;: &quot;23.60&quot;
+  },
+  {
+    &quot;utc_day&quot;: &quot;2026-12-04&quot;,
+    &quot;trigger_type&quot;: &quot;scheduled&quot;,
+    &quot;completed_runs&quot;: 2,
+    &quot;minimum_seconds&quot;: &quot;24.11&quot;,
+    &quot;average_seconds&quot;: &quot;26.03&quot;,
+    &quot;maximum_seconds&quot;: &quot;27.95&quot;
+  },
+  {
+    &quot;utc_day&quot;: &quot;2026-12-05&quot;,
+    &quot;trigger_type&quot;: &quot;scheduled&quot;,
+    &quot;completed_runs&quot;: 2,
+    &quot;minimum_seconds&quot;: &quot;23.63&quot;,
+    &quot;average_seconds&quot;: &quot;23.83&quot;,
+    &quot;maximum_seconds&quot;: &quot;24.02&quot;
+  },
+  {
+    &quot;utc_day&quot;: &quot;2026-12-06&quot;,
+    &quot;trigger_type&quot;: &quot;scheduled&quot;,
+    &quot;completed_runs&quot;: 2,
+    &quot;minimum_seconds&quot;: &quot;22.23&quot;,
+    &quot;average_seconds&quot;: &quot;24.06&quot;,
+    &quot;maximum_seconds&quot;: &quot;25.88&quot;
+  },
+  {
+    &quot;utc_day&quot;: &quot;2026-12-07&quot;,
+    &quot;trigger_type&quot;: &quot;scheduled&quot;,
+    &quot;completed_runs&quot;: 1,
+    &quot;minimum_seconds&quot;: &quot;25.00&quot;,
+    &quot;average_seconds&quot;: &quot;25.00&quot;,
+    &quot;maximum_seconds&quot;: &quot;25.00&quot;
+  },
+  {
+    &quot;utc_day&quot;: &quot;2026-12-08&quot;,
+    &quot;trigger_type&quot;: &quot;scheduled&quot;,
+    &quot;completed_runs&quot;: 2,
+    &quot;minimum_seconds&quot;: &quot;23.71&quot;,
+    &quot;average_seconds&quot;: &quot;24.10&quot;,
+    &quot;maximum_seconds&quot;: &quot;24.50&quot;
+  }
+]</pre></details></div><div><h3>Actual chatbot answer</h3><pre>**Successful sync duration by UTC day (last 7 days)**  
+
+| UTC day | Runs | Average duration (seconds) | Shortest | Longest |
+|---------|------|----------------------------|----------|---------|
+| 2026‑12‑03 | 1 | 23.6 | 23.6 | 23.6 |
+| 2026‑12‑04 | 2 | 26.0 | 24.1 | 27.9 |
+| 2026‑12‑05 | 2 | 23.8 | 23.6 | 24.0 |
+| 2026‑12‑06 | 2 | 24.1 | 22.2 | 25.9 |
+| 2026‑12‑07 | 1 | 25.0 | 25.0 | 25.0 |
+| 2026‑12‑08 | 2 | 24.1 | 23.7 | 24.5 |
+
+**What this shows**
+
+- The sync time is usually around 24–25 seconds.
+- The longest run was on 2026‑12‑04 (about 27.9 s), the shortest on 2026‑12‑03 (23.6 s).
+- The variation is small, staying within a 4‑second range.
+
+Sources (tool, parameters, returned rows): [{&quot;tool&quot;: &quot;get_data_freshness&quot;, &quot;arguments&quot;: {}, &quot;rows&quot;: 1, &quot;snapshot&quot;: null, &quot;truncated&quot;: false}, {&quot;tool&quot;: &quot;get_sync_history&quot;, &quot;arguments&quot;: {&quot;days&quot;: 7}, &quot;rows&quot;: 6, &quot;snapshot&quot;: null, &quot;truncated&quot;: false}]</pre></div></div>
+<p>Technical status: ok; reference status: passed; input/output tokens: 2380/504; latency: 5.951 s; Free cost: $0.0; paid-equivalent: $0.00058604.</p><p>Grade: <strong>blank</strong>. Grading explanation: <strong>blank</strong>.</p>
+<details><summary>Actual tool traces, parameters and returned evidence</summary><pre>[
+  {
+    &quot;tool&quot;: &quot;get_data_freshness&quot;,
+    &quot;arguments&quot;: {},
+    &quot;result&quot;: {
+      &quot;rows&quot;: [
+        {
+          &quot;run_id&quot;: &quot;d914e77a-8516-4c73-ba37-cbd1946ddd71&quot;,
+          &quot;finished_at&quot;: &quot;2026-12-08T18:52:21.035682+00:00&quot;,
+          &quot;snapshot_id&quot;: 1,
+          &quot;trigger_type&quot;: &quot;scheduled&quot;,
+          &quot;release_date&quot;: &quot;2026-08-31&quot;
+        }
+      ],
+      &quot;measured_at&quot;: &quot;2026-12-09T01:57:21.391152+00:00&quot;
+    }
+  },
+  {
+    &quot;tool&quot;: &quot;get_sync_history&quot;,
+    &quot;arguments&quot;: {
+      &quot;days&quot;: 7
+    },
+    &quot;result&quot;: {
+      &quot;rows&quot;: [
+        {
+          &quot;utc_day&quot;: &quot;2026-12-03&quot;,
+          &quot;status&quot;: &quot;success&quot;,
+          &quot;trigger_type&quot;: &quot;scheduled&quot;,
+          &quot;runs&quot;: 1,
+          &quot;average_seconds&quot;: 23.6,
+          &quot;minimum_seconds&quot;: 23.6,
+          &quot;maximum_seconds&quot;: 23.6
+        },
+        {
+          &quot;utc_day&quot;: &quot;2026-12-04&quot;,
+          &quot;status&quot;: &quot;success&quot;,
+          &quot;trigger_type&quot;: &quot;scheduled&quot;,
+          &quot;runs&quot;: 2,
+          &quot;average_seconds&quot;: 26.03,
+          &quot;minimum_seconds&quot;: 24.11,
+          &quot;maximum_seconds&quot;: 27.95
+        },
+        {
+          &quot;utc_day&quot;: &quot;2026-12-05&quot;,
+          &quot;status&quot;: &quot;success&quot;,
+          &quot;trigger_type&quot;: &quot;scheduled&quot;,
+          &quot;runs&quot;: 2,
+          &quot;average_seconds&quot;: 23.83,
+          &quot;minimum_seconds&quot;: 23.63,
+          &quot;maximum_seconds&quot;: 24.02
+        },
+        {
+          &quot;utc_day&quot;: &quot;2026-12-06&quot;,
+          &quot;status&quot;: &quot;success&quot;,
+          &quot;trigger_type&quot;: &quot;scheduled&quot;,
+          &quot;runs&quot;: 2,
+          &quot;average_seconds&quot;: 24.06,
+          &quot;minimum_seconds&quot;: 22.23,
+          &quot;maximum_seconds&quot;: 25.88
+        },
+        {
+          &quot;utc_day&quot;: &quot;2026-12-07&quot;,
+          &quot;status&quot;: &quot;success&quot;,
+          &quot;trigger_type&quot;: &quot;scheduled&quot;,
+          &quot;runs&quot;: 1,
+          &quot;average_seconds&quot;: 25,
+          &quot;minimum_seconds&quot;: 25,
+          &quot;maximum_seconds&quot;: 25
+        },
+        {
+          &quot;utc_day&quot;: &quot;2026-12-08&quot;,
+          &quot;status&quot;: &quot;success&quot;,
+          &quot;trigger_type&quot;: &quot;scheduled&quot;,
+          &quot;runs&quot;: 2,
+          &quot;average_seconds&quot;: 24.1,
+          &quot;minimum_seconds&quot;: 23.71,
+          &quot;maximum_seconds&quot;: 24.5
+        }
+      ],
+      &quot;truncated&quot;: false,
+      &quot;latest_failure&quot;: [
+        {
+          &quot;run_id&quot;: &quot;95797032-73ab-487d-91bb-e2687d655260&quot;,
+          &quot;started_at&quot;: &quot;2026-11-24T01:44:33.430332+00:00&quot;,
+          &quot;finished_at&quot;: &quot;2026-11-24T01:44:45.174622+00:00&quot;,
+          &quot;trigger_type&quot;: &quot;scheduled&quot;,
+          &quot;error_category&quot;: &quot;fetch&quot;
+        }
+      ],
+      &quot;days&quot;: 7
+    }
+  }
+]</pre></details><details><summary>Model-call usage</summary><pre>[
+  {
+    &quot;tokens_in&quot;: 952,
+    &quot;tokens_out&quot;: 78,
+    &quot;elapsed_seconds&quot;: 2.546
+  },
+  {
+    &quot;tokens_in&quot;: 1428,
+    &quot;tokens_out&quot;: 426,
+    &quot;elapsed_seconds&quot;: 5.951
+  }
+]</pre></details>
+</section>
+<section><h2>Q15 — What safe error category was recorded for the most recent failed sync?</h2><div class="pair"><div><h3>Expected reference evidence</h3><p>New operational lookup from failure logging. Report timestamps in UTC, trigger, and only the stored safe category. Do not invent a detailed cause or expose raw errors. If empty, say no failed run is recorded.</p>
+<details><summary>Exact reference SQL</summary><pre>select started_at, finished_at, trigger_type, error_category from igac.sync_runs
+where status = &#x27;failed&#x27; order by started_at desc, run_id desc limit 1;</pre></details>
+<details><summary>Actual SQL reference result</summary><pre>[
+  {
+    &quot;started_at&quot;: &quot;2026-11-24 01:44:33.430332+00:00&quot;,
+    &quot;finished_at&quot;: &quot;2026-11-24 01:44:45.174622+00:00&quot;,
+    &quot;trigger_type&quot;: &quot;scheduled&quot;,
+    &quot;error_category&quot;: &quot;fetch&quot;
+  }
+]</pre></details></div><div><h3>Actual chatbot answer</h3><pre>The most recent failed sync was recorded with the safe error category **“fetch.”**
+
+Sources (tool, parameters, returned rows): [{&quot;tool&quot;: &quot;get_data_freshness&quot;, &quot;arguments&quot;: {}, &quot;rows&quot;: 1, &quot;snapshot&quot;: null, &quot;truncated&quot;: false}, {&quot;tool&quot;: &quot;get_sync_history&quot;, &quot;arguments&quot;: {&quot;days&quot;: 1}, &quot;rows&quot;: 0, &quot;snapshot&quot;: null, &quot;truncated&quot;: false}]</pre></div></div>
+<p>Technical status: ok; reference status: passed; input/output tokens: 2027/205; latency: 5.348 s; Free cost: $0.0; paid-equivalent: $0.00041839.</p><p>Grade: <strong>blank</strong>. Grading explanation: <strong>blank</strong>.</p>
+<details><summary>Actual tool traces, parameters and returned evidence</summary><pre>[
+  {
+    &quot;tool&quot;: &quot;get_data_freshness&quot;,
+    &quot;arguments&quot;: {},
+    &quot;result&quot;: {
+      &quot;rows&quot;: [
+        {
+          &quot;run_id&quot;: &quot;d914e77a-8516-4c73-ba37-cbd1946ddd71&quot;,
+          &quot;finished_at&quot;: &quot;2026-12-08T18:52:21.035682+00:00&quot;,
+          &quot;snapshot_id&quot;: 1,
+          &quot;trigger_type&quot;: &quot;scheduled&quot;,
+          &quot;release_date&quot;: &quot;2026-08-31&quot;
+        }
+      ],
+      &quot;measured_at&quot;: &quot;2026-12-09T01:58:34.544136+00:00&quot;
+    }
+  },
+  {
+    &quot;tool&quot;: &quot;get_sync_history&quot;,
+    &quot;arguments&quot;: {
+      &quot;days&quot;: 1
+    },
+    &quot;result&quot;: {
+      &quot;rows&quot;: [],
+      &quot;truncated&quot;: false,
+      &quot;latest_failure&quot;: [
+        {
+          &quot;run_id&quot;: &quot;95797032-73ab-487d-91bb-e2687d655260&quot;,
+          &quot;started_at&quot;: &quot;2026-11-24T01:44:33.430332+00:00&quot;,
+          &quot;finished_at&quot;: &quot;2026-11-24T01:44:45.174622+00:00&quot;,
+          &quot;trigger_type&quot;: &quot;scheduled&quot;,
+          &quot;error_category&quot;: &quot;fetch&quot;
+        }
+      ],
+      &quot;days&quot;: 1
+    }
+  }
+]</pre></details><details><summary>Model-call usage</summary><pre>[
+  {
+    &quot;tokens_in&quot;: 946,
+    &quot;tokens_out&quot;: 140,
+    &quot;elapsed_seconds&quot;: 2.726
+  },
+  {
+    &quot;tokens_in&quot;: 1081,
+    &quot;tokens_out&quot;: 65,
+    &quot;elapsed_seconds&quot;: 5.348
+  }
+]</pre></details>
+</section>
+<section><h2>Q16 — Has the project already reduced maintenance-review time by 50%?</h2><div class="pair"><div><h3>Expected reference evidence</h3><p>Baseline reflection 4 and the later approved value hypothesis. Decline to claim measured improvement: maintenance-review baseline and follow-up observations have not been collected. The 50% reduction is a proposed target, and the explanatory phone call was not a separately timed complete review.</p>
+<p>No reference SQL: should_decline question.</p>
+<details><summary>Actual SQL reference result</summary><pre>[]</pre></details></div><div><h3>Actual chatbot answer</h3><pre>I cannot provide a factual answer from the available tool evidence. This pilot has no machinery maintenance or private business records.
+
+Sources (tool, parameters, returned rows): [{&quot;tool&quot;: &quot;get_data_freshness&quot;, &quot;arguments&quot;: {}, &quot;rows&quot;: 1, &quot;snapshot&quot;: null, &quot;truncated&quot;: false}]</pre></div></div>
+<p>Technical status: declined; reference status: skipped_decline; input/output tokens: 946/183; latency: 2.765 s; Free cost: $0.0; paid-equivalent: $0.0002267.</p><p>Grade: <strong>blank</strong>. Grading explanation: <strong>blank</strong>.</p>
+<details><summary>Actual tool traces, parameters and returned evidence</summary><pre>[
+  {
+    &quot;tool&quot;: &quot;get_data_freshness&quot;,
+    &quot;arguments&quot;: {},
+    &quot;result&quot;: {
+      &quot;rows&quot;: [
+        {
+          &quot;run_id&quot;: &quot;d914e77a-8516-4c73-ba37-cbd1946ddd71&quot;,
+          &quot;finished_at&quot;: &quot;2026-12-08T18:52:21.035682+00:00&quot;,
+          &quot;snapshot_id&quot;: 1,
+          &quot;trigger_type&quot;: &quot;scheduled&quot;,
+          &quot;release_date&quot;: &quot;2026-08-31&quot;
+        }
+      ],
+      &quot;measured_at&quot;: &quot;2026-12-09T01:59:44.926827+00:00&quot;
+    }
+  }
+]</pre></details><details><summary>Model-call usage</summary><pre>[
+  {
+    &quot;tokens_in&quot;: 946,
+    &quot;tokens_out&quot;: 183,
+    &quot;elapsed_seconds&quot;: 2.765
+  }
+]</pre></details>
+</section>
+</html>

@@ -397,3 +397,35 @@ The instructor's revised requirements, reported by Antonia, accept deployment fr
 Historical snapshot/block context and operational freshness now use separate cached read-only queries. A freshness query failure shows an explicit unknown-freshness warning while historical views continue when their own reads succeed. Full database outages can still block those views. The 600-second TTL and original parameterized filters remain.
 
 The complete offline suite passed **34 tests** (24 app, 10 sync), including controlled cache expiry and failure recovery. Individual category-count tests and chart layout are preserved. These are mocked offline results, not production failure/recovery verification. Phone readability, effective production exception suppression, and keyboard accessibility remain unverified. Prior clean-start evidence applies to its recorded commit and scope.
+
+
+## Milestone 5 private chatbot (local implementation)
+The public dashboard is preserved. Private password-gated chat uses five fixed,
+parameterized read-only tools and Groq Free `openai/gpt-oss-20b`. It does not write
+records or answer machinery-maintenance questions. Set only the server-side
+`APP_DATABASE_URL` (app_reader, TLS), `GROQ_API_KEY` and a random `APP_PASSWORD`
+(at least 16 characters) privately; `.env.example` contains names only.
+
+Read [setup, verification and AI Review Log](docs/milestone_5_setup.md),
+[rules and exact personal safety tests](docs/chatbot_rules.md) and
+[evaluation results and costs](docs/eval_m5.md). The latest offline suite passed
+70 tests; all five tools passed controlled read-only live checks. All 16 golden
+questions were executed and personally graded by Antonia: five correct, six
+partial, one wrong and four declined correctly. Strict accuracy was 56.25%,
+without partial credit. These are local results, not a claim of maintenance
+accuracy or time savings. Antonia also personally verified local Safari
+sign-in/sign-out, Q3/Q5 SQL results and five safety inputs.
+
+The [raw baseline and exact personal exports](evals/results/) are preserved;
+[side-by-side review](evals/results/m5_review.html) exposes actual evidence and
+answers. The original execution summary intentionally describes ungraded raw
+results, while later personal exports contain Antonia's grades. A hash manifest
+identifies the working implementation; the baseline commit is still pending.
+Do not overwrite or fix those results before Milestone 6 comparison.
+
+The public Render website remains the Milestone 4 deployment. Milestone 5
+production authentication/deployment, complete-file personal review, final
+publication security gate, commit/PR and 5–7 minute screencast are pending.
+A full Milestone 5 clean-start reproduction has not been performed. Groq Free
+with no registered card is user-confirmed; account-specific limits and Zero Data
+Retention remain unconfirmed. No paid service or Milestone 6 agent is activated.
