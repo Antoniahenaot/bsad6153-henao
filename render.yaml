@@ -20,3 +20,5 @@ services:
         sync: false
       - key: APP_PASSWORD
         sync: false
+      - key: AGENT_DATABASE_URL
+        sync: false

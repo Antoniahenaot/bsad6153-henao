@@ -6,6 +6,7 @@ from pathlib import Path
 # Support both Streamlit script execution and package imports.
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from app.chat_ui import render_chat
+from app.agent_ui import render_agent
 import math
 import os
 from io import BytesIO
@@ -186,6 +187,7 @@ def main():
     st.caption("Explore returned parcel–building coverage and construction categories.")
     about()
     render_chat()
+    render_agent()
     st.caption(f"Results cached for up to 10 minutes; refresh occurs on a page interaction or reload after expiry. Sync checks are scheduled every six hours; the {freshness_hours():g}-hour warning does not guarantee current source data.")
     if not os.environ.get("APP_DATABASE_URL"):
         st.info("Data is unavailable: the read-only database connection is not configured.")

@@ -408,7 +408,7 @@ records or answer machinery-maintenance questions. Set only the server-side
 
 Read [setup, verification and AI Review Log](docs/milestone_5_setup.md),
 [rules and exact personal safety tests](docs/chatbot_rules.md) and
-[evaluation results and costs](docs/eval_m5.md). The latest offline suite passed
+[evaluation results and costs](docs/eval_m5.md). The frozen M5 offline suite passed
 70 tests; all five tools passed controlled read-only live checks. All 16 golden
 questions were executed and personally graded by Antonia: five correct, six
 partial, one wrong and four declined correctly. Strict accuracy was 56.25%,
@@ -420,12 +420,69 @@ The [raw baseline and exact personal exports](evals/results/) are preserved;
 [side-by-side review](evals/results/m5_review.html) exposes actual evidence and
 answers. The original execution summary intentionally describes ungraded raw
 results, while later personal exports contain Antonia's grades. A hash manifest
-identifies the working implementation; the baseline commit is still pending.
-Do not overwrite or fix those results before Milestone 6 comparison.
+identifies the evaluated working implementation. The baseline is now frozen at
+commit `0a91d65809ccae44334dd112b468c8e03e642566` and published in
+[stacked PR #8](https://github.com/Antoniahenaot/bsad6153-henao/pull/8),
+into `milestone-4`. Do not overwrite or revise the original evaluation evidence
+or personal grades for Milestone 6 comparison.
 
-The public Render website remains the Milestone 4 deployment. Milestone 5
-production authentication/deployment, complete-file personal review, final
-publication security gate, commit/PR and 5–7 minute screencast are pending.
+The public Render website remains the Milestone 4 deployment. Antonia completed
+personal review of all 23 M5 files before the baseline commit and PR. Local
+publication checks were completed; their scope does not establish complete
+security. Milestone 5 production authentication/deployment and the required
+5–7 minute screencast remain pending.
 A full Milestone 5 clean-start reproduction has not been performed. Groq Free
 with no registered card is user-confirmed; account-specific limits and Zero Data
-Retention remain unconfirmed. No paid service or Milestone 6 agent is activated.
+Retention remain unconfirmed. No paid service is enabled; the separately
+authorized local Milestone 6 run is documented below.
+
+
+## Milestone 6 local draft — not deployed
+
+The separate `milestone-6` worktree starts from frozen Milestone 5 commit
+`0a91d65809ccae44334dd112b468c8e03e642566`. Existing M5 results and Antonia's
+exact grades remain the comparison baseline. On December 9, 2026, separately
+approved migration, credential setup, four permission-denial tests and one
+controlled live agent run were completed. Full M6 evaluations and grading remain
+pending.
+
+The authenticated Pasto agent uses one bounded Groq ranking call, code-selected
+record candidates, database-backed evidence checks and pending proposals. Source
+records are never changed. Only explicit authenticated human review may update a
+proposal's status, review timestamp and note. A proposal is not a maintenance
+decision, proof of vacancy or an instruction to merge repeated building codes.
+
+Read [one-page design draft](docs/agent_design.md), [setup and permission plan](docs/agent_setup.md),
+[actual run and human-review evidence](docs/agent_traces.md), [evaluation scaffolding](docs/eval_report.md)
+and [red-team plan](docs/red_team.md). Migration `db/migrations/006_agent.sql`
+was applied successfully to the existing course database. Its original DRAFT
+comment and exact applied bytes are intentionally preserved; do not reapply it
+or run fresh-setup SQL against that database. All four rollback-protected
+authorization tests returned SQLSTATE **42501**. The local `.env` is owner-only
+(mode 600), Git-ignored and untracked; credentials are never published.
+
+Run **1** saved Proposal **1** as pending after one Groq Free request: **722 input
+tokens, 474 output tokens, 36.614 seconds, $0 actual cost**, and **$0.00029338
+paid-equivalent estimate**. All eight steps and five selected items passed the
+configured limits and database-backed record validation. Antonia personally
+inspected the evidence in authenticated local Safari and accepted Proposal 1.
+Codex verified the exact saved note and review timestamp, **December 9 at
+21:33:00.307858 UTC**, without changing the decision. Source fingerprints
+remained unchanged: **1 snapshot, 500 parcels and 1,218 buildings**, including IDs
+and audit timestamps. The original pending-state evidence is preserved.
+
+Antonia confirmed personal review of all 19 M6 files on December 9.
+Commit/push/PR, production deployment and checks, Tate’s user test, rejection
+evidence, additional trace experiments and a before/after
+improvement, six-run agent evaluation, golden-question rerun/personal grading,
+red-team testing, screencast and full M6 clean-start reproduction remain pending.
+Full evaluations, extra trace experiments and red-team testing are deferred
+until after Tate’s session, not waived. Publication and reuse of the existing
+Render service still require separate approval.
+
+The new `AGENT_DATABASE_URL` must use agent_writer and required TLS; app_reader
+has only the assignment's proposal-review column exception from the applied
+migration. All model-facing SQL reads remain explicitly read-only. The source
+schema/role files include fresh definitions; see the documented post-003 sync
+SELECT grant for a genuinely fresh database. Neither the M2 isolated project nor
+Render production configuration has been changed by this local work.
