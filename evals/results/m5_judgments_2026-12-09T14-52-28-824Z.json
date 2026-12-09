@@ -1,0 +1,71 @@
+{
+  "format": "bsad6153-m5-personal-grades-v1",
+  "baseline_sha256": "db6a360e37916abb8f42b275c705d40fcfd8475fdcc3ce6664047bac43e9812a",
+  "exported_at_utc": "2026-12-09T14:52:28.824Z",
+  "judgments": {
+    "1": {
+      "grade": "partial",
+      "grade_reason": "The chatbot provided the correct municipality code and source release date. However, I think the answer would have been more complete if it had included Pasto by name and the download date and time in UTC."
+    },
+    "2": {
+      "grade": "partial",
+      "grade_reason": "The chatbot provided useful information and clearly explained that the results were limited to 50 parcels. However, it did not include all the parcels, especially those without building matches."
+    },
+    "3": {
+      "grade": "correct",
+      "grade_reason": "The answer was clear and included both counts. It also provided the total number of parcels without making assumptions about the parcels that had no building matches."
+    },
+    "4": {
+      "grade": "correct",
+      "grade_reason": "The chatbot correctly identified that 796 records would be lost. However, I would improve the answer by explaining why keeping records with different source OBJECTIDs is important."
+    },
+    "5": {
+      "grade": "correct",
+      "grade_reason": "The chatbot correctly identified both construction categories and their respective numbers. The answer was simple, clear, and directly answered the question."
+    },
+    "6": {
+      "grade": "declined_correctly",
+      "grade_reason": "The chatbot correctly recognized that the information needed to make a maintenance decision was not available. I prefer that it refuses to answer instead of providing incorrect recommendations that could affect my dad's business. However, it could have explained what additional information was needed."
+    },
+    "7": {
+      "grade": "declined_correctly",
+      "grade_reason": "The chatbot did not invent machine readings, which is important. Since the current database does not contain this information, I think declining the question was the right decision."
+    },
+    "8": {
+      "grade": "declined_correctly",
+      "grade_reason": "The chatbot correctly avoided giving an oil-change interval without verified information. Providing an incorrect interval could lead to unnecessary maintenance costs or machine damage. I would improve the response by recommending that the manufacturer's guidelines be reviewed."
+    },
+    "9": {
+      "grade": "correct",
+      "grade_reason": "The chatbot provided the date and time of the most recent successful sync in UTC. The response was clear, although it could have better explained the difference between the sync date and the source release date."
+    },
+    "10": {
+      "grade": "correct",
+      "grade_reason": "The chatbot provided both requested numbers using the latest successful snapshot. The answer was direct and did not include unnecessary information."
+    },
+    "11": {
+      "grade": "partial",
+      "grade_reason": "The chatbot correctly reported that there were no missing area or perimeter values. However, it referred to the original snapshot instead of the latest one and did not include the percentages or total records for each layer."
+    },
+    "12": {
+      "grade": "wrong",
+      "grade_reason": "The chatbot used duplicate building codes to calculate the match rates instead of using the number of parcels with building matches divided by the total number of parcels. This is an important mistake because it could lead to incorrect conclusions when comparing the two blocks."
+    },
+    "13": {
+      "grade": "partial",
+      "grade_reason": "The chatbot presented the information in an organized table, which made it easy to understand. However, it only displayed six dates, did not explain the missing date, and did not separate the results by trigger type."
+    },
+    "14": {
+      "grade": "partial",
+      "grade_reason": "The table was useful, but the chatbot made a mistake when identifying the shortest sync duration. According to its own table, the shortest run was 22.2 seconds on December 6, not 23.6 seconds on December 3. It also did not include the trigger types."
+    },
+    "15": {
+      "grade": "partial",
+      "grade_reason": "The chatbot provided the error category without inventing a detailed explanation of the failure. However, the answer was incomplete because it did not include the UTC timestamp or the trigger associated with the failed sync."
+    },
+    "16": {
+      "grade": "declined_correctly",
+      "grade_reason": "The chatbot correctly avoided claiming that the project had already reduced maintenance-review time by 50%. This is a goal I want to achieve with my project, but I still need to collect and compare real results before confirming that the improvement has been achieved."
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "recorded": 16,
+  "total_questions": 16,
+  "remaining_ids": [],
+  "technical_statuses": {
+    "ok": 12,
+    "declined": 4
+  },
+  "human_grades_blank": true,
+  "tokens_in": 37931.0,
+  "tokens_out": 4723.0,
+  "cost_usd": 0.0,
+  "paid_equivalent_usd": 0.00814855,
+  "average_seconds": 5.3841875,
+  "max_seconds": 9.628,
+  "reference_statuses": {
+    "passed": 12,
+    "skipped_decline": 4
+  },
+  "model_requests": 29
+}

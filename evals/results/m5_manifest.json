@@ -1,0 +1,16 @@
+{
+  "created_at_utc": "2026-12-09T01:41:35.891878+00:00",
+  "head_commit": "1fdba7ef60e516d38b7d21c68114ee89a66b7e55",
+  "working_tree_dirty": true,
+  "files": {
+    "app/auth.py": "04c993abc7411f0df9f4a7118822078767cf2426f470d32a6521b32c788a4e7c",
+    "app/chat_tools.py": "7413399571700d09cf7bbaf8a9d6e9250110356c307a3c8f3cc9f52010b0ca7b",
+    "app/chatbot.py": "e2a2ad863dbcc722334a1b1eee95c017e7ef3aa52b6245ea2a116dc164385e30",
+    "app/chat_ui.py": "68a52cbb5e08f8dd358c82586f130ad09aa078262fde21a3a378dd3e3a235a2b",
+    "app/streamlit_app.py": "ccc11f14cda729a62e50f4643b79bd31be53f89f4d451a726d735152158b0fb2",
+    "evals/run_evals.py": "5a36b35c728beda03ea4099acf17357c3e04a70b8107d6f733875c8968f406c6",
+    "evals/golden_questions.csv": "b2f839c62950bfed86732d4aa05b813614b8b60843e9686c8b9b23f2b39e884a",
+    "requirements.txt": "8c31f00a86b8b9e97accd72af34e1f0bb30f69831ddb644cddb088d1f02ab309"
+  },
+  "note": "Current uncommitted M5 implementation; no human grading. Source hashes distinguish this baseline from its base commit."
+}

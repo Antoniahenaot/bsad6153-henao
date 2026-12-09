@@ -1,5 +1,11 @@
 """Read-only Pasto pilot. IGAC data/output terms: CC BY-SA 4.0; deployment requires approval."""
 import logging
+import sys
+from pathlib import Path
+
+# Support both Streamlit script execution and package imports.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from app.chat_ui import render_chat
 import math
 import os
 from io import BytesIO
@@ -172,13 +178,14 @@ def about():
 
 
 def main():
-    # No secret values are printed. No AI clients, sign-in, or write features.
+    # No secret values are printed. Private chat is gated before any API call.
     logging.getLogger("dotenv.main").disabled = True
     load_dotenv(verbose=False, interpolate=False)
     st.set_page_config(page_title="Pasto Property-Data Pilot", page_icon=":bar_chart:")
     st.title("Pasto Property-Data Pilot")
     st.caption("Explore returned parcel–building coverage and construction categories.")
     about()
+    render_chat()
     st.caption(f"Results cached for up to 10 minutes; refresh occurs on a page interaction or reload after expiry. Sync checks are scheduled every six hours; the {freshness_hours():g}-hour warning does not guarantee current source data.")
     if not os.environ.get("APP_DATABASE_URL"):
         st.info("Data is unavailable: the read-only database connection is not configured.")
