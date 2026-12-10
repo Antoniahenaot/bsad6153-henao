@@ -441,9 +441,9 @@ Retention remain unconfirmed. No paid service is enabled; the separately
 authorized local Milestone 6 run is documented below.
 
 
-## Milestone 6 — verified pilot; final publication pending
+## Milestone 6 — published implementation and reported production verification
 
-The milestone-6 branch starts from frozen M5 commit `0a91d65809ccae44334dd112b468c8e03e642566`. Initial M6 commit `fe9e712` is in [Draft PR #9](https://github.com/Antoniahenaot/bsad6153-henao/pull/9), stacked into milestone-5. Antonia reported deploying that baseline to the existing Render website and verifying Safari authentication, private restrictions, chat evidence and a pending proposal. Later improvements/evidence are local and not yet published/deployed.
+The milestone-6 branch starts from frozen M5 commit `0a91d65809ccae44334dd112b468c8e03e642566`. Initial M6 commit `fe9e712` is in [Draft PR #9](https://github.com/Antoniahenaot/bsad6153-henao/pull/9), stacked into milestone-5. Antonia reported deploying that baseline to the existing Render website and verifying Safari authentication, private restrictions, chat evidence and a pending proposal. The improvements and evidence were subsequently published in commits `2d3c148` and `5abdf85`. Antonia reported manually deploying `5abdf852ff8dfc6f6468000c2328b8d1e8a85191` to the existing Render service on December 10 at 1:52:43 PM Colombia time; deployment succeeded in 1 minute and 21 seconds. Her Safari Private Browsing smoke checks confirmed public dashboard access, authentication boundaries, the chatbot’s Verified tool context and Proposal 7’s shortlist explanation. Sign-out preserved public access while removing private controls. See [dated production verification](docs/agent_traces.md#reported-final-commit-deployment-and-personal-safari-smoke-check--december-10-2026).
 
 The authenticated historical Pasto agent selects at most five supported records, validates their source IDs/facts and saves a pending human-review proposal. It changes no source record and supports no machinery-maintenance decision or measured time-saving claim. The code explains shortlist coverage and source-OBJECTID ordering, which is not severity ranking; the unknown number of other repeated-code groups remains a limitation.
 
@@ -457,4 +457,8 @@ Antonia completed personal review of all nine incremental code/test files. The i
 
 Antonia completed personal review of the original implementation, nine incremental code/test files, six documentation files and five evidence groups.
 
-**Pending:** final security/staging review and approved commit/push/PR update; commit-linked after-version documentation; approved updated deployment and production smoke checks; 5–7 minute screencast and verified link; personal Canvas submission. Tate's separate user test and independently written observations are also pending. Empty-database/live-pipeline reproduction, mobile/accessibility and production failure tests remain unperformed. The isolated M2 environment is unchanged. No further publication or deployment is authorized by these documentation updates.
+Final implementation publication and the [commit/source-hash provenance association](evals/results/m6_commit_provenance.json) are complete. These deployment-documentation updates still require separate commit/push approval.
+
+**Pending:** 5–7 minute screencast and verified link; personal Canvas submission. Tate's separate user test and independently written observations are also pending. Empty-database/live-pipeline reproduction, mobile/accessibility and production failure tests remain unperformed. The isolated M2 environment is unchanged. No further publication or deployment is authorized by these documentation updates.
+
+Two minor presentation issues remain: the historical milestone-4 deployment caption is still displayed, and literal Markdown asterisks appear in chatbot responses. Neither was corrected during this verification. This production smoke check was not a new formal evaluation or production failure test; no new agent run or proposal decision occurred.

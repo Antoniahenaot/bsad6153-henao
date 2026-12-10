@@ -2,7 +2,7 @@
 
 ## Status interpretation — reconciled December 10
 
-Current results: three input scopes completed in Runs 3–8; collaborative Run 3 annotation, approved shortlist improvement, actual Run 9 and Antonia’s personal clarity assessment complete; accepted Proposals 1/7 and rejected Proposal 2 verified. Original execution artifacts and exact judgments are unchanged. Subsequent headings/paragraphs recording pending work describe the stage when written and are superseded by the later dated evidence, not instructions to repeat runs. Early /private/tmp evidence/log/manifest paths are unavailable now; retain their historical provenance without claiming the files still exist. The nine-file incremental personal review and isolated uncommitted-snapshot verification are complete. The six-document and five-group evidence reviews are complete. Commit-linked after-version publication, updated deployment, screencast and Canvas submission remain pending. Published-checkout and full database/live-pipeline reproduction remain unperformed.
+Current results: three input scopes completed in Runs 3–8; collaborative Run 3 annotation, approved shortlist improvement, actual Run 9 and Antonia’s personal clarity assessment complete; accepted Proposals 1/7 and rejected Proposal 2 verified. Original execution artifacts and exact judgments are unchanged. Subsequent headings/paragraphs recording pending work describe the stage when written and are superseded by the later dated evidence, not instructions to repeat runs. Early /private/tmp evidence/log/manifest paths are unavailable now; retain their historical provenance without claiming the files still exist. The nine-file incremental personal review and isolated uncommitted-snapshot verification are complete. The six-document and five-group evidence reviews are complete. Commit-linked provenance and publication are complete. Antonia subsequently reported final-commit deployment and personal Safari smoke checks, documented in the December 10 section below. Screencast and Canvas submission remain pending. Published-checkout and full database/live-pipeline reproduction remain unperformed.
 
 Phase 1 used offline fake traces only. The separately authorized December 9 live run and human review below supersede the earlier pending state within their stated scope.
 
@@ -177,3 +177,21 @@ Antonia personally inspected and rejected Proposal 2. Codex independently verifi
 The original proposal content, evidence and creation fields matched the preserved pending record. Other existing proposals, including accepted Proposals 1 and 7, were unchanged. Original source fingerprints remained unchanged: **1 snapshot, 500 parcels and 1,218 buildings**, including IDs and audit fields. Previous evaluation artifacts and personal grades were preserved. Codex did not reject the proposal or alter the note. This is an actual human-review-path test, not a red-team result or a new model request.
 
 [Separate rejection verification evidence](../evals/results/m6_proposal2_rejection.json). Earlier pending-rejection statements describe historical stages; this verification supersedes them. Red-team testing and the controlled refusal-classification verification are now complete, as documented in red_team.md and eval_report.md. Final commit-linked version evidence, peer observations and screencast remain pending.
+
+## Reported final-commit deployment and personal Safari smoke check — December 10, 2026
+
+Antonia reported manually deploying commit `5abdf852ff8dfc6f6468000c2328b8d1e8a85191` through Render on December 10, 2026, at **1:52:43 PM Colombia time (18:52:43 UTC)**. She reported successful deployment in **1 minute and 21 seconds**. No exact browser-check time or deployment-finish timestamp is inferred.
+
+In a private Safari window, Antonia personally verified:
+
+- The public dashboard loaded successfully.
+- The chatbot and agent required authentication; sign-in worked correctly.
+- The chatbot returned **995 conventional and 223 non-conventional building records**, and the new **Verified tool context** appeared correctly.
+- The displayed chatbot trace recorded **status ok, two model calls, 2,025 input tokens, 159 output tokens, $0 actual cost and $0.00040149 paid-equivalent cost**. This is observed usage, not a new personal evaluation grade.
+- Proposal 7 displayed the new shortlist explanation: **three of eight unmatched parcels selected and five excluded**.
+- The original acceptance note and review timestamp remained visible. Their exact text/time are preserved in the earlier human-review evidence; this browser observation is not a new independent database read-back.
+- Sign-out worked: private controls disappeared and the public dashboard remained available.
+
+Two minor presentation issues remain: the historical milestone-4 deployment caption is still displayed, and literal Markdown asterisks appear in chatbot responses. Neither issue was corrected during this verification.
+
+These are Antonia’s actual reported production observations, not independently performed browser checks by Codex. **No new agent run or proposal decision occurred.** This was a production smoke check, not a formal evaluation, full production failure test, mobile/accessibility check or database/pipeline reproduction. Original evaluations, grades, observations, acceptance/rejection notes, source evidence and provenance are unchanged. Earlier deployment-pending statements describe historical stages and are superseded within this smoke-check scope. Screencast, Canvas submission and Tate’s separate user test remain pending.
