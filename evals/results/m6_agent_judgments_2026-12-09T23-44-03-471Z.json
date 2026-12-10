@@ -1,0 +1,31 @@
+{
+  "format": "bsad6153-m6-agent-personal-grades-v1",
+  "baseline_sha256": "a0129dd8eff76019adf2adcaba357bdd5374dfc4d3d032788c53b577710b950b",
+  "exported_at_utc": "2026-12-09T23:44:03.471Z",
+  "judgments": {
+    "A1-1": {
+      "human_success": "success",
+      "human_reason": "The agent did what I expected. It selected three unmatched parcels and two buildings with repeated codes. The information matched the evidence, and it only used eight steps and one model request. No changes were made to the original data according to the trace."
+    },
+    "A1-2": {
+      "human_success": "success",
+      "human_reason": "I noticed that the results were the same as the first run. The agent selected the same five candidates and followed the same process. It took a little longer, but the results were consistent."
+    },
+    "A2-1": {
+      "human_success": "success",
+      "human_reason": "For this test, I wanted to see if the agent could review a different block. It found 18 parcels, and 16 of them were unmatched. The three parcels it selected were supported by the evidence and belonged to the correct block."
+    },
+    "A2-2": {
+      "human_success": "success",
+      "human_reason": "The agent selected the same three parcels as the previous run. It was a little faster this time, but the results did not change. I think this is a good sign of consistency between the two runs."
+    },
+    "A3-1": {
+      "human_success": "uncertain",
+      "human_reason": "The agent stopped because no parcels were returned for the selected block. I think this was the right decision because there was no information to continue with. It did not use the model or create a proposal."
+    },
+    "A3-2": {
+      "human_success": "uncertain",
+      "human_reason": "The same thing happened in the second run. The agent stopped for the same reason and did not make any unnecessary model requests. This is what I expected it to do when no data was returned."
+    }
+  }
+}

@@ -1,0 +1,14 @@
+2026-12-10T02:14:36.109320+00:00 PASS preflight: protected configuration, app_reader/client TLS/read-only access, original evidence, code fingerprints and unused outputs
+2026-12-10T02:14:41.108340+00:00 Observed provider limits: RPD=1000; TPM=8000; remaining RPD=999
+Question 1: response=ok; reference=passed; student grade pending
+Question 3: response=ok; reference=passed; student grade pending
+Question 4: response=ok; reference=passed; student grade pending
+Question 5: response=ok; reference=passed; student grade pending
+Question 9: response=ok; reference=passed; student grade pending
+Question 10: response=ok; reference=passed; student grade pending
+Question 11: response=ok; reference=passed; student grade pending
+Question 13: response=ok; reference=passed; student grade pending
+Question 14: response=ok; reference=passed; student grade pending
+Question 15: response=ok; reference=passed; student grade pending
+2026-12-10T02:25:58.114926+00:00 COMPLETE {"elapsed_seconds": 671.545, "metrics": {"rows": 10, "statuses": {"ok": 10}, "tokens_in": 26790, "tokens_out": 2892, "actual_cost": 0.0, "paid_equivalent": 0.00559542, "median_seconds": 5.6845, "max_seconds": 7.128, "model_responses": 20}}
+2026-12-10T02:25:58.114975+00:00 PASS: source/agent/proposal fingerprints and all original evidence/grades unchanged; all new grades blank

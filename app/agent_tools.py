@@ -244,8 +244,10 @@ def save_and_finish(run_id, content, evidence, steps, usage, *, guard):
 
 def recent_proposals():
     with reader() as conn:
-        return json_value(conn.execute('SELECT proposal_id,run_id,created_at,content,evidence,status,'
-            'reviewed_at,reviewer_note FROM igac.agent_proposals ORDER BY created_at DESC,proposal_id DESC LIMIT 20').fetchall())
+        return json_value(conn.execute('SELECT p.proposal_id,p.run_id,p.created_at,p.content,p.evidence,p.status,'
+            'p.reviewed_at,p.reviewer_note,r.steps->3 AS selection_step '
+            'FROM igac.agent_proposals p JOIN igac.agent_runs r ON r.run_id=p.run_id '
+            'ORDER BY p.created_at DESC,p.proposal_id DESC LIMIT 20').fetchall())
 
 
 def recent_runs():

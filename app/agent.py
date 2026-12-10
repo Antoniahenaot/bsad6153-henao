@@ -9,6 +9,7 @@ import psycopg
 from app.chatbot import client, MODEL
 from app.chat_tools import execute_tool
 from app import agent_tools as storage
+from app.agent_shortlist import shortlist_coverage
 
 MAX_STEPS = 8
 MAX_SECONDS = 60
@@ -137,7 +138,7 @@ def run_agent(block, *, authenticated=False, llm=None, tools=execute_tool,
         quality = tools('get_data_quality_summary', {'snapshot': 'original', 'block': block})
         limits.check()
         allowed = repo.candidates(snapshot['snapshot_id'], block)
-        event('quality_and_candidates', {'tool_calls': [
+        event('quality_and_candidates', {'shortlist_coverage': shortlist_coverage(coverage, allowed), 'tool_calls': [
             {'tool': 'get_data_quality_summary', 'arguments': {'snapshot': 'original', 'block': block}, 'output': quality},
             {'tool': 'get_review_candidates', 'arguments': {'snapshot_id': snapshot['snapshot_id'], 'block': block}, 'output': allowed}]})
         if not allowed:

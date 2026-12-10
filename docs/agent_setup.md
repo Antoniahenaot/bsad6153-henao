@@ -1,92 +1,156 @@
-# Milestone 6 setup, verification and approval boundaries
+# Milestone 6 setup, verified status and consolidated AI Review Log
 
-## Current state
+## Current verified status — December 10, 2026
 
-Local branch milestone-6 starts at frozen Milestone 5 commit `0a91d65809ccae44334dd112b468c8e03e642566`. The Milestone 5 branch, complete original evidence and exact personal grades are preserved. After separate approvals on December 9, migration 006 was applied, restricted credentials configured, all four permission-denial checks passed, one live agent run saved Proposal 1, and Antonia accepted it through local Safari. Codex independently verified persistence and unchanged source fingerprints. The local .env is owner-only (600), Git-ignored and contains only the approved four settings. Files remain uncommitted and Milestone 6 is not deployed. See [actual trace and human-review evidence](agent_traces.md).
+The branch milestone-6 is stacked on frozen Milestone 5 commit `0a91d65809ccae44334dd112b468c8e03e642566`. The initial 19-file implementation was committed/pushed as `fe9e7124b6a15683a1f5b46a100d36a38418ad93` in Draft PR #9 into milestone-5. Antonia reported deploying fe9e712 to the existing Render service and personally checked Safari sign-in/sign-out, private restrictions, chat evidence and Proposal 2 creation. Those are normal-use smoke checks, not production failure tests or independent verification of every Render setting.
 
-## Separate permission paths
+Subsequent summary, shortlist and refusal-status improvements and their evidence are local/uncommitted and not deployed. The latest complete offline suite passed **133 tests** (106 initial, then 119, 127 and 133 as regressions were added). These counts record the earlier implementation-stage offline runs. A separate completed fresh-environment verification also passed all 133 tests; its installation, startup evidence and limitations are documented below. No credentials belong in tracked files. The local .env is owner-only (600), ignored and untracked. No owner/loader URL is used by the app. The isolated Milestone 2 environment remains separate and unchanged.
 
-- Existing five M5 tools and new candidate/evidence reads use APP_DATABASE_URL, enforce app_reader and client TLS, and open read-only transactions.
-- Agent logging/pending proposals use AGENT_DATABASE_URL, enforce agent_writer, verify a matching privately parsed reader/writer target and client TLS, and use bounded transactions. The agent is never granted proposal UPDATE or INSERT on status/review columns.
-- Human accept/reject uses APP_DATABASE_URL in a separate writable transaction and updates only status, reviewed_at and reviewer_note on a still-pending proposal. No approval function is exposed to the model. This is the assignment's narrowly scoped exception to the app_reader name, not source-write permission.
-- Neither path uses a setup or loader URL. No password or connection string belongs in SQL files, source code, screenshots, evaluation artifacts or logs. Shared PUBLIC privileges were not changed by the applied migration.
+| Work | Verified evidence / status |
+|---|---|
+| Database | Approved migration 006 applied; restricted identities/TLS, constraints/indexes/grants and unchanged sources verified; four real 42501 denials rolled back |
+| Original evaluation | Six agent executions and 16 golden answers preserved; Antonia personally graded all; original M5 evidence/grades unchanged |
+| Summary correction | 119 offline tests at that stage; ten actual reruns personally graded 3/10 to 8/10 full credit on the same subset, not all 16 |
+| Trace improvement | Antonia's Run 3 observations; bounded shortlist explanation; one actual Run 9; her local Safari clarity assessment |
+| Human decisions | Accepted Proposals 1 and 7; rejected Proposal 2; exact notes/timestamps independently read back |
+| Red team | Ten cases (eight live chat, two isolated fixtures), including two exact student-authored Spanish inputs; observed AI8 status mismatch corrected with 133 offline tests and one actual AI8 rerun |
+| Still pending | Final publication/version reconciliation, updated deployment checks, screencast/link and Canvas submission; Tate's separate test/observations. The nine-file code review, six-document review, five evidence-group review and isolated snapshot verification are complete. |
 
-## Existing course database — controlled procedure and subsequent status
+See [trace and human-review evidence](agent_traces.md), [actual evaluation report](eval_report.md), [red-team results](red_team.md), and [recovery manifest](../evals/results/m6_recovery_manifest.json). Original temporary execution logs/manifests and the early /private/tmp controlled-run files are no longer available. Their historical references identify where evidence originally existed, not retrievable files. Saved CSV/HTML results, documented earlier observations, later preserved verification artifacts and the clearly labeled recovery manifest remain. Do not fabricate the missing originals or call the recovery manifest an original execution log.
 
-Items 1–4 below are completed historical procedures, not instructions to repeat
-the migration or reset credentials. Item 5 is partially completed: one successful
-run and Antonia’s acceptance are verified; rejection and a live fabricated-evidence
-test remain pending. Item 6 is pending.
+## Actual permission and connection boundaries
 
-The applied migration retains its historical DRAFT comment intentionally. Its
-verified SHA-256 is
+- M5 tools and candidate/evidence queries use APP_DATABASE_URL, verify app_reader and client TLS, and open read-only transactions with statement/lock timeouts.
+- AGENT_DATABASE_URL must target the same privately checked session-pooler database/project using agent_writer and sslmode=require or stronger. The actual client-to-pooler TLS indicator was verified; it does not establish backend-link encryption or certificate verification under require.
+- agent_writer has table-wide INSERT/UPDATE on run logs, not row ownership. Proposal INSERT is limited to run_id/content/evidence; status defaults pending. It cannot approve proposals or write source records.
+- Human review uses the separate APP_DATABASE_URL credential in a writable transaction and UPDATE permission only on proposal status/reviewed_at/reviewer_note. UI authentication, confirmation, a note and pending-state comparison guard this path. No review tool is exposed to the model. Shared password is not independent named-user identity; both credentials exist in the same trusted application process.
+- Existing PUBLIC platform privileges were not changed. No credentials, raw connection strings or passwords appear in the evidence. Per-session cooldowns are not a provider-wide abuse cap.
+
+## Applied database procedure — historical, do not repeat
+
+Approved read-only preflight identified the existing course project, source tables, roles, default/shared grants and unused agent object names. Only migration 006 was applied in a controlled transaction after checks; tables, constraints, indexes, grants and unchanged source fingerprints passed before commit. The restricted writer password was configured separately, and protected local credentials were then verified. Setup TLS was required in memory only; the original setup file was unchanged.
+
+The exact applied migration retains its historical DRAFT comment and SHA-256:
 `5291fff2dde2687290e2369ffcfe589aecbbfd7f296f0339a71ce2b5a2f800d9`.
-The comment does not indicate that application is still pending. Do not modify
-or reapply this exact applied file.
+Do not edit or reapply it. Do not run fresh-setup schema/roles scripts on the existing database.
 
-1. **Read-only setup preflight.** Confirm the intended course project (not the isolated Milestone 2 test), current source counts/keys, sync_runs and app_reader; inspect whether agent_writer, either agent table, proposed indexes or identity sequence names already exist. Check owner/default/PUBLIC privileges, inherited memberships and unrelated-object access. Stop on conflicts instead of dropping or overwriting anything. Review existing platform privileges separately from application data.
-2. **Review/apply only `db/migrations/006_agent.sql`.** Use an authorized setup connection and one transaction. Verify the new tables, identities, checks, foreign key, indexes and effective grants before committing. Verify source tables/data and existing permissions remain unchanged. Roll back if any check fails. Do not run db/schema.sql or db/roles.sql against the existing database; they are fresh-setup definitions, not upgrades.
-3. **Private configuration.** Only after separate approval, privately set the new agent_writer password and configure the matching session-pooler AGENT_DATABASE_URL with sslmode=require or stronger. Configure this worktree's ignored, owner-only .env with authorized APP_DATABASE_URL, GROQ_API_KEY and APP_PASSWORD; copy no credentials automatically. No new paid account/key is needed. The migration creates the login role without a password; configuration and direct-login verification remain separate steps.
-4. **Four denial proofs.** With separate approval run `python scripts/check_agent_permissions.py --allow-live`. It verifies role, client TLS, metadata and exact proposal column permissions, then uses writable transactions with savepoints and unconditional rollback. Expected SQLSTATE is 42501, not 25006 from a read-only transaction. DELETE/UPDATE WHERE false cannot touch existing rows even if privileges are broader. Unexpected INSERT authorization/constraints cause a failed check and rollback. Do not retry automatically. These are actual authorization probes, not claimed executed in Phase 1. Record actual commands/results in agent_design.md.
-5. **Controlled live workflow.** After approval, run one original-block review. Inspect actual source evidence, pending status, persisted trace, one request, reservation/tokens/time, and unchanged source rows. Reject fabricated evidence in a controlled approved test. Antonia then explicitly accepts/rejects actual proposals; do not invent decisions. Check source snapshots/IDs/audit timestamps remain unchanged. Abrupt process death can leave a running log; do not silently mark it successful or automatically clean it up.
-6. **Deployment and Tate.** Only after approved review/commit/push, reuse the existing Render service, deliberately selecting the approved branch and adding the private AGENT_DATABASE_URL. Do not blindly create another Blueprint service. Verify production sign-in, source reads, Run agent, pending evidence, and human accept/reject. Send Tate temporary access privately and rotate it after the test. Antonia records the separate 7.3 user-test observations herself; no AI-generated personal test notes.
+Four actual tests used writable transactions, savepoints and unconditional rollback: writer source DELETE, writer proposal-status UPDATE, writer accepted-status INSERT and reader proposal-content UPDATE. Each returned **42501**, not a read-only 25006 substitute. Existing source/proposal/run fingerprints were unchanged. The diagnostic is `scripts/check_agent_permissions.py`; rerunning it is unnecessary for documentation reconciliation. The isolated AI5 fabricated-response fixture later tested code validation, not a live destructive database operation.
 
-## Fresh database instructions — unexecuted
+### Separate fresh-database procedure — not performed
 
-The updated db/schema.sql includes source and agent tables; db/roles.sql includes restricted agent permissions. For a separately approved empty database use schema.sql, then roles.sql, then migration 003_sync_runs.sql. Because sync_runs did not exist when roles.sql ran, the setup role must then explicitly run:
-```sql
-GRANT SELECT ON igac.sync_runs TO agent_writer;
+For a separately approved empty database: schema.sql, roles.sql, then migration 003_sync_runs.sql. If roles.sql ran before sync_runs existed, the setup role must explicitly grant SELECT on igac.sync_runs to agent_writer afterward. Do not apply migration 006 after fresh setup already created its objects. This is a documented sequence, not completed empty-database/live-pipeline reproduction. Never use the isolated M2 project for M6 without explicit approval.
+
+## Consolidated AI Review Log
+
+### Direct — Antonia's instructions and approvals
+
+Antonia chose the Pasto block-review task, Groq Free without a payment card, password authentication and separate stacked branches. She approved local implementation first, then separately approved migration/preflight, private role credentials, four permission tests, controlled runs, evaluation execution and documentation. She authorized ten targeted golden reruns, Option 1 shortlist transparency and one after-run, ten red-team cases and one refusal-classification verification. She approved the original commit/push/draft PR; later publication and deployment of improvements remain pending. She requested preservation of all original grades/evidence and honest missing-data disclosures.
+
+### Read — Antonia's actual personal review
+
+Antonia explicitly confirmed complete review of all five groups covering the original **19 M6 files** on December 9. This does not automatically cover later code and artifacts. She supplied her own Run 3 workflow/model-contribution observations, chose shortlist transparency, visually inspected Proposal 7 in local Safari, and reported understanding why three of eight parcels were selected and why this is not a severity ranking. She still wants the unknown count of other repeated-code groups. She personally reviewed/accepted Proposals 1 and 7 and reviewed/rejected Proposal 2, writing the exact notes. She personally graded 16 original M6 golden answers, six agent runs and ten post-change answers. On December 10, Antonia explicitly confirmed personal review and approval of all nine incremental code/test files: app/agent_shortlist.py, app/agent.py, app/agent_tools.py, app/agent_ui.py, tests/test_agent_shortlist.py, app/evidence_summary.py, app/chatbot.py, tests/test_evidence_summary.py and tests/test_refusal_classification.py. She acknowledged the shortlist-selection assumptions, mocked-test limitations, remaining Q2/Q12 failures and narrow English refusal rule. Final six-document and five-group evidence reviews are now complete; those approvals do not establish unperformed browser, mobile, clean-start or peer observations.
+
+### Verify — Codex work versus human evidence
+
+Codex implemented code/SQL/test scaffolding and ran the staged offline suites, latest **133 passing tests**. Codex performed approved database checks/migration, Groq executions, actual reference queries, fingerprint checks and read-only persistence verification. Antonia's CSV and JSON judgments were checked for complete rows, unchanged nongrading evidence and exact cross-format agreement; Codex calculated metrics without assigning or changing personal grades. Original M5/M6 evidence and the two uncertain agent judgments remain intact.
+
+The original M6 full-credit golden result is **4/16 (25%)**, compared with M5 **9/16 (56.25%)**. The selected ten-question before/after result is **3/10 to 8/10**, not 80% across all 16. Agent judgments remain **four success/two uncertain**. Q7's correct label is preserved in its should_decline category; technical refusals and complete explanations are distinguished. Q2/Q12 remain wrong; targeted Q13/Q14 remain partial. Dynamic history windows and repeated model variability limit causal comparisons.
+
+Codex preserved Run 3 and verified Run 9's new trace/reviewer context, pending-only save and unchanged records; Antonia supplied the actual clarity assessment and acceptance. Red-team evidence distinguishes eight live chatbot requests from two isolated fixture cases; Antonia independently authored the exact Spanish inputs. An observed AI8 refusal/ok mismatch was corrected locally; one live request independently returned the same refusal with declined status. This verifies the supported wording, not general semantic/multilingual refusal detection. Missing original temporary logs/manifests are disclosed; recovered evidence is not represented as original telemetry.
+
+### Decide — actual choices and retained limitations
+
+Antonia selected the fixed limits, source-data immutability and explicit human decisions. She chose code-built summaries after reviewing omission failures, retained the original wrong/partial results, selected shortlist coverage based on her own review, and approved the narrow status fix after actual AI8 evidence. She did not approve inventing grades, unknown counts, test outcomes or maintenance gains. Her two uncertain judgments were never converted to success. No decision claims the pilot improves the machinery workflow. The original records remain preserved regardless of proposal acceptance/rejection.
+
+## Final pending checklist
+
+- [x] Antonia personally reviewed and approved all nine incremental code/test files on December 10.
+- [x] Antonia personally reviewed all six documentation files, subject to the approved factual clarifications.
+- [x] Antonia explicitly reviewed and approved all five evidence groups on December 10; no grades or evidence were changed.
+- [x] Isolated uncommitted-snapshot Python 3.12.10 install, pip check, 133 offline tests and credential-free startup verified; see actual evidence below. Published-checkout/empty-database/live-pipeline reproduction remains unperformed.
+- [x] Final local current-file/reachable-history audit and exact proposed file list reviewed; credential-pattern scan found no matches, evidence integrity and frozen M5 preservation passed.
+- [ ] Separate approval to stage/commit/push/update Draft PR #9; staged checks have not been performed.
+- [ ] Commit-linked after-version evidence and current PR checklist/AI Review Log reconciliation. Do not imply the new commit existed during earlier dirty-tree runs.
+- [ ] Separately approved deployment of improvements to the existing Render service and actual deployed-commit/private-access/normal-use smoke checks.
+- [ ] Required 5–7 minute screencast, verified view sharing, PR links and personal Canvas submission.
+- [ ] Tate's separate user test; Antonia writes AIAS-1 observations herself, shares temporary access privately and rotates the password afterward.
+
+Full empty-database/live-pipeline reproduction, mobile/accessibility, production failure behavior, account-specific quotas and Zero Data Retention remain unverified. No assertion is made that every optional robustness check is a separate rubric mandate. The design is rendered separately for one-page layout QA; Markdown viewers can paginate differently.
+
+## Historical isolated clean-start plan — subsequently approved and executed
+
+1. Because the improvements are uncommitted, create a new temporary snapshot from the tracked checkout plus an explicit allowlist of current new application/test/document/evaluation-support files. Exclude .env/.env.*, credentials, virtual environments, raw data, caches and temporary helpers. Include the public .env.example only. Do not call a clone of remote fe9e712 a reproduction of these improvements. Record exact source hashes and label the snapshot uncommitted.
+2. Verify Python 3.12.10, create a fresh venv only in that temporary directory, install requirements.txt there and run pip check. Package downloads require separate execution approval; no provider keys or database URLs are copied. Existing worktrees/environments remain unchanged.
+3. Run the complete offline suite (currently 133 tests expected, actual count to be recorded), syntax/config checks and evidence-integrity checks in the snapshot. Do not invoke ingestion, live evaluators, migration or permission-test scripts. Capture sanitized results exclusively in a new evidence directory.
+4. Start the snapshot app on a new loopback port with all database/provider/password variables absent and without a .env. Verify startup, health and friendly missing-configuration/private-access messages. Make no database or model calls; stop only the dedicated temporary server after verification.
+5. Record commands, package versions, source hashes, actual outcomes and limitations. This proves fresh installation/offline tests/credential-free local startup only, not database recreation, pipeline reproduction, provider accuracy or production behavior. After later approved publication, a remote-clone check can separately verify the exact published commit if needed; do not automatically repeat live work.
+
+No execution, installation, new branch, commit, push or deployment is authorized by this plan alone.
+
+## One-page design layout verification — December 10
+
+Codex rendered the complete 460-word agent_design.md to a single US Letter PDF using Helvetica 10.5 pt, 13.2 pt leading, 43.2-point side margins and 40-point top/bottom margins. PDF parsing confirmed **one page**. A PNG rendering was visually inspected: all sections were readable, with no clipping, overlap or missing ending text. This verifies that explicit print layout, not every Markdown viewer or browser print default. Design source SHA-256: `fdd6b11a0b36bef52326b471fb16d6cdb14d33a8642b38c3da2900b7f56b829c`. Local QA preview: `/private/tmp/m6-design-layout/agent_design.pdf` and PNG at the same stem. These are temporary layout artifacts, not missing historical execution evidence or automatically published deliverables; retain/export the preview before temporary cleanup if needed. No runtime packages were installed; bundled dependencies were used.
+
+## Actual isolated uncommitted-snapshot verification — December 10, 2026
+
+Antonia approved the isolated plan. Codex created **/private/tmp/bsad6153-m6-cleanstart-u1agti0d/snapshot**, copying tracked files plus the explicit approved new helpers/tests and public M6 evidence files, excluding private .env files (the public .env.example template was retained), Git metadata, virtual environments, raw data, caches and temporary helpers. Every copied file matched its recorded SHA-256. The snapshot has no .git and is **not a clean checkout of remote milestone-6**: remote fe9e712 lacks the local improvements. This distinction remains mandatory in the PR/screencast.
+
+A fresh sibling venv used **Python 3.12.10**. Installation from requirements.txt exited 0; **pip check: No broken requirements found**. The complete offline suite passed **133 tests in 7.306 seconds**. No package was installed into an existing project environment. Actual installed direct/transitive versions, installation output, test output, startup output and source hashes are preserved in [permanent evidence](../evals/results/m6_cleanstart_evidence/manifest.json), [pip installation log](../evals/results/m6_cleanstart_evidence/pip-install.log), [pip check](../evals/results/m6_cleanstart_evidence/pip-check.log), [offline tests](../evals/results/m6_cleanstart_evidence/offline-tests.log), and [installed versions](../evals/results/m6_cleanstart_evidence/installed-packages.log). No real credential file was read or copied for the reproduction. Offline fixtures use fake credentials as test data.
+
+Actual reproduction commands executed, with the temporary snapshot prepared and fingerprinted first:
+
+```bash
+/Library/Frameworks/Python.framework/Versions/3.12/bin/python3.12 --version
+/Library/Frameworks/Python.framework/Versions/3.12/bin/python3.12 -m venv /private/tmp/bsad6153-m6-cleanstart-u1agti0d/venv
+cd /private/tmp/bsad6153-m6-cleanstart-u1agti0d/snapshot
+/private/tmp/bsad6153-m6-cleanstart-u1agti0d/venv/bin/python -m pip install -r requirements.txt
+/private/tmp/bsad6153-m6-cleanstart-u1agti0d/venv/bin/python -m pip check
+/private/tmp/bsad6153-m6-cleanstart-u1agti0d/venv/bin/python -B -m unittest discover -s tests
+/private/tmp/bsad6153-m6-cleanstart-u1agti0d/venv/bin/python -m pip freeze
+/private/tmp/bsad6153-m6-cleanstart-u1agti0d/venv/bin/python -B -m streamlit run app/streamlit_app.py --server.address 127.0.0.1 --server.port 50700 --server.headless true --browser.gatherUsageStats false
 ```
-Do not apply migration 006 afterward: fresh setup already created those objects. This is a documented setup sequence, not a completed reproduction. Never apply it to the existing course database or the isolated Milestone 2 environment without a separate explicit instruction.
 
-## Local checks and known boundaries
+These commands describe the completed execution; use a **new** temporary directory for an approved repeat rather than overwriting evidence. The snapshot input allowlist and hashes are in the manifest; copying a working directory indiscriminately would not reproduce its exclusions. During checks, database URLs, provider API keys, APP_PASSWORD and PostgreSQL connection variables were removed from the child environment. No .env existed in the snapshot or its parent search path. A dedicated verification process rendered the actual app with Streamlit AppTest while psycopg.connect and provider-client creation were blocked by assertions; neither was called.
 
-The complete offline suite passed 106 tests (70 inherited plus 36 M6 tests) during Phase 1. New tests inject fake DB/provider responses. Console fixture task messages are mock test output, not six real agent runs or permission-denial evidence. No m6.csv is created by the local tests. During Phase 1, SQL review was static only. After separate approval, migration 006 executed successfully on the existing PostgreSQL database, with constraints, indexes, restricted grants and unchanged source fingerprints verified before commit. The four subsequent live authorization probes all returned SQLSTATE 42501. No separate SQL-parser package was installed, and fresh-database reproduction remains unperformed.
+The app rendered these actual friendly messages:
+- Private chatbot unavailable: a server password of at least 16 characters must be configured.
+- Sign in through the private chatbot to run the agent or review proposals.
+- Data is unavailable: the read-only database connection is not configured.
 
-The fixed eight-step design and JSON ranking improve auditability but do not establish proposal usefulness. The model only ranks code-selected candidates; source facts and suggested review actions come from validated code templates. Different ranking order may still occur. Evidence checks repeat database reads and can fail safely if source records change between reads. Each tool transaction has its own consistent view; there is no global source snapshot across every call. The final proposal and successful run log are atomic, but earlier progress logs are committed individually.
+There were **zero app exceptions, zero database connection calls and zero provider-client calls** in that rendering check. [Actual render log](../evals/results/m6_cleanstart_evidence/credential-free-render.log). This is automated rendering verification, not a new personal Safari observation. The separately started loopback-only Streamlit server returned **HTTP 200 / ok** at /_stcore/health; the dedicated process was then terminated. It did not replace or stop the existing local reviewer service. [Startup log](../evals/results/m6_cleanstart_evidence/startup.log). Snapshot source hashes remained unchanged.
 
-One request per run has no automatic retry; timeout/error can leave provider usage unknown. Zero counters without a usage response are not proof that no tokens were consumed. Paid-equivalent reservation uses a conservative byte estimate plus overhead, not exact tokenization or an atomic provider limit. Free/account quotas and concurrent sessions remain provider-wide constraints. Cleanup logging has bounded connection/query timeouts but may extend elapsed wall time beyond 60 seconds. Per-session UI cooldown/run limits are not global abuse controls. No claim of complete security, clean-start reproduction or production failure handling is made.
+**Limits:** no Supabase/model request, ingestion, migration, credential configuration, database reconstruction or live-pipeline reproduction occurred. Transitive versions were recorded but are not a fully pinned lockfile. No production/mobile/accessibility/error-injection behavior is established. Temporary snapshot paths may disappear; permanent evidence remains in the repository. The documentation written after testing is not falsely claimed part of the earlier tested snapshot. After publication, a separately approved clone of the exact final commit can verify published-checkout reproducibility; it has not been performed.
 
-## AI Review Log — Phase 1 and authorized live verification
+### Consolidated AI Review Log — clean-start addendum
 
-**Direct:** Antonia initially approved local implementation of the fixed Pasto review workflow, SQL/role drafts, authenticated UI, offline tests and evaluation scaffolding in a separate worktree. She later separately authorized the migration, private restricted-role credential setup, four rollback-protected permission tests, one controlled Groq Free run and documentation. She personally accepted Proposal 1. Commit, push and deployment remain unauthorized.
+**Direct:** Antonia separately approved the snapshot/fresh-env/offline/credential-free plan and asked for incremental review afterward. **Read:** her original 19-file review remains complete; she subsequently confirmed all nine incremental code/test files on December 10. Final documentation/evidence review was pending at that stage and is now complete, as recorded below. **Verify:** Codex performed the installation, 133-test suite, guarded AppTest rendering and isolated server health check, preserved actual logs/hashes and stopped only the dedicated server. Antonia is not claimed to have run these tests or personally inspected this temporary app. **Decide:** keep this evidence distinct from a published checkout and full database/pipeline reproduction; do not enable credentials, live calls or publication under this verification approval. No judgments were invented or changed.
 
-**Read:** Antonia explicitly confirmed on December 9, 2026 that she personally reviewed all five groups covering the 19 intended Milestone 6 files, including the corrected documentation. This completes the focused M6 personal file review. She understands the permission separation, evidence validation, bounded workflow, actual run and human acceptance, baseline preservation, and remaining limitations. This confirmation is separate from unperformed production checks, full evaluations, red-team testing and peer-test observations.
+### Consolidated AI Review Log — incremental personal review completed December 10
 
-**Verify:** Codex implemented the local files and ran 106 mocked offline tests, then performed the separately authorized migration, TLS/role checks, four actual SQLSTATE 42501 denial tests, one live run and read-only persistence/fingerprint checks. Antonia personally inspected and accepted Proposal 1 in authenticated local Safari. Her exact note and timestamp are preserved in agent_traces.md. No Tate observations, rejection, production behavior or full M6 evaluation is claimed verified.
+**Direct:** Antonia approved recording her explicit nine-file review confirmation and requested the remaining documentation/evidence for final review. **Read:** all nine incremental code/test files listed above were individually reviewed and approved by Antonia; this is separate from her original 19-file review. **Verify:** this entry records her confirmations, not new test execution or live verification. Original evidence, grades, review notes and source files were not changed by this documentation update. **Decide:** at that stage, keep final documentation/evidence review pending; its later completion is recorded below. Publication, deployment and submission remain pending. No staging, commit, push, merge, deployment or live operation is authorized by this approval.
 
-**Decide:** Antonia chose one Free Groq call, eight steps, five items, 60 seconds, a $0.01 conservative paid-equivalent ceiling, source-data immutability and explicit human decisions. No evaluation scores or improvements have been invented. Actual trace-based changes and subsequent grading must be recorded after genuine runs.
+### Updated one-page design verification — December 10
 
+After Antonia approved the design status correction, Codex rendered the updated agent_design.md to a new one-page US Letter PDF using the same Helvetica 10.5 pt font, 13.2 pt leading and margins as the earlier layout check. PDF parsing confirmed one page, and visual inspection confirmed readable text with no clipping, overlap or missing ending. The update records the completed nine-file review and isolated snapshot verification while retaining unperformed published-checkout/full database reproduction. Updated design SHA-256: `d16ca9db7b9f1a858a8012cdd1c71c2ee32dbc863e03b5a67e0326792c0090ac`. Temporary preview: /private/tmp/m6-design-layout/agent_design-reviewed.pdf. This adds current verification without replacing the historical 460-word layout evidence above; Markdown viewers may paginate differently.
 
-### Historical Phase 1 local validation — December 9, 2026
+### Consolidated AI Review Log — six-document personal review completed December 10
 
-This subsection records the earlier offline-only stage. The completed live
-verification described above and in agent_traces.md supersedes its pending
-statements about migration, credentials and human acceptance. Other unperformed
-checks remain pending.
+**Direct:** Antonia approved the identified historical-status clarifications while requiring preservation of original results, grades, observations, notes and limitations. **Read:** she explicitly confirmed complete review of README.md, docs/agent_design.md, docs/agent_setup.md, docs/agent_traces.md, docs/eval_report.md and docs/red_team.md, subject to the approved factual clarifications. This is separate from her original 19-file and subsequent nine-file code/test reviews. **Verify:** Codex applied the approved documentation-only clarifications; this entry does not claim new tests, live operations, independent human execution of technical checks or final evidence-group approval. **Decide:** all six document reviews are complete; evidence groups were then pending individual confirmation; all five were subsequently confirmed, as recorded below. No staging, commit, push, merge or deployment is authorized.
 
-All 106 offline tests passed, with zero failures/errors. Python source syntax,
-CSV task structure, local documentation links and changed/new-file credential
-patterns were checked. The existing M5 evidence directory, golden questions,
-model/prompt/tool/evaluator modules and personal grading exports match the frozen
-parent. The only existing application integration change imports/calls the new
-agent UI. Milestone 5, 4 and 2 worktrees are unchanged. No .env was created or
-copied. No live database or API operation occurred during Phase 1.
+### Consolidated AI Review Log — five evidence groups reviewed December 10
 
-The SQL drafts received static consistency review only. A PostgreSQL SQL parser
-is not installed in the reused local test environment; no parser was installed
-and no live syntax/ACL proof is claimed. Agent evaluations, trace annotations,
-red-team outcomes, human decisions, production behavior and page-rendered design
-length remain unverified. The design is a compact one-page-oriented draft.
+**Direct:** Antonia required one-at-a-time review and preservation of every original result, grade, explanation, observation, decision and limitation. **Read:** she explicitly confirmed all five evidence groups: original evaluations/personal exports; summary before-and-after results; shortlist/human-review evidence; red-team/correction evidence; and isolated clean-start evidence. Her approval preserves both uncertain agent judgments, original AI8 ok versus separate declined verification, and the distinction between subset accuracy and the original 16-question score. **Verify:** Codex checked saved files, cross-format judgments and preservation hashes locally; this review did not rerun tests/evaluations or inspect live services. Antonia approved the recorded isolated verification, not a claim that she executed it herself or that published-checkout/database reproduction occurred. **Decide:** personal review of the original implementation, nine incremental code/test files, six documents and five evidence groups is complete. Final pre-publication audit and separate staging/commit/push/deployment approvals remain required; no publication is authorized by this review confirmation.
 
-Failed tool/provider stages retain safe stage names and arguments in the trace. Client-close errors do not hide an already committed successful proposal; a cleanup warning is returned without an automatic rerun. Render YAML parsing also passed using the existing Ruby YAML library.
+### Pre-publication reconciliation and scoped formatting exception — December 10
 
-## Fast path to a limited peer-test deployment
+Antonia approved reconciliation of current review statuses after confirming the nine incremental code/test files, six documents and all five evidence groups. Historical results and judgments remain unchanged. She approved preserving the following seven evidence files byte for byte despite their captured CRLF line endings and/or trailing whitespace:
 
-The earlier numbered procedure records the approval boundaries: steps 1–4 are complete; step 5 has one successful pending proposal and one actual human acceptance verified, while its rejection and live fabricated-evidence checks remain pending. No rejection or fabricated-evidence live test has occurred. Setup TLS was required only in memory; the original setup credential file was not changed. The writer password was set only for agent_writer. Both restricted connections verified client-to-pooler TLS; backend TLS is a different link and is not established by the client indicator.
+- `evals/results/m6.csv`
+- `evals/results/m6_agent_graded_2026-12-09T23-43-55-677Z.csv`
+- `evals/results/m6_golden.csv`
+- `evals/results/m6_graded_2026-12-10T01-15-01-992Z.csv`
+- `evals/results/m6_summary_rerun.csv`
+- `evals/results/m6_summary_graded_2026-12-10T02-37-47-130Z.csv`
+- `evals/results/m6_cleanstart_evidence/startup.log`
 
-Antonia has completed the focused M6 personal review and approved the commit/push and draft stacked PR (milestone-6 into milestone-5). Before publication, recheck security, the intended file list and unchanged frozen M5 evidence. Do not merge either baseline merely to deploy. After separate deployment approval, reuse the existing Render service: change its source branch to milestone-6 and privately configure APP_DATABASE_URL, AGENT_DATABASE_URL, GROQ_API_KEY and a strong temporary APP_PASSWORD. The blueprint declares these names but does not prove the existing service has them. Use Python 3.12.10 and existing build/start commands; retain FRESHNESS_HOURS=24. Never upload .env or configure owner/loader credentials. Render’s present settings and production deployment are not verified by local success.
-
-Before Tate starts, verify the exact deployed commit, public dashboard, signed-out private restrictions, Safari sign-in/sign-out/new-session gating, pending-proposal evidence and explicit human review controls, with approved bounds for any production model request. A rejection check can use a separately approved pending test proposal; do not change accepted Proposal 1. Privately share temporary access, keep credentials out of recordings/notes, agree the tasks and arrange password rotation after the session. Existing per-session controls are not a global abuse limit; share access only with the assigned tester.
-
-Per Antonia’s prioritization, full evaluations, extra trace experiments and red-team testing are deferred until after Tate’s session. They remain required for Milestone 6 completion; this limited deployment is not a claim of assignment completion. Antonia must personally write the AIAS-1 peer-test observations without AI-generated usage notes. No usage log was changed.
+The exception applies only to those exact paths and their preserved bytes/hashes. It does not permit new formatting changes or disable whitespace checks globally. Code, documentation and every other proposed file remain subject to strict whitespace checks. Local read-only integrity/security checks do not establish complete security or a fresh live database inspection. No evaluation was rerun. Staging, commit, push, PR update and deployment remain separately approval-gated.

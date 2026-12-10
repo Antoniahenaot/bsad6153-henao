@@ -7,6 +7,24 @@ from app.agent import run_agent
 from app import agent_tools
 
 
+def render_shortlist_context(proposal):
+    """Show the explanation saved in this proposal's own run; no new query."""
+    step = proposal.get('selection_step')
+    context = step.get('result', {}).get('shortlist_coverage') if isinstance(step, dict) else None
+    st.write('How the shortlist was selected')
+    if not isinstance(context, dict) or not isinstance(context.get('explanation'), list):
+        st.caption('This older run did not record a shortlist-coverage explanation. Its original evidence is unchanged.')
+        return
+    for line in context['explanation']:
+        if isinstance(line, str):
+            st.write(line)
+    evidence = proposal.get('evidence', {})
+    items = evidence.get('items') if isinstance(evidence, dict) else None
+    count = context.get('candidate_count')
+    if isinstance(items, list) and type(count) is int:
+        st.caption(f'The final proposal contains {len(items)} of the {count} shortlisted candidates. The shortlist and the final model selection are separate steps.')
+
+
 def render_agent():
     st.header('Private Pasto data-review agent')
     if not authorized(st.session_state):
@@ -57,6 +75,7 @@ def render_agent():
         for proposal in proposals:
             pid = proposal['proposal_id']
             with st.expander(f"Proposal {pid} — {proposal['status']}"):
+                render_shortlist_context(proposal)
                 st.text(proposal['content'])
                 st.json(proposal['evidence'])
                 if proposal['status'] == 'pending':

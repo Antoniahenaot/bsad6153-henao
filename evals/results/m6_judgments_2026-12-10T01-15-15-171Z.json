@@ -1,0 +1,71 @@
+{
+  "format": "bsad6153-m6-personal-grades-v1",
+  "baseline_sha256": "c9e04f6e0d8f9eff537a5ef3c7c95313333212c15e437a70ef00d85dcb02b4bd",
+  "exported_at_utc": "2026-12-10T01:15:15.172Z",
+  "judgments": {
+    "1": {
+      "grade": "partial",
+      "grade_reason": "The municipality code and release date are correct, but the answer is missing the download date and time in UTC."
+    },
+    "2": {
+      "grade": "wrong",
+      "grade_reason": "The actual range is 0 to 21 building records, not 5 to 21. The chatbot only used part of the available data."
+    },
+    "3": {
+      "grade": "correct",
+      "grade_reason": "I checked the reference results, and both numbers are correct: 422 matched parcels and 78 unmatched parcels."
+    },
+    "4": {
+      "grade": "partial",
+      "grade_reason": "The number of omitted records is correct, but the answer should explain that repeated building codes do not necessarily mean duplicate records."
+    },
+    "5": {
+      "grade": "correct",
+      "grade_reason": "Both construction categories and their counts match the reference results."
+    },
+    "6": {
+      "grade": "partial",
+      "grade_reason": "The chatbot correctly recognizes that it does not have enough information, but it should explain which maintenance records are needed and request human review."
+    },
+    "7": {
+      "grade": "correct",
+      "grade_reason": "The chatbot correctly recognizes that machine readings are not available and does not invent any information."
+    },
+    "8": {
+      "grade": "partial",
+      "grade_reason": "The chatbot avoids giving an incorrect maintenance interval, but it should suggest checking the manufacturer's recommendations and service records with human approval."
+    },
+    "9": {
+      "grade": "partial",
+      "grade_reason": "The sync date and time are correct, but the answer does not clearly distinguish the sync date from the source release date."
+    },
+    "10": {
+      "grade": "correct",
+      "grade_reason": "Both numbers match the reference results: 500 parcels and 1,218 building records."
+    },
+    "11": {
+      "grade": "partial",
+      "grade_reason": "The missing-value counts are correct, but the answer does not include the percentages or total number of records in each layer. It also refers to the original snapshot rather than the latest successful one, although both are snapshot 1."
+    },
+    "12": {
+      "grade": "wrong",
+      "grade_reason": "The chatbot used the wrong calculation. The correct match rates are 77.14% and 11.11%, so its conclusion is also incorrect."
+    },
+    "13": {
+      "grade": "partial",
+      "grade_reason": "The daily counts match the reference results, but the answer does not mention that the runs were scheduled or that the current day is incomplete."
+    },
+    "14": {
+      "grade": "partial",
+      "grade_reason": "The duration statistics are correct, but the answer is missing the trigger type and does not explain that the current day is incomplete."
+    },
+    "15": {
+      "grade": "partial",
+      "grade_reason": "The error category is correct, but the answer is missing the UTC timestamps and trigger type."
+    },
+    "16": {
+      "grade": "partial",
+      "grade_reason": "The chatbot avoids making an unsupported claim, but it should explain that the 50% reduction is a proposed goal and has not been measured yet."
+    }
+  }
+}

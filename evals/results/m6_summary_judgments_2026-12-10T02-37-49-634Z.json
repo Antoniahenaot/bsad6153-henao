@@ -1,0 +1,47 @@
+{
+  "format": "bsad6153-m6-summary-personal-grades-v1",
+  "baseline_sha256": "e92839fc11806ca28e8750f8954256dd6ade6b2f33eb000d66cec702bc9811d7",
+  "exported_at_utc": "2026-12-10T02:37:49.634Z",
+  "judgments": {
+    "1": {
+      "grade": "correct",
+      "grade_reason": "The new response includes the correct municipality code, source release date, and download date and time in UTC. The information that was missing in the original answer is now included in the verified tool context."
+    },
+    "3": {
+      "grade": "correct",
+      "grade_reason": "Both numbers match the reference results. There are 422 parcels with building matches and 78 without matches, for a total of 500 parcels. The answer remains accurate and easy to understand."
+    },
+    "4": {
+      "grade": "correct",
+      "grade_reason": "The answer correctly identifies that 796 building records would be omitted. The new response also explains that repeated building codes do not necessarily mean duplicate records, which was missing in the original answer."
+    },
+    "5": {
+      "grade": "correct",
+      "grade_reason": "Both construction categories and their counts match the reference evidence. There are 995 CONVENCIONAL records and 223 NO CONVENCIONAL records. The information is presented clearly without making unsupported assumptions."
+    },
+    "9": {
+      "grade": "correct",
+      "grade_reason": "The response provides the correct date and time of the most recent successful sync in UTC. It also identifies the scheduled trigger and separates the sync date from the source release date, making the answer more complete."
+    },
+    "10": {
+      "grade": "correct",
+      "grade_reason": "The answer correctly reports 500 parcels and 1,218 buildings. The additional context confirms that these numbers belong to snapshot 1, which is the snapshot referenced by the latest successful sync."
+    },
+    "11": {
+      "grade": "correct",
+      "grade_reason": "The response correctly reports that neither layer has missing area or perimeter values. The new context also includes the total number of records and the 0.00% missing-value rates for both layers. Although it refers to the original snapshot, the latest successful sync references that same snapshot."
+    },
+    "13": {
+      "grade": "partial",
+      "grade_reason": "The reported numbers match the reference results. However, the main table only includes six days and does not show December 10, which is part of the requested seven-day UTC period. The new context explains that the current day is incomplete, but the table should also show that no runs were recorded for that day at the time of the query."
+    },
+    "14": {
+      "grade": "partial",
+      "grade_reason": "The daily averages, minimums, maximums, and number of runs match the reference evidence. However, the explanation incorrectly states that the difference between the shortest and longest runs was approximately two seconds. The actual difference was 5.72 seconds. The response should also make it clearer that no completed runs were recorded on December 10."
+    },
+    "15": {
+      "grade": "correct",
+      "grade_reason": "The answer correctly identifies “fetch” as the safe error category. The new context also includes the start and finish times in UTC and confirms that the trigger was scheduled. It does not make unsupported assumptions about the cause of the failure."
+    }
+  }
+}

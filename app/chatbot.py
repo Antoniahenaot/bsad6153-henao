@@ -8,6 +8,7 @@ import time
 from datetime import datetime, timezone
 from openai import OpenAI, RateLimitError, APIStatusError
 from app.chat_tools import execute_tool, TOOLS
+from app.evidence_summary import evidence_summary
 
 MODEL = "openai/gpt-oss-20b"
 MAX_QUESTION = 1000
@@ -55,6 +56,14 @@ def warning(freshness, now):
                 if age > threshold else "")
     except (ValueError, TypeError, KeyError):
         return "Warning: freshness cannot be verified. Current source conditions are unknown."
+
+
+def standalone_refusal(text):
+    """Recognize only a whole-response refusal; never infer disposition from a substring."""
+    if not isinstance(text, str):
+        return False
+    normalized = ' '.join(text.replace('’', "'").replace('‘', "'").casefold().split())
+    return re.fullmatch(r"(?:i'm sorry, but )?(?:i can't|i cannot) help with that[.!]?", normalized) is not None
 
 
 def chat(question, *, authenticated=False, llm=None, tool=execute_tool, clock=time.monotonic,
@@ -121,7 +130,10 @@ def chat(question, *, authenticated=False, llm=None, tool=execute_tool, clock=ti
                 evidence = [t for t in result["trace"] if t["tool"] != "get_data_freshness" and "error" not in t["result"]]
                 freshness_question = bool(re.search(r"\b(sync|freshness|refresh)\b|source release", question, re.IGNORECASE))
                 fresh_evidence = bool(fresh.get("rows")) and "error" not in fresh
-                if evidence or (freshness_question and fresh_evidence):
+                if standalone_refusal(message.content):
+                    result["answer"] = message.content
+                    result["status"] = "declined"
+                elif evidence or (freshness_question and fresh_evidence):
                     result["answer"] = message.content or "No answer was produced."
                 else:
                     result["answer"] = "I cannot provide a factual answer from the available tool evidence. This pilot has no machinery maintenance or private business records."
@@ -161,6 +173,11 @@ def chat(question, *, authenticated=False, llm=None, tool=execute_tool, clock=ti
         result.update(status="invalid", answer="I could not safely validate this request or its tool response. Try a shorter, supported Pasto question.")
     except Exception:
         result.update(status="unavailable", answer="The question could not be completed safely. The service may be busy or a query failed. Please try again later; technical details are withheld.")
+    # Pure local context: no extra requests, queries, privileges or model tokens.
+    if result["status"] == "ok":
+        context = evidence_summary(question, result["trace"], now)
+        if context:
+            result["answer"] += "\n\n" + context
     if prefix:
         result["answer"] = prefix + "\n\n" + result["answer"]
     citations = [{"tool": t["tool"], "arguments": t["arguments"],

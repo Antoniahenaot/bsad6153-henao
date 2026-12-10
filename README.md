@@ -426,63 +426,35 @@ commit `0a91d65809ccae44334dd112b468c8e03e642566` and published in
 into `milestone-4`. Do not overwrite or revise the original evaluation evidence
 or personal grades for Milestone 6 comparison.
 
-The public Render website remains the Milestone 4 deployment. Antonia completed
+Antonia reported deploying Milestone 6 commit `fe9e712` to the existing Render
+website on December 9; it includes the M5 chatbot. Her Safari sign-in/sign-out,
+private restrictions and grounded chatbot check are documented in
+[production evidence](docs/agent_traces.md). Antonia completed
 personal review of all 23 M5 files before the baseline commit and PR. Local
 publication checks were completed; their scope does not establish complete
-security. Milestone 5 production authentication/deployment and the required
-5–7 minute screencast remain pending.
+security. The M5-only frozen commit has not been separately deployed; the M6
+deployment includes its chatbot. The required M5 5–7 minute screencast remains
+pending. Production failure behavior remains unverified.
 A full Milestone 5 clean-start reproduction has not been performed. Groq Free
 with no registered card is user-confirmed; account-specific limits and Zero Data
 Retention remain unconfirmed. No paid service is enabled; the separately
 authorized local Milestone 6 run is documented below.
 
 
-## Milestone 6 local draft — not deployed
+## Milestone 6 — verified pilot; final publication pending
 
-The separate `milestone-6` worktree starts from frozen Milestone 5 commit
-`0a91d65809ccae44334dd112b468c8e03e642566`. Existing M5 results and Antonia's
-exact grades remain the comparison baseline. On December 9, 2026, separately
-approved migration, credential setup, four permission-denial tests and one
-controlled live agent run were completed. Full M6 evaluations and grading remain
-pending.
+The milestone-6 branch starts from frozen M5 commit `0a91d65809ccae44334dd112b468c8e03e642566`. Initial M6 commit `fe9e712` is in [Draft PR #9](https://github.com/Antoniahenaot/bsad6153-henao/pull/9), stacked into milestone-5. Antonia reported deploying that baseline to the existing Render website and verifying Safari authentication, private restrictions, chat evidence and a pending proposal. Later improvements/evidence are local and not yet published/deployed.
 
-The authenticated Pasto agent uses one bounded Groq ranking call, code-selected
-record candidates, database-backed evidence checks and pending proposals. Source
-records are never changed. Only explicit authenticated human review may update a
-proposal's status, review timestamp and note. A proposal is not a maintenance
-decision, proof of vacancy or an instruction to merge repeated building codes.
+The authenticated historical Pasto agent selects at most five supported records, validates their source IDs/facts and saves a pending human-review proposal. It changes no source record and supports no machinery-maintenance decision or measured time-saving claim. The code explains shortlist coverage and source-OBJECTID ordering, which is not severity ranking; the unknown number of other repeated-code groups remains a limitation.
 
-Read [one-page design draft](docs/agent_design.md), [setup and permission plan](docs/agent_setup.md),
-[actual run and human-review evidence](docs/agent_traces.md), [evaluation scaffolding](docs/eval_report.md)
-and [red-team plan](docs/red_team.md). Migration `db/migrations/006_agent.sql`
-was applied successfully to the existing course database. Its original DRAFT
-comment and exact applied bytes are intentionally preserved; do not reapply it
-or run fresh-setup SQL against that database. All four rollback-protected
-authorization tests returned SQLSTATE **42501**. The local `.env` is owner-only
-(mode 600), Git-ignored and untracked; credentials are never published.
+Completed evidence includes the approved migration, four actual SQLSTATE 42501 denials with rollback, six agent executions, all 16 golden reruns and Antonia's exact grades, a ten-question summary correction rerun, Run 3-to-9 shortlist comparison and her clarity assessment, accepted Proposals 1/7, rejected Proposal 2, ten red-team cases and the single verified AI8 refusal-status correction. Latest offline suite: **133 passed**. Original M5/M6 evidence and both uncertain agent judgments are preserved. Full M6 golden accuracy remains **25%**; the selected ten-question before/after result is **30% to 80%**, not an all-16 score. Q2/Q12 and partial Q13/Q14 limitations remain.
 
-Run **1** saved Proposal **1** as pending after one Groq Free request: **722 input
-tokens, 474 output tokens, 36.614 seconds, $0 actual cost**, and **$0.00029338
-paid-equivalent estimate**. All eight steps and five selected items passed the
-configured limits and database-backed record validation. Antonia personally
-inspected the evidence in authenticated local Safari and accepted Proposal 1.
-Codex verified the exact saved note and review timestamp, **December 9 at
-21:33:00.307858 UTC**, without changing the decision. Source fingerprints
-remained unchanged: **1 snapshot, 500 parcels and 1,218 buildings**, including IDs
-and audit timestamps. The original pending-state evidence is preserved.
+See [one-page design](docs/agent_design.md), [current setup and consolidated AI Review Log](docs/agent_setup.md), [trace/human evidence](docs/agent_traces.md), [actual evaluation report](docs/eval_report.md), and [red-team results](docs/red_team.md). Earlier pending statements in milestone documents refer to their dated stages; current status is summarized here and in setup. Original temporary execution logs/manifests are unavailable; the labeled recovery manifest and preserved result files document that gap without fabricating originals.
 
-Antonia confirmed personal review of all 19 M6 files on December 9.
-Commit/push/PR, production deployment and checks, Tate’s user test, rejection
-evidence, additional trace experiments and a before/after
-improvement, six-run agent evaluation, golden-question rerun/personal grading,
-red-team testing, screencast and full M6 clean-start reproduction remain pending.
-Full evaluations, extra trace experiments and red-team testing are deferred
-until after Tate’s session, not waived. Publication and reuse of the existing
-Render service still require separate approval.
+Migration `db/migrations/006_agent.sql` was applied; its historical DRAFT comment and exact bytes must remain unchanged. Do not reapply it or run fresh-setup SQL on the existing course database. APP_DATABASE_URL verifies app_reader and TLS for source reads, with a narrow proposal-review column exception used by the authenticated application workflow. Human review is enforced through that workflow; the shared database role does not establish individual human identity. AGENT_DATABASE_URL verifies agent_writer/TLS for table-wide run-log writes and pending proposal insertion only; no per-user log ownership is enforced. Both credentials are server-side; no setup/loader URL is used. Local .env is mode600, ignored and untracked. Client TLS does not establish backend TLS or certificate verification under require.
 
-The new `AGENT_DATABASE_URL` must use agent_writer and required TLS; app_reader
-has only the assignment's proposal-review column exception from the applied
-migration. All model-facing SQL reads remain explicitly read-only. The source
-schema/role files include fresh definitions; see the documented post-003 sync
-SELECT grant for a genuinely fresh database. Neither the M2 isolated project nor
-Render production configuration has been changed by this local work.
+Antonia completed personal review of all nine incremental code/test files. The isolated uncommitted-snapshot M6 verification also completed successfully: fresh dependency installation, 133 passing offline tests and credential-free application startup. This was not a clean checkout of the final published commit or full database/live-pipeline reproduction.
+
+Antonia completed personal review of the original implementation, nine incremental code/test files, six documentation files and five evidence groups.
+
+**Pending:** final security/staging review and approved commit/push/PR update; commit-linked after-version documentation; approved updated deployment and production smoke checks; 5–7 minute screencast and verified link; personal Canvas submission. Tate's separate user test and independently written observations are also pending. Empty-database/live-pipeline reproduction, mobile/accessibility and production failure tests remain unperformed. The isolated M2 environment is unchanged. No further publication or deployment is authorized by these documentation updates.
