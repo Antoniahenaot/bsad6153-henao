@@ -1,0 +1,12 @@
+2026-12-10 11:54:50.799 Uvicorn server started on 127.0.0.1:50700
+
+  You can now view your Streamlit app in your browser.
+
+  URL: http://127.0.0.1:50700
+
+  For better performance, install the Watchdog module:
+
+  $ xcode-select --install
+  $ pip install watchdog
+            
+  Stopping...

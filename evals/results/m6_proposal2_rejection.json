@@ -1,0 +1,108 @@
+{
+  "kind": "Actual human rejection verified read-only",
+  "verified_at_utc": "2026-12-10T16:08:31.055657+00:00",
+  "proposal": {
+    "proposal_id": 2,
+    "run_id": 2,
+    "created_at": "2026-12-09T22:21:04.167123+00:00",
+    "content": "Historical Pasto block 52001010300000017; snapshot 1.\nHuman data review only. These flags do not prove errors, vacancy, safety or maintenance needs.\nbuilding:10 / source OBJECTID 5376784 / code 520010103000000170006000000000: code shared by 3 distinct source records in this block. Review context; preserve distinct source IDs and do not automatically deduplicate.",
+    "evidence": {
+      "block": "52001010300000017",
+      "items": [
+        {
+          "kind": "building",
+          "codigo": "520010103000000170006000000000",
+          "object_id": 5376784,
+          "record_id": 10,
+          "reason_code": "repeated_building_code",
+          "candidate_id": "building:10",
+          "duplicate_count": 3
+        }
+      ],
+      "tool_calls": [
+        {
+          "tool": "get_data_freshness",
+          "arguments": {},
+          "returned_rows": 1
+        },
+        {
+          "tool": "get_parcel_coverage",
+          "arguments": {
+            "block": "52001010300000017",
+            "snapshot": "original"
+          },
+          "returned_rows": 2
+        },
+        {
+          "tool": "get_data_quality_summary",
+          "arguments": {
+            "block": "52001010300000017",
+            "snapshot": "original"
+          },
+          "returned_rows": 2
+        },
+        {
+          "tool": "get_review_candidates",
+          "arguments": {
+            "block": "52001010300000017",
+            "snapshot_id": 1
+          },
+          "record_ids": [
+            "building:10"
+          ],
+          "returned_rows": 1
+        }
+      ],
+      "snapshot_id": 1
+    },
+    "status": "rejected",
+    "reviewed_at": "2026-12-10T16:07:11.078017+00:00",
+    "reviewer_note": "I reviewed the evidence and understand why the building was flagged. However, I am rejecting this proposal because it does not explain how the candidate was selected or whether other relevant records were considered. The original evidence should remain unchanged, and no source records should be deleted or modified."
+  },
+  "source_fingerprints": {
+    "cadastral_snapshots": {
+      "rows": 1,
+      "fingerprint": "8944007bb813656279761bcebb7e2fa1"
+    },
+    "parcels": {
+      "rows": 500,
+      "fingerprint": "866cfb876f3f378014c2e7f176b10565"
+    },
+    "buildings": {
+      "rows": 1218,
+      "fingerprint": "de096a4d3d313bcbe6df606bcbad9463"
+    }
+  },
+  "earlier_other_proposals_unchanged": true,
+  "prior_evidence_sha256": {
+    "evals/results/m5_judgments_2026-12-09T14-52-28-824Z.json": "24cca619f0ebf520a46ae28d919a1eaed29cefef8ab7c49d8c53a2096eef493e",
+    "evals/results/m6_shortlist_verification.json": "dfbb319d4f1c6411eb5c13d585259847feaab222d8bfe6da61bb9b16e45e1afc",
+    "evals/results/m6_graded_2026-12-10T01-15-01-992Z.csv": "6bcef8374910e5d8b28179d34fe6d7ae642d83f271eeb24cebf23433d9c85c71",
+    "evals/results/m6_golden.csv": "c9e04f6e0d8f9eff537a5ef3c7c95313333212c15e437a70ef00d85dcb02b4bd",
+    "evals/results/m5_grading.html": "8405790bb70e3a2d5ed8205680e967d4c0c4ef8e939bac5a4602a74ec20e1eb1",
+    "evals/results/m6_summary_graded_2026-12-10T02-37-47-130Z.csv": "8022ea441e185997f08d1eccd5e50a2f5f9b56d738110ea8fa3262b27f881bd5",
+    "evals/results/m6_summary_rerun_after.json": "4653726155c9c39ae8c1f99693f4adc1a00a5d994a25acb15566fff2c96d6c99",
+    "evals/results/m6_agent_graded_2026-12-09T23-43-55-677Z.csv": "cd14c29807407e4924ac949e7280b4683f8b229ee72329ff3227501c727cd011",
+    "evals/results/m5_manifest.json": "20aea711d600c59e1926793c37f35010cc0638f3bd2ae23288734ea8545b44b0",
+    "evals/results/m6_summary_before_after.html": "f82ee47fa797d2dbddd03577704f580de4392f8cf89c37b00a9501f5edbd334e",
+    "evals/results/m6_summary_judgments_2026-12-10T02-37-49-634Z.json": "87d7a937399798b658b6a02d195f097701fd2c3280a520c40411f1e8f809c2dd",
+    "evals/results/m6_judgments_2026-12-10T01-15-15-171Z.json": "c73f37b5547838a96f35f0be2c018c91a2d83a05c873fb6317d8eec47eca5f88",
+    "evals/results/m6_shortlist_after.json": "da5d3eac2d6eabaa6525fc28251406d953b39e67c094931f1c2d4aabaaf9b698",
+    "evals/results/m6_agent_shortlist_change_manifest.json": "b2f4dc458ef9217aa74303c0cd9d1b5bd73225da1e9d926044d094b016d23e3a",
+    "evals/results/m6_agent_judgments_2026-12-09T23-44-03-471Z.json": "47448d9491d04f734215b1a9c2952a32c4ac7b135a92ee212c6a967dcc27df8c",
+    "evals/results/m6_summary_rerun.csv": "e92839fc11806ca28e8750f8954256dd6ade6b2f33eb000d66cec702bc9811d7",
+    "evals/results/m6_summary_change_manifest.json": "74f8020723b2a9d72bbc654a515933aa36b9b4bdc29742d3139c6f4d144815f5",
+    "evals/results/m6_summary_rerun.log": "8f67f3a74b7b7e411ace439877e668ecfa92da8d4cde0e202837d7b68c50953e",
+    "evals/results/m6_agent_review.html": "8928c86f9c979bfba781dd9139d62eb0532ce3ce4a957947fbf6e37631b88aea",
+    "evals/results/m5_graded_2026-12-09T14-52-20-264Z.csv": "6d9a166453e5f5c7e6837c49ecd08ee8a69c10ef703b38af902b4f8e2d9823ef",
+    "evals/results/m6_recovery_manifest.json": "c34ee70e966ab14e71ee31aaf0ab6483ed729c78598464876f339cc759fc9876",
+    "evals/results/m6_shortlist_before.json": "776b0c96c72167bc9b80e37e84d1c38905235799dc184edd1fb63d3a7aa7919f",
+    "evals/results/m5_review.html": "d3bc1c1bb45278962efd091106f51e1d3837af9286e1740a54b79200f4193e14",
+    "evals/results/m5_summary.json": "609d4b3461b1ef651aaed6a9a82e9c5f1f4bb9aa662bef76912d5a2eb6ad5492",
+    "evals/results/m6_shortlist_human_review.json": "19026c6b72a2ad1b88b738ba3531e187498bbb4eff75733c8b5448939e70cbe1",
+    "evals/results/m6_summary_rerun_before.json": "df0df41c872a1754d0d2a9121067ae71d42ce218d10f778a339a37a4642558fd",
+    "evals/results/m6.csv": "a0129dd8eff76019adf2adcaba357bdd5374dfc4d3d032788c53b577710b950b",
+    "evals/results/m6_grading.html": "3cc64ee81834ed04d5980893f623fc1bc7e85b8e27211c3c501bbb5ac3201578",
+    "evals/results/m5.csv": "db6a360e37916abb8f42b275c705d40fcfd8475fdcc3ce6664047bac43e9812a"
+  }
+}

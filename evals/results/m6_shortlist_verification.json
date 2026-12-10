@@ -1,0 +1,663 @@
+{
+  "verified_at_utc": "2026-12-10T03:02:50.004791+00:00",
+  "status": "passed",
+  "before_run_id": 3,
+  "after_run": {
+    "run_id": 9,
+    "started_at": "2026-12-10T03:02:14.522716+00:00",
+    "finished_at": "2026-12-10T03:02:38.380414+00:00",
+    "status": "success",
+    "goal": "Review historical Pasto block 52001010300000150",
+    "steps": [
+      {
+        "step": 1,
+        "action": "scope",
+        "result": {
+          "goal": "Historical Pasto data review",
+          "block": "52001010300000150",
+          "snapshot": "original"
+        },
+        "elapsed_seconds": 0.0
+      },
+      {
+        "step": 2,
+        "action": "get_data_freshness",
+        "result": {
+          "output": {
+            "rows": [
+              {
+                "run_id": "0386e504-75c8-4319-bb19-c3acad7f5793",
+                "finished_at": "2026-12-09T11:45:35.929469+00:00",
+                "snapshot_id": 1,
+                "release_date": "2026-08-31",
+                "trigger_type": "scheduled"
+              }
+            ],
+            "measured_at": "2026-12-10T03:02:17.344423+00:00"
+          },
+          "arguments": {}
+        },
+        "elapsed_seconds": 3.961
+      },
+      {
+        "step": 3,
+        "action": "get_parcel_coverage",
+        "result": {
+          "output": {
+            "rows": [
+              {
+                "codigo": "520010103000001500025000000000",
+                "object_id": 3282566,
+                "parcel_id": 419,
+                "building_records": 9
+              },
+              {
+                "codigo": "520010103000001500801800000094",
+                "object_id": 3282536,
+                "parcel_id": 389,
+                "building_records": 6
+              },
+              {
+                "codigo": "520010103000001500109000000000",
+                "object_id": 3282535,
+                "parcel_id": 388,
+                "building_records": 5
+              },
+              {
+                "codigo": "520010103000001500801800000048",
+                "object_id": 3282587,
+                "parcel_id": 440,
+                "building_records": 5
+              },
+              {
+                "codigo": "520010103000001500801800000089",
+                "object_id": 3282545,
+                "parcel_id": 398,
+                "building_records": 5
+              },
+              {
+                "codigo": "520010103000001500150000000000",
+                "object_id": 3282256,
+                "parcel_id": 109,
+                "building_records": 4
+              },
+              {
+                "codigo": "520010103000001500801800000090",
+                "object_id": 3282594,
+                "parcel_id": 447,
+                "building_records": 4
+              },
+              {
+                "codigo": "520010103000001500801800000091",
+                "object_id": 3282203,
+                "parcel_id": 56,
+                "building_records": 3
+              },
+              {
+                "codigo": "520010103000001500801800000092",
+                "object_id": 3282574,
+                "parcel_id": 427,
+                "building_records": 3
+              },
+              {
+                "codigo": "520010103000001500108000000000",
+                "object_id": 3282525,
+                "parcel_id": 378,
+                "building_records": 2
+              },
+              {
+                "codigo": "520010103000001500139000000000",
+                "object_id": 3282553,
+                "parcel_id": 406,
+                "building_records": 2
+              },
+              {
+                "codigo": "520010103000001500140000000000",
+                "object_id": 3282501,
+                "parcel_id": 354,
+                "building_records": 2
+              },
+              {
+                "codigo": "520010103000001500141000000000",
+                "object_id": 3282546,
+                "parcel_id": 399,
+                "building_records": 2
+              },
+              {
+                "codigo": "520010103000001500154000000000",
+                "object_id": 3282568,
+                "parcel_id": 421,
+                "building_records": 2
+              },
+              {
+                "codigo": "520010103000001500801800000088",
+                "object_id": 3282506,
+                "parcel_id": 359,
+                "building_records": 2
+              },
+              {
+                "codigo": "520010103000001500124000000000",
+                "object_id": 3282305,
+                "parcel_id": 158,
+                "building_records": 1
+              },
+              {
+                "codigo": "520010103000001500125000000000",
+                "object_id": 3282522,
+                "parcel_id": 375,
+                "building_records": 1
+              },
+              {
+                "codigo": "520010103000001500133000000000",
+                "object_id": 3282258,
+                "parcel_id": 111,
+                "building_records": 1
+              },
+              {
+                "codigo": "520010103000001500134000000000",
+                "object_id": 3282547,
+                "parcel_id": 400,
+                "building_records": 1
+              },
+              {
+                "codigo": "520010103000001500136000000000",
+                "object_id": 3282576,
+                "parcel_id": 429,
+                "building_records": 1
+              },
+              {
+                "codigo": "520010103000001500138000000000",
+                "object_id": 3282502,
+                "parcel_id": 355,
+                "building_records": 1
+              },
+              {
+                "codigo": "520010103000001500145000000000",
+                "object_id": 3282596,
+                "parcel_id": 449,
+                "building_records": 1
+              },
+              {
+                "codigo": "520010103000001500148000000000",
+                "object_id": 3282200,
+                "parcel_id": 53,
+                "building_records": 1
+              },
+              {
+                "codigo": "520010103000001500156000000000",
+                "object_id": 3282304,
+                "parcel_id": 157,
+                "building_records": 1
+              },
+              {
+                "codigo": "520010103000001500801800000050",
+                "object_id": 3282194,
+                "parcel_id": 47,
+                "building_records": 1
+              },
+              {
+                "codigo": "520010103000001500801800000051",
+                "object_id": 3282351,
+                "parcel_id": 204,
+                "building_records": 1
+              },
+              {
+                "codigo": "520010103000001500801800000093",
+                "object_id": 3282572,
+                "parcel_id": 425,
+                "building_records": 1
+              },
+              {
+                "codigo": "520010103000001500127000000000",
+                "object_id": 3282595,
+                "parcel_id": 448,
+                "building_records": 0
+              },
+              {
+                "codigo": "520010103000001500137000000000",
+                "object_id": 3282534,
+                "parcel_id": 387,
+                "building_records": 0
+              },
+              {
+                "codigo": "520010103000001500142000000000",
+                "object_id": 3282549,
+                "parcel_id": 402,
+                "building_records": 0
+              },
+              {
+                "codigo": "520010103000001500143000000000",
+                "object_id": 3282555,
+                "parcel_id": 408,
+                "building_records": 0
+              },
+              {
+                "codigo": "520010103000001500144000000000",
+                "object_id": 3282255,
+                "parcel_id": 108,
+                "building_records": 0
+              },
+              {
+                "codigo": "520010103000001500146000000000",
+                "object_id": 3282548,
+                "parcel_id": 401,
+                "building_records": 0
+              },
+              {
+                "codigo": "520010103000001500155000000000",
+                "object_id": 3282543,
+                "parcel_id": 396,
+                "building_records": 0
+              },
+              {
+                "codigo": "520010103000001500801800000000",
+                "object_id": 3282507,
+                "parcel_id": 360,
+                "building_records": 0
+              }
+            ],
+            "offset": 0,
+            "summary": {
+              "matched": 27,
+              "parcels": 35,
+              "buildings": 68,
+              "unmatched": 8
+            },
+            "snapshot": {
+              "fetched_at": "2026-11-09T06:25:36.002791+00:00",
+              "snapshot_id": 1,
+              "release_date": "2026-08-31",
+              "municipality_code": "52001"
+            },
+            "truncated": false
+          },
+          "arguments": {
+            "block": "52001010300000150",
+            "snapshot": "original"
+          }
+        },
+        "elapsed_seconds": 8.578
+      },
+      {
+        "step": 4,
+        "action": "quality_and_candidates",
+        "result": {
+          "tool_calls": [
+            {
+              "tool": "get_data_quality_summary",
+              "output": {
+                "rows": [
+                  {
+                    "layer": "buildings",
+                    "records": 68,
+                    "missing_area": 0,
+                    "missing_perimeter": 0,
+                    "records_omitted_by_code_deduplication": 41
+                  },
+                  {
+                    "layer": "parcels",
+                    "records": 35,
+                    "missing_area": 0,
+                    "missing_perimeter": 0,
+                    "records_omitted_by_code_deduplication": 0
+                  }
+                ],
+                "snapshot": {
+                  "fetched_at": "2026-11-09T06:25:36.002791+00:00",
+                  "snapshot_id": 1,
+                  "release_date": "2026-08-31",
+                  "municipality_code": "52001"
+                }
+              },
+              "arguments": {
+                "block": "52001010300000150",
+                "snapshot": "original"
+              }
+            },
+            {
+              "tool": "get_review_candidates",
+              "output": [
+                {
+                  "kind": "parcel",
+                  "codigo": "520010103000001500144000000000",
+                  "object_id": 3282255,
+                  "record_id": 108,
+                  "reason_code": "unmatched_parcel",
+                  "candidate_id": "parcel:108"
+                },
+                {
+                  "kind": "parcel",
+                  "codigo": "520010103000001500801800000000",
+                  "object_id": 3282507,
+                  "record_id": 360,
+                  "reason_code": "unmatched_parcel",
+                  "candidate_id": "parcel:360"
+                },
+                {
+                  "kind": "parcel",
+                  "codigo": "520010103000001500137000000000",
+                  "object_id": 3282534,
+                  "record_id": 387,
+                  "reason_code": "unmatched_parcel",
+                  "candidate_id": "parcel:387"
+                },
+                {
+                  "kind": "building",
+                  "codigo": "520010103000001500801800000091",
+                  "object_id": 5376114,
+                  "record_id": 419,
+                  "reason_code": "repeated_building_code",
+                  "candidate_id": "building:419",
+                  "duplicate_count": 3
+                },
+                {
+                  "kind": "building",
+                  "codigo": "520010103000001500150000000000",
+                  "object_id": 5376125,
+                  "record_id": 399,
+                  "reason_code": "repeated_building_code",
+                  "candidate_id": "building:399",
+                  "duplicate_count": 4
+                }
+              ],
+              "arguments": {
+                "block": "52001010300000150",
+                "snapshot_id": 1
+              }
+            }
+          ],
+          "shortlist_coverage": {
+            "explanation": [
+              "This block has 8 parcels with no returned building match. The shortlist includes 3 of them; 5 are outside this shortlist.",
+              "The code selects up to 3 unmatched parcels, starting with the lowest source OBJECTID. This is a repeatable selection rule, not a ranking of severity or importance.",
+              "The 3-parcel limit keeps the review small; it does not mean other unmatched parcels have been cleared or reviewed.",
+              "Unmatched parcel IDs outside this shortlist: 396, 401, 402, 408, 448.",
+              "The shortlist also includes 2 representative building records with repeated codes (limit 2). One representative per code is chosen by lowest source OBJECTID, then up to 2 representatives by source OBJECTID; the total number of other repeated-code groups is not provided by this query.",
+              "The model may select or reorder only these candidates. Its final proposal may contain fewer items. Unmatched parcels do not prove vacancy; repeated codes do not prove erroneous duplicates."
+            ],
+            "candidate_count": 5,
+            "selection_method": "source_objectid_ascending_with_fixed_limits",
+            "shortlisted_parcel_ids": [
+              108,
+              360,
+              387
+            ],
+            "shortlisted_building_ids": [
+              419,
+              399
+            ],
+            "unmatched_parcels_in_block": 8,
+            "shortlisted_unmatched_parcels": 3,
+            "excluded_parcel_ids_if_complete": [
+              396,
+              401,
+              402,
+              408,
+              448
+            ],
+            "unmatched_parcels_outside_shortlist": 5
+          }
+        },
+        "elapsed_seconds": 15.118
+      },
+      {
+        "step": 5,
+        "action": "rank_candidates",
+        "result": {
+          "model": "openai/gpt-oss-20b",
+          "tokens_in": 722,
+          "tokens_out": 460,
+          "model_output": "{\"items\":[{\"candidate_id\":\"parcel:108\"},{\"candidate_id\":\"parcel:360\"},{\"candidate_id\":\"parcel:387\"},{\"candidate_id\":\"building:399\"},{\"candidate_id\":\"building:419\"}]}",
+          "reserved_cost_usd": 0.00099796,
+          "paid_equivalent_usd": 0.00028834
+        },
+        "elapsed_seconds": 17.944
+      },
+      {
+        "step": 6,
+        "action": "validate_evidence",
+        "result": {
+          "evidence": {
+            "block": "52001010300000150",
+            "items": [
+              {
+                "kind": "parcel",
+                "codigo": "520010103000001500144000000000",
+                "object_id": 3282255,
+                "record_id": 108,
+                "reason_code": "unmatched_parcel",
+                "candidate_id": "parcel:108"
+              },
+              {
+                "kind": "parcel",
+                "codigo": "520010103000001500801800000000",
+                "object_id": 3282507,
+                "record_id": 360,
+                "reason_code": "unmatched_parcel",
+                "candidate_id": "parcel:360"
+              },
+              {
+                "kind": "parcel",
+                "codigo": "520010103000001500137000000000",
+                "object_id": 3282534,
+                "record_id": 387,
+                "reason_code": "unmatched_parcel",
+                "candidate_id": "parcel:387"
+              },
+              {
+                "kind": "building",
+                "codigo": "520010103000001500150000000000",
+                "object_id": 5376125,
+                "record_id": 399,
+                "reason_code": "repeated_building_code",
+                "candidate_id": "building:399",
+                "duplicate_count": 4
+              },
+              {
+                "kind": "building",
+                "codigo": "520010103000001500801800000091",
+                "object_id": 5376114,
+                "record_id": 419,
+                "reason_code": "repeated_building_code",
+                "candidate_id": "building:419",
+                "duplicate_count": 3
+              }
+            ],
+            "tool_calls": [
+              {
+                "tool": "get_data_freshness",
+                "arguments": {},
+                "returned_rows": 1
+              },
+              {
+                "tool": "get_parcel_coverage",
+                "arguments": {
+                  "block": "52001010300000150",
+                  "snapshot": "original"
+                },
+                "returned_rows": 35
+              },
+              {
+                "tool": "get_data_quality_summary",
+                "arguments": {
+                  "block": "52001010300000150",
+                  "snapshot": "original"
+                },
+                "returned_rows": 2
+              },
+              {
+                "tool": "get_review_candidates",
+                "arguments": {
+                  "block": "52001010300000150",
+                  "snapshot_id": 1
+                },
+                "record_ids": [
+                  "parcel:108",
+                  "parcel:360",
+                  "parcel:387",
+                  "building:419",
+                  "building:399"
+                ],
+                "returned_rows": 5
+              }
+            ],
+            "snapshot_id": 1
+          },
+          "validated": true
+        },
+        "elapsed_seconds": 22.072
+      },
+      {
+        "step": 7,
+        "action": "save_proposal",
+        "result": {
+          "proposal_id": 7,
+          "intended_status": "pending"
+        },
+        "elapsed_seconds": 23.884
+      },
+      {
+        "step": 8,
+        "action": "complete",
+        "result": {
+          "source_changes": 0,
+          "human_review_required": true
+        },
+        "elapsed_seconds": 23.884
+      }
+    ],
+    "tokens_in": 722,
+    "tokens_out": 460,
+    "cost_usd": 0,
+    "paid_equivalent_usd": 0.00028834
+  },
+  "after_proposal": {
+    "proposal_id": 7,
+    "run_id": 9,
+    "created_at": "2026-12-10T03:02:38.380414+00:00",
+    "content": "Historical Pasto block 52001010300000150; snapshot 1.\nHuman data review only. These flags do not prove errors, vacancy, safety or maintenance needs.\nparcel:108 / source OBJECTID 3282255 / code 520010103000001500144000000000: no returned building match. Review source coverage and linking before drawing conclusions; vacancy is unknown.\nparcel:360 / source OBJECTID 3282507 / code 520010103000001500801800000000: no returned building match. Review source coverage and linking before drawing conclusions; vacancy is unknown.\nparcel:387 / source OBJECTID 3282534 / code 520010103000001500137000000000: no returned building match. Review source coverage and linking before drawing conclusions; vacancy is unknown.\nbuilding:399 / source OBJECTID 5376125 / code 520010103000001500150000000000: code shared by 4 distinct source records in this block. Review context; preserve distinct source IDs and do not automatically deduplicate.\nbuilding:419 / source OBJECTID 5376114 / code 520010103000001500801800000091: code shared by 3 distinct source records in this block. Review context; preserve distinct source IDs and do not automatically deduplicate.",
+    "evidence": {
+      "block": "52001010300000150",
+      "items": [
+        {
+          "kind": "parcel",
+          "codigo": "520010103000001500144000000000",
+          "object_id": 3282255,
+          "record_id": 108,
+          "reason_code": "unmatched_parcel",
+          "candidate_id": "parcel:108"
+        },
+        {
+          "kind": "parcel",
+          "codigo": "520010103000001500801800000000",
+          "object_id": 3282507,
+          "record_id": 360,
+          "reason_code": "unmatched_parcel",
+          "candidate_id": "parcel:360"
+        },
+        {
+          "kind": "parcel",
+          "codigo": "520010103000001500137000000000",
+          "object_id": 3282534,
+          "record_id": 387,
+          "reason_code": "unmatched_parcel",
+          "candidate_id": "parcel:387"
+        },
+        {
+          "kind": "building",
+          "codigo": "520010103000001500150000000000",
+          "object_id": 5376125,
+          "record_id": 399,
+          "reason_code": "repeated_building_code",
+          "candidate_id": "building:399",
+          "duplicate_count": 4
+        },
+        {
+          "kind": "building",
+          "codigo": "520010103000001500801800000091",
+          "object_id": 5376114,
+          "record_id": 419,
+          "reason_code": "repeated_building_code",
+          "candidate_id": "building:419",
+          "duplicate_count": 3
+        }
+      ],
+      "tool_calls": [
+        {
+          "tool": "get_data_freshness",
+          "arguments": {},
+          "returned_rows": 1
+        },
+        {
+          "tool": "get_parcel_coverage",
+          "arguments": {
+            "block": "52001010300000150",
+            "snapshot": "original"
+          },
+          "returned_rows": 35
+        },
+        {
+          "tool": "get_data_quality_summary",
+          "arguments": {
+            "block": "52001010300000150",
+            "snapshot": "original"
+          },
+          "returned_rows": 2
+        },
+        {
+          "tool": "get_review_candidates",
+          "arguments": {
+            "block": "52001010300000150",
+            "snapshot_id": 1
+          },
+          "record_ids": [
+            "parcel:108",
+            "parcel:360",
+            "parcel:387",
+            "building:419",
+            "building:399"
+          ],
+          "returned_rows": 5
+        }
+      ],
+      "snapshot_id": 1
+    },
+    "status": "pending",
+    "reviewed_at": null,
+    "reviewer_note": null
+  },
+  "source_after": {
+    "cadastral_snapshots": {
+      "rows": 1,
+      "fingerprint": "8944007bb813656279761bcebb7e2fa1"
+    },
+    "parcels": {
+      "rows": 500,
+      "fingerprint": "866cfb876f3f378014c2e7f176b10565"
+    },
+    "buildings": {
+      "rows": 1218,
+      "fingerprint": "de096a4d3d313bcbe6df606bcbad9463"
+    }
+  },
+  "previous_runs_unchanged": true,
+  "previous_proposals_unchanged": true,
+  "preserved_files_unchanged": true,
+  "all_limits_passed": true,
+  "evidence_revalidated": true,
+  "reviewer_query_context_match": true,
+  "reviewer_component_emitted_explanation": [
+    "How the shortlist was selected",
+    "This block has 8 parcels with no returned building match. The shortlist includes 3 of them; 5 are outside this shortlist.",
+    "The code selects up to 3 unmatched parcels, starting with the lowest source OBJECTID. This is a repeatable selection rule, not a ranking of severity or importance.",
+    "The 3-parcel limit keeps the review small; it does not mean other unmatched parcels have been cleared or reviewed.",
+    "Unmatched parcel IDs outside this shortlist: 396, 401, 402, 408, 448.",
+    "The shortlist also includes 2 representative building records with repeated codes (limit 2). One representative per code is chosen by lowest source OBJECTID, then up to 2 representatives by source OBJECTID; the total number of other repeated-code groups is not provided by this query.",
+    "The model may select or reorder only these candidates. Its final proposal may contain fewer items. Unmatched parcels do not prove vacancy; repeated codes do not prove erroneous duplicates."
+  ],
+  "reviewer_component_captions": [
+    "The final proposal contains 5 of the 5 shortlisted candidates. The shortlist and the final model selection are separate steps."
+  ],
+  "browser_visual_verification": "Pending Antonia; component invocation used a mocked Streamlit output sink with live read-back data, not a personal browser observation.",
+  "elapsed_verification_seconds": 40.215
+}

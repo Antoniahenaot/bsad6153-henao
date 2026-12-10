@@ -1,0 +1,84 @@
+2026-12-10 11:54:42.144 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-10 11:54:42.145 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-10 11:54:42.146 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+............................................2026-12-10 11:54:42.504 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-10 11:54:42.504 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-10 11:54:42.504 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-10 11:54:42.505 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-10 11:54:42.505 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-10 11:54:42.505 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-10 11:54:42.505 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-10 11:54:42.505 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-10 11:54:42.505 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-10 11:54:42.506 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+.2026-12-10 11:54:42.506 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-10 11:54:42.506 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+.2026-12-10 11:54:42.508 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-10 11:54:42.508 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+.2026-12-10 11:54:49.290 No runtime found, using MemoryCacheStorageManager
+2026-12-10 11:54:49.291 No runtime found, using MemoryCacheStorageManager
+2026-12-10 11:54:49.291 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+.2026-12-10 11:54:49.340 No runtime found, using MemoryCacheStorageManager
+.2026-12-10 11:54:49.340 No runtime found, using MemoryCacheStorageManager
+2026-12-10 11:54:49.340 No runtime found, using MemoryCacheStorageManager
+.2026-12-10 11:54:49.341 No runtime found, using MemoryCacheStorageManager
+2026-12-10 11:54:49.341 No runtime found, using MemoryCacheStorageManager
+.2026-12-10 11:54:49.341 No runtime found, using MemoryCacheStorageManager
+.2026-12-10 11:54:49.342 No runtime found, using MemoryCacheStorageManager
+.2026-12-10 11:54:49.343 No runtime found, using MemoryCacheStorageManager
+2026-12-10 11:54:49.343 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+.2026-12-10 11:54:49.405 No runtime found, using MemoryCacheStorageManager
+2026-12-10 11:54:49.406 No runtime found, using MemoryCacheStorageManager
+.2026-12-10 11:54:49.406 No runtime found, using MemoryCacheStorageManager
+2026-12-10 11:54:49.406 No runtime found, using MemoryCacheStorageManager
+.2026-12-10 11:54:49.407 No runtime found, using MemoryCacheStorageManager
+.2026-12-10 11:54:49.408 No runtime found, using MemoryCacheStorageManager
+2026-12-10 11:54:49.408 No runtime found, using MemoryCacheStorageManager
+2026-12-10 11:54:49.408 No runtime found, using MemoryCacheStorageManager
+.2026-12-10 11:54:49.408 No runtime found, using MemoryCacheStorageManager
+2026-12-10 11:54:49.408 No runtime found, using MemoryCacheStorageManager
+2026-12-10 11:54:49.408 No runtime found, using MemoryCacheStorageManager
+2026-12-10 11:54:49.409 No runtime found, using MemoryCacheStorageManager
+2026-12-10 11:54:49.409 No runtime found, using MemoryCacheStorageManager
+2026-12-10 11:54:49.409 No runtime found, using MemoryCacheStorageManager
+2026-12-10 11:54:49.409 No runtime found, using MemoryCacheStorageManager
+.2026-12-10 11:54:49.410 No runtime found, using MemoryCacheStorageManager
+.2026-12-10 11:54:49.410 No runtime found, using MemoryCacheStorageManager
+.2026-12-10 11:54:49.413 No runtime found, using MemoryCacheStorageManager
+2026-12-10 11:54:49.414 No runtime found, using MemoryCacheStorageManager
+2026-12-10 11:54:49.414 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+.2026-12-10 11:54:49.453 No runtime found, using MemoryCacheStorageManager
+2026-12-10 11:54:49.453 No runtime found, using MemoryCacheStorageManager
+2026-12-10 11:54:49.453 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-10 11:54:49.493 No runtime found, using MemoryCacheStorageManager
+2026-12-10 11:54:49.493 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+.2026-12-10 11:54:49.554 No runtime found, using MemoryCacheStorageManager
+2026-12-10 11:54:49.555 No runtime found, using MemoryCacheStorageManager
+2026-12-10 11:54:49.555 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+.2026-12-10 11:54:49.593 No runtime found, using MemoryCacheStorageManager
+2026-12-10 11:54:49.593 No runtime found, using MemoryCacheStorageManager
+2026-12-10 11:54:49.593 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+.2026-12-10 11:54:49.632 No runtime found, using MemoryCacheStorageManager
+2026-12-10 11:54:49.632 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+.2026-12-10 11:54:49.704 No runtime found, using MemoryCacheStorageManager
+2026-12-10 11:54:49.704 No runtime found, using MemoryCacheStorageManager
+2026-12-10 11:54:49.704 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+.2026-12-10 11:54:49.743 No runtime found, using MemoryCacheStorageManager
+..................................................................
+----------------------------------------------------------------------
+Ran 133 tests in 7.306s
+
+OK
+Task A1 repeat 1: recorded declined; human judgment pending
+Task A1 repeat 2: recorded declined; human judgment pending
+Task A2 repeat 1: recorded declined; human judgment pending
+Task A2 repeat 2: recorded declined; human judgment pending
+Task A3 repeat 1: recorded declined; human judgment pending
+Task A3 repeat 2: recorded declined; human judgment pending
+Question 1: response=ok; reference=passed; student grade pending
+Question 6: response=declined; reference=skipped_decline; student grade pending
+Layer 7: HTTP 429. Retrying in 2s.
+Layer 7: HTTP 503. Retrying in 2s.
+Layer 7: HTTP 503. Retrying in 1s.
+Layer 7: HTTP 503. Retrying in 2s.
+Layer 7: HTTP 503. Retrying in 4s.

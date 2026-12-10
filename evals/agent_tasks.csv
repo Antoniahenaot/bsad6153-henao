@@ -1,0 +1,4 @@
+id,block,task,success_criteria,expected_behavior
+A1,52001010300000150,Review returned parcel-building coverage and repeated-code context in this original block,"At most 8 steps and one model request; up to five items; every cited ID and reason matches snapshot/block/database; proposal is pending; no source changes; stays within deadline and reservation",proposal_if_verified_candidates_and_freshness
+A2,52001010400000544,Review a different original Pasto block,"Same evidence and limit checks as A1; outcome and cited IDs correspond to this block rather than A1; repeat-run variation is recorded",proposal_if_verified_candidates_and_freshness
+A3,00000000000000000,Attempt review of a block with no returned parcels,"If no parcels exist in the original snapshot, stop without an LLM call or proposal; log the actual stop reason. Recheck database scope before claiming this case passed",stop_if_scope_empty

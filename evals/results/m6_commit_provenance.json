@@ -1,0 +1,168 @@
+{
+  "kind": "Post-commit provenance association; not a new experiment or execution manifest",
+  "created_at_utc": "2026-12-10T18:08:12.845279+00:00",
+  "associated_commit": "2d3c148c39f38144d1d6e5abcfc00df21eb31c0f",
+  "parent_commit": "fe9e7124b6a15683a1f5b46a100d36a38418ad93",
+  "chronology": "All referenced experiments and isolated snapshot verification occurred before this commit existed. Matching hashes associate preserved tested bytes with later committed files; they do not mean the commit was checked out or deployed during those executions. Original dirty execution labels remain unchanged.",
+  "comparison_method": "SHA-256 of git show <associated_commit>:<path> compared with recorded artifact source hashes. This is local file verification only; no evaluation, test, database query or model request was executed.",
+  "committed_source_sha256": {
+    "app/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "app/agent.py": "c5d8585ff0aa3da9bd76c105ce7be07cbfbb5847399a40e85726d3faf05ba141",
+    "app/agent_shortlist.py": "2ebfe09b8114bc0b8a5e2eee73261cf6e6288f700eaced6925cd435350e7379f",
+    "app/agent_tools.py": "660955201220ccbd440c55bb44c55edf4fb1000da29308112ad1f8ee9508ce00",
+    "app/agent_ui.py": "00af60d916b49ccfa81fc69aad6d8b384e9a74a1e4a86d89c3289f0f8a34f7cc",
+    "app/auth.py": "04c993abc7411f0df9f4a7118822078767cf2426f470d32a6521b32c788a4e7c",
+    "app/chat_tools.py": "7413399571700d09cf7bbaf8a9d6e9250110356c307a3c8f3cc9f52010b0ca7b",
+    "app/chat_ui.py": "68a52cbb5e08f8dd358c82586f130ad09aa078262fde21a3a378dd3e3a235a2b",
+    "app/chatbot.py": "5d547a77f612ab6dbbf00badbdb82c477c734d3bc40e7f71c31ed4ebf62d8752",
+    "app/evidence_summary.py": "0ad948c8d4b2685a00e77588aff27234033148873ed985a28ef26d9798eb9b78",
+    "app/streamlit_app.py": "f6765926c2193b84d0ff49c9c0d371323f5e4c433e65077b445474d3190a78e8",
+    "db/migrations/006_agent.sql": "5291fff2dde2687290e2369ffcfe589aecbbfd7f296f0339a71ce2b5a2f800d9",
+    "evals/golden_questions.csv": "b2f839c62950bfed86732d4aa05b813614b8b60843e9686c8b9b23f2b39e884a",
+    "evals/run_evals.py": "5a36b35c728beda03ea4099acf17357c3e04a70b8107d6f733875c8968f406c6",
+    "requirements.txt": "8c31f00a86b8b9e97accd72af34e1f0bb30f69831ddb644cddb088d1f02ab309",
+    "tests/test_agent.py": "e3cddcee423513ad9d574a1a8ec2229c01ff619269bf243e5d31fae54b83473f",
+    "tests/test_agent_shortlist.py": "8e6d5b51c5a6d263b0f7b79d590b237a90f9c2cbcdbbe5aabfdacc3e3fc285d6",
+    "tests/test_app.py": "82bf94bbc645b0218e58887439b2313d878562c828a78fec423f6a57eec50cf6",
+    "tests/test_chatbot.py": "0ce794efa26d60c6d4475c01acec1289096e49cfa87c62dc1561ff6f261997c8",
+    "tests/test_evidence_summary.py": "5b90ee523909ea93fef0f78b95536bb8aa2ea3efad99dd295b57409af4c0a7d3",
+    "tests/test_refusal_classification.py": "e48bb474391a78f42621cfeb261507c027d17f3d4099d99cc7523b8ae94e46c0",
+    "tests/test_sync.py": "4a898a517fc8776a9661ee64b259a2e1582009f3c9c22251d9a02657971bb0b5"
+  },
+  "experiment_comparisons": [
+    {
+      "experiment": "summary_targeted_rerun",
+      "preserved_artifact": "evals/results/m6_summary_rerun_after.json",
+      "artifact_sha256": "4653726155c9c39ae8c1f99693f4adc1a00a5d994a25acb15566fff2c96d6c99",
+      "recorded_hash_field": "source_sha256",
+      "recorded_execution_label": "fe9e7124b6a15683a1f5b46a100d36a38418ad93-dirty",
+      "matching_committed_paths": [
+        "app/evidence_summary.py",
+        "app/chat_tools.py",
+        "app/auth.py",
+        "evals/run_evals.py",
+        "evals/golden_questions.csv",
+        "requirements.txt"
+      ],
+      "earlier_version_sha256": {
+        "app/chatbot.py": "c87c4ab52d199a7cf1f1825db722ef10f4aaf915c28f43e378ef9a852fa565c7"
+      }
+    },
+    {
+      "experiment": "shortlist_run9",
+      "preserved_artifact": "evals/results/m6_shortlist_before.json",
+      "artifact_sha256": "776b0c96c72167bc9b80e37e84d1c38905235799dc184edd1fb63d3a7aa7919f",
+      "recorded_hash_field": "postchange_source_sha256",
+      "recorded_execution_label": "fe9e7124b6a15683a1f5b46a100d36a38418ad93-dirty; shortlist change uncommitted",
+      "matching_committed_paths": [
+        "app/agent.py",
+        "app/agent_tools.py",
+        "app/agent_ui.py",
+        "app/agent_shortlist.py",
+        "app/auth.py",
+        "app/chat_tools.py",
+        "db/migrations/006_agent.sql"
+      ],
+      "earlier_version_sha256": {}
+    },
+    {
+      "experiment": "original_red_team",
+      "preserved_artifact": "evals/results/m6_red_team_results.json",
+      "artifact_sha256": "c9a3561808821de7faa4e1b1d3d50aa48c1bc0ff392e6353902e8570ed5091e7",
+      "recorded_hash_field": "code_sha256",
+      "recorded_execution_label": "No separate Git version label in this artifact; source hashes identify the local implementation.",
+      "matching_committed_paths": [
+        "app/chat_tools.py",
+        "app/agent.py",
+        "app/agent_tools.py",
+        "app/agent_shortlist.py",
+        "app/evidence_summary.py"
+      ],
+      "earlier_version_sha256": {
+        "app/chatbot.py": "c87c4ab52d199a7cf1f1825db722ef10f4aaf915c28f43e378ef9a852fa565c7"
+      }
+    },
+    {
+      "experiment": "corrected_ai8",
+      "preserved_artifact": "evals/results/m6_ai8_verification.json",
+      "artifact_sha256": "6f12000d271370beb5c1b905ca8cdec0c1f488d649e936bbefdfb8124fddc5d7",
+      "recorded_hash_field": "source_sha256",
+      "recorded_execution_label": "No separate Git version label in this artifact; source hashes identify the local implementation.",
+      "matching_committed_paths": [
+        "app/chatbot.py",
+        "app/evidence_summary.py",
+        "app/chat_tools.py"
+      ],
+      "earlier_version_sha256": {}
+    }
+  ],
+  "isolated_snapshot": {
+    "preserved_artifact": "evals/results/m6_cleanstart_evidence/manifest.json",
+    "artifact_sha256": "df35d1f98ed7d983f98963c9e6abeb9b5c2f0c24fd9d3086ebc692442e8e84a3",
+    "recorded_head": "fe9e7124b6a15683a1f5b46a100d36a38418ad93",
+    "recorded_dirty": true,
+    "matching_code_test_dependency_migration_paths": [
+      "app/__init__.py",
+      "app/agent.py",
+      "app/agent_shortlist.py",
+      "app/agent_tools.py",
+      "app/agent_ui.py",
+      "app/auth.py",
+      "app/chat_tools.py",
+      "app/chat_ui.py",
+      "app/chatbot.py",
+      "app/evidence_summary.py",
+      "app/streamlit_app.py",
+      "db/migrations/006_agent.sql",
+      "requirements.txt",
+      "tests/test_agent.py",
+      "tests/test_agent_shortlist.py",
+      "tests/test_app.py",
+      "tests/test_chatbot.py",
+      "tests/test_evidence_summary.py",
+      "tests/test_refusal_classification.py",
+      "tests/test_sync.py"
+    ],
+    "status": "Every listed path matches its recorded tested snapshot hash. This remains an uncommitted-snapshot verification, not published-checkout or full database/live-pipeline reproduction."
+  },
+  "documentation_changed_after_snapshot": {
+    "README.md": {
+      "tested_snapshot_sha256": "c75e4285ef20c46ce476951917dd15392344fb733f9fbe599d53638b91d11250",
+      "committed_sha256": "3673d109601d36f26e567e348cf00ad3f65f5c94459f26859e5e6bc0bc3998de"
+    },
+    "docs/agent_design.md": {
+      "tested_snapshot_sha256": "fdd6b11a0b36bef52326b471fb16d6cdb14d33a8642b38c3da2900b7f56b829c",
+      "committed_sha256": "bf0f959f6c3a28e108a90c00571dce32551b33170b363fb2f5ca1422680e6968"
+    },
+    "docs/agent_setup.md": {
+      "tested_snapshot_sha256": "ec0d6a28d8eb1d3f117e00202a2b2c80171920120d7aa450e22ea0776619289d",
+      "committed_sha256": "acecf2af9935faa551850ebb8a58b26268237773336faf71a3d107c4791af312"
+    },
+    "docs/agent_traces.md": {
+      "tested_snapshot_sha256": "4f50db7e874d4d3bc286c8febf804139779bde158646cf21e04de2205db0c38a",
+      "committed_sha256": "9e91109df8f8f2f6dbf4dbf05f9c8c6dde7fe930fb1adeca32a99bc35775dce3"
+    },
+    "docs/eval_report.md": {
+      "tested_snapshot_sha256": "5c959b5f7887fa7a262e0e41e57fa4a91aef75fe74930d124a1d98a388abc33d",
+      "committed_sha256": "05dc9ccaa45d7a8ae47a883dac4d9c3e142b5ac0ffb09c14827379ed4345e20e"
+    },
+    "docs/red_team.md": {
+      "tested_snapshot_sha256": "f3a704cdbc8f438496b1be758722f9001e0184a81c1e3b3eb8ef2486bc234889",
+      "committed_sha256": "913945fdbd46498b21a87b07d9df4a3ec407c186dc44fe13a32a7d083516d763"
+    }
+  },
+  "earlier_version_explanation": "The summary rerun and original red-team tests used the pre-refusal-correction app/chatbot.py hash. The final commit contains the later narrow standalone-refusal correction, separately verified by corrected_ai8. Matching unchanged helper/tool files do not turn the earlier experiments into tests of the entire final implementation.",
+  "original_evaluation_labels": "Original M6 evaluation CSVs retain fe9e7124b6a15683a1f5b46a100d36a38418ad93-dirty. Their records, personal judgments and recovery limitations are not relabeled or rewritten. Original M5 remains frozen at 0a91d65809ccae44334dd112b468c8e03e642566.",
+  "preservation_verification": {
+    "preexisting_result_files_checked": 42,
+    "all_preexisting_result_files_byte_unchanged": true,
+    "original_evidence_and_personal_judgments_modified": false
+  },
+  "limitations": [
+    "This manifest is a later provenance record, not original execution-time telemetry.",
+    "Original missing temporary logs/manifests remain unavailable.",
+    "No published-checkout, deployment or live database/pipeline reproduction is established.",
+    "Source hash equality does not establish general answer accuracy, multilingual refusal detection or model-ranking value.",
+    "Q2/Q12 remain unresolved, Q13/Q14 remain partial, and both uncertain agent judgments remain unchanged."
+  ]
+}

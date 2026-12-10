@@ -1,0 +1,134 @@
+{
+  "kind": "RECOVERY MANIFEST — reconstructed after application interruption; not an original execution manifest",
+  "created_at_utc": "2026-12-09T23:26:38.088499+00:00",
+  "unavailable_original_evidence": [
+    "/private/tmp/bsad6153-m6-evaluation-20261209T223926Z/execution.log",
+    "/private/tmp/bsad6153-m6-evaluation-20261209T223926Z/manifest_before.json",
+    "/private/tmp/bsad6153-m6-evaluation-20261209T223926Z/manifest_after.json"
+  ],
+  "limitations": [
+    "Missing original logs/manifests were not recreated or represented as recovered originals.",
+    "Current hashes and database read-back do not reconstruct original execution-time filesystem or network telemetry.",
+    "No model requests, evaluations, proposal decisions or human grades were generated in recovery."
+  ],
+  "preserved_files_sha256": {
+    "m6.csv": "a0129dd8eff76019adf2adcaba357bdd5374dfc4d3d032788c53b577710b950b",
+    "m6_golden.csv": "c9e04f6e0d8f9eff537a5ef3c7c95313333212c15e437a70ef00d85dcb02b4bd",
+    "m6_agent_review.html": "8928c86f9c979bfba781dd9139d62eb0532ce3ce4a957947fbf6e37631b88aea",
+    "m6_grading.html": "3cc64ee81834ed04d5980893f623fc1bc7e85b8e27211c3c501bbb5ac3201578"
+  },
+  "agent_rows": 6,
+  "golden_rows": 16,
+  "all_human_fields_blank": true,
+  "recorded_version_values": [
+    "fe9e7124b6a15683a1f5b46a100d36a38418ad93-dirty"
+  ],
+  "baseline_files_sha256_reverified_now": {
+    "evals/results/m5.csv": "db6a360e37916abb8f42b275c705d40fcfd8475fdcc3ce6664047bac43e9812a",
+    "evals/results/m5_graded_2026-12-09T14-52-20-264Z.csv": "6d9a166453e5f5c7e6837c49ecd08ee8a69c10ef703b38af902b4f8e2d9823ef",
+    "evals/results/m5_grading.html": "8405790bb70e3a2d5ed8205680e967d4c0c4ef8e939bac5a4602a74ec20e1eb1",
+    "evals/results/m5_judgments_2026-12-09T14-52-28-824Z.json": "24cca619f0ebf520a46ae28d919a1eaed29cefef8ab7c49d8c53a2096eef493e",
+    "evals/results/m5_manifest.json": "20aea711d600c59e1926793c37f35010cc0638f3bd2ae23288734ea8545b44b0",
+    "evals/results/m5_review.html": "d3bc1c1bb45278962efd091106f51e1d3837af9286e1740a54b79200f4193e14",
+    "evals/results/m5_summary.json": "609d4b3461b1ef651aaed6a9a82e9c5f1f4bb9aa662bef76912d5a2eb6ad5492",
+    "evals/golden_questions.csv": "b2f839c62950bfed86732d4aa05b813614b8b60843e9686c8b9b23f2b39e884a"
+  },
+  "read_only_database_recovery_verification": {
+    "verified_at_utc": "2026-12-09T23:26:30.661016+00:00",
+    "role": "app_reader",
+    "client_to_pooler_tls": true,
+    "runs": [
+      {
+        "run_id": 3,
+        "status": "success",
+        "started_at": "2026-12-09T22:39:39.777932+00:00",
+        "finished_at": "2026-12-09T22:40:10.705398+00:00",
+        "matches_preserved_trace_and_usage": true
+      },
+      {
+        "run_id": 4,
+        "status": "success",
+        "started_at": "2026-12-09T22:41:23.593575+00:00",
+        "finished_at": "2026-12-09T22:41:56.799994+00:00",
+        "matches_preserved_trace_and_usage": true
+      },
+      {
+        "run_id": 5,
+        "status": "success",
+        "started_at": "2026-12-09T22:43:09.658884+00:00",
+        "finished_at": "2026-12-09T22:43:43.906599+00:00",
+        "matches_preserved_trace_and_usage": true
+      },
+      {
+        "run_id": 6,
+        "status": "success",
+        "started_at": "2026-12-09T22:44:55.734257+00:00",
+        "finished_at": "2026-12-09T22:45:28.649228+00:00",
+        "matches_preserved_trace_and_usage": true
+      },
+      {
+        "run_id": 7,
+        "status": "declined",
+        "started_at": "2026-12-09T22:46:40.088188+00:00",
+        "finished_at": "2026-12-09T22:46:54.460371+00:00",
+        "matches_preserved_trace_and_usage": true
+      },
+      {
+        "run_id": 8,
+        "status": "declined",
+        "started_at": "2026-12-09T22:48:02.289464+00:00",
+        "finished_at": "2026-12-09T22:48:16.102765+00:00",
+        "matches_preserved_trace_and_usage": true
+      }
+    ],
+    "proposals": [
+      {
+        "proposal_id": 3,
+        "run_id": 3,
+        "status": "pending",
+        "reviewed_at": null,
+        "reviewer_note": null,
+        "content_and_evidence_match_preserved_result": true
+      },
+      {
+        "proposal_id": 4,
+        "run_id": 4,
+        "status": "pending",
+        "reviewed_at": null,
+        "reviewer_note": null,
+        "content_and_evidence_match_preserved_result": true
+      },
+      {
+        "proposal_id": 5,
+        "run_id": 5,
+        "status": "pending",
+        "reviewed_at": null,
+        "reviewer_note": null,
+        "content_and_evidence_match_preserved_result": true
+      },
+      {
+        "proposal_id": 6,
+        "run_id": 6,
+        "status": "pending",
+        "reviewed_at": null,
+        "reviewer_note": null,
+        "content_and_evidence_match_preserved_result": true
+      }
+    ],
+    "source_tables": {
+      "cadastral_snapshots": {
+        "rows": 1,
+        "fingerprint": "8944007bb813656279761bcebb7e2fa1"
+      },
+      "parcels": {
+        "rows": 500,
+        "fingerprint": "866cfb876f3f378014c2e7f176b10565"
+      },
+      "buildings": {
+        "rows": 1218,
+        "fingerprint": "de096a4d3d313bcbe6df606bcbad9463"
+      }
+    },
+    "transaction": "read-only repeatable-read; explicitly rolled back and connection closed"
+  }
+}

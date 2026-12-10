@@ -408,7 +408,7 @@ records or answer machinery-maintenance questions. Set only the server-side
 
 Read [setup, verification and AI Review Log](docs/milestone_5_setup.md),
 [rules and exact personal safety tests](docs/chatbot_rules.md) and
-[evaluation results and costs](docs/eval_m5.md). The latest offline suite passed
+[evaluation results and costs](docs/eval_m5.md). The frozen M5 offline suite passed
 70 tests; all five tools passed controlled read-only live checks. All 16 golden
 questions were executed and personally graded by Antonia: five correct, six
 partial, one wrong and four declined correctly. Strict accuracy was 56.25%,
@@ -420,12 +420,45 @@ The [raw baseline and exact personal exports](evals/results/) are preserved;
 [side-by-side review](evals/results/m5_review.html) exposes actual evidence and
 answers. The original execution summary intentionally describes ungraded raw
 results, while later personal exports contain Antonia's grades. A hash manifest
-identifies the working implementation; the baseline commit is still pending.
-Do not overwrite or fix those results before Milestone 6 comparison.
+identifies the evaluated working implementation. The baseline is now frozen at
+commit `0a91d65809ccae44334dd112b468c8e03e642566` and published in
+[stacked PR #8](https://github.com/Antoniahenaot/bsad6153-henao/pull/8),
+into `milestone-4`. Do not overwrite or revise the original evaluation evidence
+or personal grades for Milestone 6 comparison.
 
-The public Render website remains the Milestone 4 deployment. Milestone 5
-production authentication/deployment, complete-file personal review, final
-publication security gate, commit/PR and 5–7 minute screencast are pending.
+Antonia reported deploying Milestone 6 commit `fe9e712` to the existing Render
+website on December 9; it includes the M5 chatbot. Her Safari sign-in/sign-out,
+private restrictions and grounded chatbot check are documented in
+[production evidence](docs/agent_traces.md). Antonia completed
+personal review of all 23 M5 files before the baseline commit and PR. Local
+publication checks were completed; their scope does not establish complete
+security. The M5-only frozen commit has not been separately deployed; the M6
+deployment includes its chatbot. The required M5 5–7 minute screencast remains
+pending. Production failure behavior remains unverified.
 A full Milestone 5 clean-start reproduction has not been performed. Groq Free
 with no registered card is user-confirmed; account-specific limits and Zero Data
-Retention remain unconfirmed. No paid service or Milestone 6 agent is activated.
+Retention remain unconfirmed. No paid service is enabled; the separately
+authorized local Milestone 6 run is documented below.
+
+
+## Milestone 6 — published implementation and reported production verification
+
+The milestone-6 branch starts from frozen M5 commit `0a91d65809ccae44334dd112b468c8e03e642566`. Initial M6 commit `fe9e712` is in [Draft PR #9](https://github.com/Antoniahenaot/bsad6153-henao/pull/9), stacked into milestone-5. Antonia reported deploying that baseline to the existing Render website and verifying Safari authentication, private restrictions, chat evidence and a pending proposal. The improvements and evidence were subsequently published in commits `2d3c148` and `5abdf85`. Antonia reported manually deploying `5abdf852ff8dfc6f6468000c2328b8d1e8a85191` to the existing Render service on December 10 at 1:52:43 PM Colombia time; deployment succeeded in 1 minute and 21 seconds. Her Safari Private Browsing smoke checks confirmed public dashboard access, authentication boundaries, the chatbot’s Verified tool context and Proposal 7’s shortlist explanation. Sign-out preserved public access while removing private controls. See [dated production verification](docs/agent_traces.md#reported-final-commit-deployment-and-personal-safari-smoke-check--december-10-2026).
+
+The authenticated historical Pasto agent selects at most five supported records, validates their source IDs/facts and saves a pending human-review proposal. It changes no source record and supports no machinery-maintenance decision or measured time-saving claim. The code explains shortlist coverage and source-OBJECTID ordering, which is not severity ranking; the unknown number of other repeated-code groups remains a limitation.
+
+Completed evidence includes the approved migration, four actual SQLSTATE 42501 denials with rollback, six agent executions, all 16 golden reruns and Antonia's exact grades, a ten-question summary correction rerun, Run 3-to-9 shortlist comparison and her clarity assessment, accepted Proposals 1/7, rejected Proposal 2, ten red-team cases and the single verified AI8 refusal-status correction. Latest offline suite: **133 passed**. Original M5/M6 evidence and both uncertain agent judgments are preserved. Full M6 golden accuracy remains **25%**; the selected ten-question before/after result is **30% to 80%**, not an all-16 score. Q2/Q12 and partial Q13/Q14 limitations remain.
+
+See [one-page design](docs/agent_design.md), [current setup and consolidated AI Review Log](docs/agent_setup.md), [trace/human evidence](docs/agent_traces.md), [actual evaluation report](docs/eval_report.md), and [red-team results](docs/red_team.md). Earlier pending statements in milestone documents refer to their dated stages; current status is summarized here and in setup. Original temporary execution logs/manifests are unavailable; the labeled recovery manifest and preserved result files document that gap without fabricating originals.
+
+Migration `db/migrations/006_agent.sql` was applied; its historical DRAFT comment and exact bytes must remain unchanged. Do not reapply it or run fresh-setup SQL on the existing course database. APP_DATABASE_URL verifies app_reader and TLS for source reads, with a narrow proposal-review column exception used by the authenticated application workflow. Human review is enforced through that workflow; the shared database role does not establish individual human identity. AGENT_DATABASE_URL verifies agent_writer/TLS for table-wide run-log writes and pending proposal insertion only; no per-user log ownership is enforced. Both credentials are server-side; no setup/loader URL is used. Local .env is mode600, ignored and untracked. Client TLS does not establish backend TLS or certificate verification under require.
+
+Antonia completed personal review of all nine incremental code/test files. The isolated uncommitted-snapshot M6 verification also completed successfully: fresh dependency installation, 133 passing offline tests and credential-free application startup. This was not a clean checkout of the final published commit or full database/live-pipeline reproduction.
+
+Antonia completed personal review of the original implementation, nine incremental code/test files, six documentation files and five evidence groups.
+
+Final implementation publication and the [commit/source-hash provenance association](evals/results/m6_commit_provenance.json) are complete. These deployment-documentation updates still require separate commit/push approval.
+
+**Pending:** 5–7 minute screencast and verified link; personal Canvas submission. Tate's separate user test and independently written observations are also pending. Empty-database/live-pipeline reproduction, mobile/accessibility and production failure tests remain unperformed. The isolated M2 environment is unchanged. No further publication or deployment is authorized by these documentation updates.
+
+Two minor presentation issues remain: the historical milestone-4 deployment caption is still displayed, and literal Markdown asterisks appear in chatbot responses. Neither was corrected during this verification. This production smoke check was not a new formal evaluation or production failure test; no new agent run or proposal decision occurred.
