@@ -67,3 +67,45 @@ Antonia personally checked the deployed replacement in Safari on **November 29, 
 This is an improvement identified during real use and subsequently verified by Antonia. It resolves the discrepancy observed in this specific test, without establishing a browser-specific root cause or comprehensive cross-browser correctness. SQL, caching, read-only access, and data limitations were preserved.
 
 The reported **19:39–19:40 browser-verification window is not a measured task duration** and must not be substituted for either timed session above. The approximate 42- and 39-second task durations and confidence ratings are recorded separately; no post-correction confidence rating or timed follow-up was supplied. No speed improvement, accuracy percentage, or machinery-maintenance time savings are inferred. The remaining evidence gaps above and unrelated pending submission items remain unchanged.
+
+
+## Student-authored application test sessions — December 11, 2026
+
+These are application test sessions, not real machinery maintenance decisions. The following observations are preserved verbatim as supplied by the student. Proposal 8 remains pending; no acceptance or rejection was performed in the system.
+
+## December 11, 2026 — Chatbot application test
+
+Question: Which parcels in block 52001010300000150 have no matching building records, and what does that mean?
+
+- **Tiempo de respuesta:** Aproximadamente 37 segundos.
+- **Nivel de confianza antes de preguntar:** 4/5.
+- **Nivel de confianza después de leer la respuesta:** 3/5.
+- **Opinión personal:** Considero que la respuesta fue parcialmente útil, ya que el chatbot proporcionó información sobre la cantidad de parcelas y registros de construcción. También me pareció positivo que reconociera que no tenía suficiente información en lugar de inventar datos. Sin embargo, esperaba una respuesta más completa, especialmente que identificara cuáles parcelas no tenían registros de construcción asociados y explicara qué significaba esto. Creo que el chatbot todavía puede mejorar en la manera en que utiliza las herramientas que tiene disponibles para responder preguntas más específicas.
+
+## December 11, 2026 — Agent application test
+
+Block: 52001010300000150. Proposal 8.
+
+1. **Tiempo total:** Aproximadamente 34 segundos, incluyendo la ejecución del agente y la revisión de la propuesta.
+2. **Confianza antes:** 3/5. No estaba completamente segura de qué tan precisa sería la información que me presentaría el agente.
+3. **Confianza después:** 4/5. Tener una propuesta específica acompañada de evidencia me permitió sentir mayor confianza en el resultado.
+4. **Claridad:** Sí, entendí por qué seleccionó esos cinco registros. Considero que la explicación facilita la revisión, aunque todavía sería importante verificar que la evidencia sea suficiente.
+5. **Decisión:** Aceptaría la propuesta para una revisión humana posterior, ya que esto me permitiría continuar evaluando la información sin modificar directamente los registros originales.
+6. **Utilidad:** Sí, considero que el agente es más útil que el chatbot para esta tarea específica, porque no solamente responde preguntas, sino que también analiza los registros, presenta evidencia y genera propuestas que pueden ser revisadas. Además, permite mantener el control humano sobre las decisiones.
+
+Por ahora, mantendría la **Proposal 8 pendiente**, sin aceptar ni rechazar la propuesta en el sistema.
+
+
+## December 11, 2026 — Personal reflection and baseline comparison
+
+**1. ¿Consideras que la aplicación te permitió acceder a la información de manera rápida?**
+
+Sí, considero que la aplicación me permitió acceder a la información de una manera mucho más rápida y organizada. En lugar de tener que revisar diferentes documentos o buscar los datos manualmente, pude realizar preguntas específicas y obtener respuestas en poco tiempo. Considero que esto podría ser muy útil para la empresa de mi papá, especialmente porque actualmente gran parte de la información se registra y se consulta de manera manual.
+
+**2. ¿En qué situaciones todavía desconfiarías de los resultados de la inteligencia artificial?**
+
+Todavía desconfiaría de los resultados cuando la información disponible sea incompleta, esté desactualizada o existan datos contradictorios. También tendría precaución cuando las respuestas puedan influir directamente en decisiones importantes para la empresa, como el mantenimiento de una máquina. Considero que la inteligencia artificial puede facilitar el trabajo, pero sigue siendo necesario que una persona verifique la información antes de tomar ciertas decisiones.
+
+**3. ¿Consideras que las pruebas realizadas demuestran utilidad técnica, aunque todavía no podamos comprobar un ahorro de tiempo en la empresa de tu papá?**
+
+Sí, considero que las pruebas realizadas demuestran que la aplicación tiene el potencial de ser útil, especialmente para consultar información y facilitar la toma de decisiones. Sin embargo, todavía no puedo afirmar que realmente reducirá las ocho horas semanales que mi papá dedica al control de las horas de la maquinaria. Para comprobarlo, sería necesario implementar la aplicación en la empresa, utilizarla durante un período determinado y comparar los resultados con el proceso actual. Aunque todavía no se ha comprobado ese ahorro de tiempo, considero que las pruebas representan un buen punto de partida.
