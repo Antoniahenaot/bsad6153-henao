@@ -1,0 +1,2440 @@
+{
+  "title": "Milestone 2 isolated verification — December 11, 2026 Colombia",
+  "scope": "Subsequent verification, not original November execution. Original code c38d6ba, original saved download, separate isolated test project.",
+  "tested_commit": "c38d6baf73f54dd87b9ce74bdf8311eafcef5e77",
+  "project_name": "bsad6153-m2-isolated-test",
+  "python": "Python 3.12.10",
+  "source_file_hashes": {
+    "db/schema.sql": "b446382129127bda75ff498ce5d0baa75ea93b367ec2b73ad59db4cf3aea4818",
+    "db/roles.sql": "bded1fa55cf8d6200ebf7a6d09c7c40b5a2ea339538c141d355992c2b9a107a3",
+    "db/queries.sql": "474541953b2637c6d928e0bf2a4585ad90439aa341485b14f7de1967b1786581",
+    "ingest/load.py": "e2e8bbc901d99e8553539d4a61e8e7c368dc98ea2e16285f6b5e3e7c91bbb420",
+    "scripts/check_db.py": "38cd94c14527dcf8170188856190c2bece384e7786d947c53db4de7f55fa6a75",
+    "requirements.txt": "82472e1816e282ffc0fd28280358ae3d3854f88dfa1a7f6c025335f8573ccb23"
+  },
+  "raw_download_json_count": 31,
+  "source_download_fingerprints": {
+    "buildings-001-000000.json": "79da4ea53549923db8994b4a3417975d7673465f36f458e48b9cf83395345416",
+    "buildings-002-000000.json": "6234f951f844d052aa3daba788a638afba534cc9fa803b0d867af61564a71528",
+    "buildings-003-000000.json": "4fa3093e83454b35802ee9c6aa49904fbd5fc54ae78d2e1bb421acb6c300dd50",
+    "buildings-004-000000.json": "1510309a0d6747c7854f9d2b2af0d9a8a3f055954383afce9491351c0ae1d65c",
+    "buildings-005-000000.json": "68613aa90498d02294e626c737318c5927a83fbd9fb502fca8f4715c14fb0c36",
+    "buildings-006-000000.json": "56ff7721967c8ee4e75c0168c197364ffc85bdf9fe52aba10c85d4a4279848d5",
+    "buildings-007-000000.json": "aafe19304951a27a62094e083fdb6e0c56febe7f4426c2cb55fad12648bd30fa",
+    "buildings-008-000000.json": "46f385fc63b8860ea84b63ef984f54f2f0fbd4683ebbc9513a6c970409d550a9",
+    "buildings-009-000000.json": "e6168c46ba0fea42bedcf4a84abbd5e6f0ad168b3207e4a68e9e89010b497def",
+    "buildings-010-000000.json": "64d2479731b01dde5ad0e4fa6e7f70ebfba7aaf1f13839823cea0b3c7921f20f",
+    "buildings-011-000000.json": "8c02dbf5f55de16099dc311428e69f6961c256ccab97588c98a3c35685d29f3c",
+    "buildings-012-000000.json": "9543c4ef212247899c51b7171d9dbf640bf4e6fc9f0a6072201b693781696a7d",
+    "buildings-013-000000.json": "ae8b9ab188cde10cfe43fe9c67e8933fa8d31c6a1a446169b1ed70433a0aa7d4",
+    "buildings-014-000000.json": "b11611e930fe68df398d056d0c8fbe661d0cffa18058fc1b869af177776b7eb1",
+    "buildings-015-000000.json": "e3b4040daf2f853348dab9b66786aae65423413dbb594fa09841f75c68ddf557",
+    "buildings-016-000000.json": "1c62ad79dad6509ba1495172ec6b5e830eddbe90144f92826dc7f855d255e1b4",
+    "buildings-017-000000.json": "5c05a89557f649896ed85e98e06544977fbbe664029f809a18597cc0226da922",
+    "buildings-018-000000.json": "5287da9292fb44be4656d1c0d7b1b855ab2047883c4f4f8a6c397ddaf21f8ef5",
+    "buildings-019-000000.json": "55c46501c8b2bc0a0732866cba46ca0d45a728a87776482c5eaaaf40c3e4f4dc",
+    "buildings-020-000000.json": "c7bf1df4262f70fe27c5e9c7a8005558c1cf72c57f1a2e5608247825ca7f53f4",
+    "buildings-021-000000.json": "3db7431445cab82324d42db52a0cae619b1e05bc5999d3ead414c187d31b8280",
+    "buildings-022-000000.json": "aee832ccdb57d04d2210b74b25f58d3d8c6220872171835b7f88368c188597ad",
+    "buildings-023-000000.json": "ff4bc10ce1d499ada76c4895aab37c2057bc687b1458e8cc767f91e6d5aa4628",
+    "buildings-024-000000.json": "ffd2ae7f30df7742b8c96067652ffdf1452898d13364552008b27881d1723c6c",
+    "buildings-025-000000.json": "6cfab0a5a053482314b596f70fd7bab673bf296e56d18c4a07f7056259ef3f6d",
+    "complete.json": "573dd191d517ead09439f7e12cff095ab62ca540d16ea4fbf58d45dbe608cfa1",
+    "land-000000.json": "3da3d3fabd9ba37f895bfd933845b7cabc8cb8f16eb848340212bb2e2fa524dd",
+    "land-000100.json": "4458270156e70fff75047023f61c6a59675ace0a2a3147171b80641df2f1f661",
+    "land-000200.json": "f627d30fb5d45a7ac886ac803693e6a87193e696187db350788b7f1ffddba200",
+    "land-000300.json": "af0c8ea3d3c710e23b95935c1441f6a7c6602a63420bad2b3c2fcf22eafe8c41",
+    "land-000400.json": "6d37ad5cd97fc88a1bdd851234b4534c3ad9cca083277a2bc54953fcfddd505c"
+  },
+  "setup_summary": {
+    "both_restricted_logins_verified": true,
+    "client_to_pooler_tls": true,
+    "backend_tls_reported": false,
+    "env_mode": "600",
+    "env_git_ignored": true,
+    "credentials_excluded": true
+  },
+  "failed_attempts": [
+    {
+      "at_utc": "2026-12-12T01:26:55.924744+00:00",
+      "stage": "original_loader",
+      "loader_invocations": 1,
+      "warning": "No retry or cleanup; inspect actual database state before further action."
+    },
+    {
+      "started_at_utc": "2026-12-12T01:32:52.535385+00:00",
+      "original_commit": "c38d6baf73f54dd87b9ce74bdf8311eafcef5e77",
+      "operation": "one separately authorized diagnostic loader invocation",
+      "source_modified": false,
+      "loader_invocations": 1,
+      "events": [
+        {
+          "function": "upsert",
+          "source_file": "ingest/load.py",
+          "line": 141,
+          "exception_class": "InsufficientPrivilege",
+          "sqlstate": "42501",
+          "table": "cadastral_snapshots"
+        },
+        {
+          "function": "load",
+          "source_file": "ingest/load.py",
+          "line": 156,
+          "exception_class": "InsufficientPrivilege",
+          "sqlstate": "42501"
+        },
+        {
+          "function": "main",
+          "source_file": "ingest/load.py",
+          "line": 206,
+          "exception_class": "InsufficientPrivilege",
+          "sqlstate": "42501"
+        },
+        {
+          "function": "main",
+          "source_file": "ingest/load.py",
+          "line": 208,
+          "exception_class": "SystemExit"
+        }
+      ],
+      "loader_sha256_before": "e2e8bbc901d99e8553539d4a61e8e7c368dc98ea2e16285f6b5e3e7c91bbb420",
+      "terminal_exception": "SystemExit",
+      "omitted_exception_events": 0,
+      "loader_sha256_after": "e2e8bbc901d99e8553539d4a61e8e7c368dc98ea2e16285f6b5e3e7c91bbb420",
+      "exit_code": 1,
+      "finished_at_utc": "2026-12-12T01:32:58.026863+00:00"
+    }
+  ],
+  "identified_blocker": {
+    "rls_enabled_all_three_tables": true,
+    "policies_before": 0,
+    "captured_sqlstate": "42501",
+    "owner_counts_after_failed_attempts": {
+      "cadastral_snapshots": 0,
+      "parcels": 0,
+      "buildings": 0
+    },
+    "origin_of_rls_enablement": "unknown"
+  },
+  "applied_isolated_rls_correction": {
+    "started_at_utc": "2026-12-12T01:39:17.831337+00:00",
+    "project": "bsad6153-m2-isolated-test",
+    "sql_sha256": "0e377313160cbf6997813824f6006df670b34620bca865a137725f6040e0b69d",
+    "loader_executed": false,
+    "counts_before": {
+      "cadastral_snapshots": 0,
+      "parcels": 0,
+      "buildings": 0
+    },
+    "verified_policies": [
+      {
+        "tablename": "buildings",
+        "policyname": "m2_insert",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "igac_loader"
+        ],
+        "cmd": "INSERT",
+        "qual": null,
+        "with_check": "true"
+      },
+      {
+        "tablename": "buildings",
+        "policyname": "m2_select",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "app_reader",
+          "igac_loader"
+        ],
+        "cmd": "SELECT",
+        "qual": "true",
+        "with_check": null
+      },
+      {
+        "tablename": "buildings",
+        "policyname": "m2_update",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "igac_loader"
+        ],
+        "cmd": "UPDATE",
+        "qual": "true",
+        "with_check": "true"
+      },
+      {
+        "tablename": "cadastral_snapshots",
+        "policyname": "m2_insert",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "igac_loader"
+        ],
+        "cmd": "INSERT",
+        "qual": null,
+        "with_check": "true"
+      },
+      {
+        "tablename": "cadastral_snapshots",
+        "policyname": "m2_select",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "app_reader",
+          "igac_loader"
+        ],
+        "cmd": "SELECT",
+        "qual": "true",
+        "with_check": null
+      },
+      {
+        "tablename": "cadastral_snapshots",
+        "policyname": "m2_update",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "igac_loader"
+        ],
+        "cmd": "UPDATE",
+        "qual": "true",
+        "with_check": "true"
+      },
+      {
+        "tablename": "parcels",
+        "policyname": "m2_insert",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "igac_loader"
+        ],
+        "cmd": "INSERT",
+        "qual": null,
+        "with_check": "true"
+      },
+      {
+        "tablename": "parcels",
+        "policyname": "m2_select",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "app_reader",
+          "igac_loader"
+        ],
+        "cmd": "SELECT",
+        "qual": "true",
+        "with_check": null
+      },
+      {
+        "tablename": "parcels",
+        "policyname": "m2_update",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "igac_loader"
+        ],
+        "cmd": "UPDATE",
+        "qual": "true",
+        "with_check": "true"
+      }
+    ],
+    "existing_grants_and_rls_unchanged": true,
+    "counts_after": {
+      "cadastral_snapshots": 0,
+      "parcels": 0,
+      "buildings": 0
+    },
+    "finished_at_utc": "2026-12-12T01:39:55.326225+00:00",
+    "commit": "confirmed",
+    "status": "success",
+    "source_records_changed": false,
+    "original_source_files_changed": false,
+    "production_accessed": false
+  },
+  "first_successful_load": {
+    "status": "success",
+    "original_commit": "c38d6baf73f54dd87b9ce74bdf8311eafcef5e77",
+    "project": "bsad6153-m2-isolated-test",
+    "started_at_utc": "2026-12-12T01:41:23.195882+00:00",
+    "finished_at_utc": "2026-12-12T01:41:33.978803+00:00",
+    "loader_invocations_this_attempt": 1,
+    "counts": {
+      "cadastral_snapshots": 1,
+      "parcels": 500,
+      "buildings": 1218
+    },
+    "relationships": {
+      "matched": 422,
+      "unmatched": 78,
+      "buildings": 1218
+    },
+    "snapshot_ids": [
+      3
+    ],
+    "baseline_file": "post_rls_first_load_baseline.json",
+    "baseline_sha256": "d191ee3ae0618fca8c719d08798437c2987e277bbc7f23fa819be7989b624d5f",
+    "baseline_origin": "The successful post-RLS wrapper retained generic output filename controlled_retry_after.json; it is preserved unchanged, with a byte-identical clearly named copy. The earlier failed diagnostic attempt created no after-baseline.",
+    "baseline_content": "Primary keys, first_seen_at, last_updated_at, per-row full-content hashes and ordered per-table hashes.",
+    "original_source_and_download_unchanged": true,
+    "previous_failure_evidence_preserved": true,
+    "idempotency_rerun_executed": false
+  },
+  "idempotency_rerun": {
+    "started_at_utc": "2026-12-12T01:44:03.616475+00:00",
+    "project": "bsad6153-m2-isolated-test",
+    "original_commit": "c38d6baf73f54dd87b9ce74bdf8311eafcef5e77",
+    "verified_at_utc": "2026-12-12T01:44:19.249965+00:00",
+    "loader_invocations": 1,
+    "loader_seconds": 2.58,
+    "comparison": "byte-equivalent structured baseline; all IDs/audit timestamps/full-row hashes identical",
+    "counts": {
+      "cadastral_snapshots": 1,
+      "parcels": 500,
+      "buildings": 1218
+    },
+    "relationships": {
+      "matched": 422,
+      "unmatched": 78,
+      "buildings": 1218
+    },
+    "baseline_sha256": "d191ee3ae0618fca8c719d08798437c2987e277bbc7f23fa819be7989b624d5f",
+    "after_file_sha256": "d191ee3ae0618fca8c719d08798437c2987e277bbc7f23fa819be7989b624d5f",
+    "differences": [],
+    "status": "success"
+  },
+  "original_query_results": {
+    "started_at_utc": "2026-12-12T01:44:19.251468+00:00",
+    "project": "bsad6153-m2-isolated-test",
+    "role": "app_reader",
+    "source_commit": "c38d6baf73f54dd87b9ce74bdf8311eafcef5e77",
+    "source_file": "db/queries.sql",
+    "source_file_sha256": "474541953b2637c6d928e0bf2a4585ad90439aa341485b14f7de1967b1786581",
+    "transaction": "REPEATABLE READ READ ONLY; always rollback",
+    "queries": [
+      {
+        "query_id": 1,
+        "reference_sql": "select source_run_id, municipality_code, release_date, fetched_at\nfrom igac.cadastral_snapshots\nwhere source_run_id = '20261109T062536Z-9fp_q80e'\n  and fetched_at >= timestamptz '2026-11-01 00:00:00+00'\n  and fetched_at < timestamptz '2026-12-01 00:00:00+00';",
+        "columns": [
+          "source_run_id",
+          "municipality_code",
+          "release_date",
+          "fetched_at"
+        ],
+        "rows": [
+          {
+            "source_run_id": "20261109T062536Z-9fp_q80e",
+            "municipality_code": "52001",
+            "release_date": "2026-08-31",
+            "fetched_at": "2026-11-09T06:25:36.002791+00:00"
+          }
+        ],
+        "row_count": 1,
+        "query_seconds": 0.095,
+        "verified_at_utc": "2026-12-12T01:44:21.041166+00:00"
+      },
+      {
+        "query_id": 2,
+        "reference_sql": "select p.codigo as parcel_code, count(b.building_id) as returned_building_count\nfrom igac.cadastral_snapshots as s\njoin igac.parcels as p on p.snapshot_id = s.snapshot_id\nleft join igac.buildings as b\n    on b.snapshot_id = p.snapshot_id and b.terreno_codigo = p.codigo\nwhere s.source_run_id = '20261109T062536Z-9fp_q80e'\ngroup by p.codigo\norder by returned_building_count desc, parcel_code;",
+        "columns": [
+          "parcel_code",
+          "returned_building_count"
+        ],
+        "rows": [
+          {
+            "parcel_code": "520010103000000330001000000000",
+            "returned_building_count": 21
+          },
+          {
+            "parcel_code": "520010103000001500025000000000",
+            "returned_building_count": 9
+          },
+          {
+            "parcel_code": "520010103000000320016000000000",
+            "returned_building_count": 8
+          },
+          {
+            "parcel_code": "520010103000000320801800000051",
+            "returned_building_count": 8
+          },
+          {
+            "parcel_code": "520010103000002340013000000000",
+            "returned_building_count": 8
+          },
+          {
+            "parcel_code": "520010103000002600013000000000",
+            "returned_building_count": 8
+          },
+          {
+            "parcel_code": "520010103000000320801800000042",
+            "returned_building_count": 7
+          },
+          {
+            "parcel_code": "520010103000000630801800000003",
+            "returned_building_count": 7
+          },
+          {
+            "parcel_code": "520010103000002590902900000000",
+            "returned_building_count": 7
+          },
+          {
+            "parcel_code": "520010103000002610018000000000",
+            "returned_building_count": 7
+          },
+          {
+            "parcel_code": "520010103000002680801800000015",
+            "returned_building_count": 7
+          },
+          {
+            "parcel_code": "520010104000000030017000000000",
+            "returned_building_count": 7
+          },
+          {
+            "parcel_code": "520010104000002430016000000000",
+            "returned_building_count": 7
+          },
+          {
+            "parcel_code": "520010103000000210009000000000",
+            "returned_building_count": 6
+          },
+          {
+            "parcel_code": "520010103000000210010000000000",
+            "returned_building_count": 6
+          },
+          {
+            "parcel_code": "520010103000000210012000000000",
+            "returned_building_count": 6
+          },
+          {
+            "parcel_code": "520010103000000210013000000000",
+            "returned_building_count": 6
+          },
+          {
+            "parcel_code": "520010103000000280001000000000",
+            "returned_building_count": 6
+          },
+          {
+            "parcel_code": "520010103000000280029000000000",
+            "returned_building_count": 6
+          },
+          {
+            "parcel_code": "520010103000000320801800000039",
+            "returned_building_count": 6
+          },
+          {
+            "parcel_code": "520010103000001500801800000094",
+            "returned_building_count": 6
+          },
+          {
+            "parcel_code": "520010103000002200105000000000",
+            "returned_building_count": 6
+          },
+          {
+            "parcel_code": "520010103000002720801800000009",
+            "returned_building_count": 6
+          },
+          {
+            "parcel_code": "520010103000002890005000000000",
+            "returned_building_count": 6
+          },
+          {
+            "parcel_code": "520010103000002890008000000000",
+            "returned_building_count": 6
+          },
+          {
+            "parcel_code": "520010104000000470014000000000",
+            "returned_building_count": 6
+          },
+          {
+            "parcel_code": "520010104000001330003000000000",
+            "returned_building_count": 6
+          },
+          {
+            "parcel_code": "520010104000004990801800000129",
+            "returned_building_count": 6
+          },
+          {
+            "parcel_code": "520010104000005890020000000000",
+            "returned_building_count": 6
+          },
+          {
+            "parcel_code": "520010103000000200013000000000",
+            "returned_building_count": 5
+          },
+          {
+            "parcel_code": "520010103000000210011000000000",
+            "returned_building_count": 5
+          },
+          {
+            "parcel_code": "520010103000000220006000000000",
+            "returned_building_count": 5
+          },
+          {
+            "parcel_code": "520010103000000220009000000000",
+            "returned_building_count": 5
+          },
+          {
+            "parcel_code": "520010103000000240058000000000",
+            "returned_building_count": 5
+          },
+          {
+            "parcel_code": "520010103000000260003000000000",
+            "returned_building_count": 5
+          },
+          {
+            "parcel_code": "520010103000000260013000000000",
+            "returned_building_count": 5
+          },
+          {
+            "parcel_code": "520010103000000260016000000000",
+            "returned_building_count": 5
+          },
+          {
+            "parcel_code": "520010103000000260018000000000",
+            "returned_building_count": 5
+          },
+          {
+            "parcel_code": "520010103000000270009000000000",
+            "returned_building_count": 5
+          },
+          {
+            "parcel_code": "520010103000000280004000000000",
+            "returned_building_count": 5
+          },
+          {
+            "parcel_code": "520010103000000280023000000000",
+            "returned_building_count": 5
+          },
+          {
+            "parcel_code": "520010103000000320801800000035",
+            "returned_building_count": 5
+          },
+          {
+            "parcel_code": "520010103000000560051000000000",
+            "returned_building_count": 5
+          },
+          {
+            "parcel_code": "520010103000001000011000000000",
+            "returned_building_count": 5
+          },
+          {
+            "parcel_code": "520010103000001500109000000000",
+            "returned_building_count": 5
+          },
+          {
+            "parcel_code": "520010103000001500801800000048",
+            "returned_building_count": 5
+          },
+          {
+            "parcel_code": "520010103000001500801800000089",
+            "returned_building_count": 5
+          },
+          {
+            "parcel_code": "520010103000002170029000000000",
+            "returned_building_count": 5
+          },
+          {
+            "parcel_code": "520010103000002200014000000000",
+            "returned_building_count": 5
+          },
+          {
+            "parcel_code": "520010103000002200901900000000",
+            "returned_building_count": 5
+          },
+          {
+            "parcel_code": "520010103000002590012000000000",
+            "returned_building_count": 5
+          },
+          {
+            "parcel_code": "520010103000002590016000000000",
+            "returned_building_count": 5
+          },
+          {
+            "parcel_code": "520010103000002610014000000000",
+            "returned_building_count": 5
+          },
+          {
+            "parcel_code": "520010103000002680801800000004",
+            "returned_building_count": 5
+          },
+          {
+            "parcel_code": "520010103000002680801800000012",
+            "returned_building_count": 5
+          },
+          {
+            "parcel_code": "520010103000002690801800000004",
+            "returned_building_count": 5
+          },
+          {
+            "parcel_code": "520010103000002720801800000011",
+            "returned_building_count": 5
+          },
+          {
+            "parcel_code": "520010103000002940038000000000",
+            "returned_building_count": 5
+          },
+          {
+            "parcel_code": "520010103000003340005000000000",
+            "returned_building_count": 5
+          },
+          {
+            "parcel_code": "520010104000000190012000000000",
+            "returned_building_count": 5
+          },
+          {
+            "parcel_code": "520010104000000660044000000000",
+            "returned_building_count": 5
+          },
+          {
+            "parcel_code": "520010104000000710039000000000",
+            "returned_building_count": 5
+          },
+          {
+            "parcel_code": "520010104000001160007000000000",
+            "returned_building_count": 5
+          },
+          {
+            "parcel_code": "520010104000002170005000000000",
+            "returned_building_count": 5
+          },
+          {
+            "parcel_code": "520010104000004990801800000119",
+            "returned_building_count": 5
+          },
+          {
+            "parcel_code": "520010104000004990801800000146",
+            "returned_building_count": 5
+          },
+          {
+            "parcel_code": "520010104000004990801800000148",
+            "returned_building_count": 5
+          },
+          {
+            "parcel_code": "520010104000004990801800000208",
+            "returned_building_count": 5
+          },
+          {
+            "parcel_code": "520010104000004990801800000213",
+            "returned_building_count": 5
+          },
+          {
+            "parcel_code": "520010103000000210002000000000",
+            "returned_building_count": 4
+          },
+          {
+            "parcel_code": "520010103000000210005000000000",
+            "returned_building_count": 4
+          },
+          {
+            "parcel_code": "520010103000000240001000000000",
+            "returned_building_count": 4
+          },
+          {
+            "parcel_code": "520010103000000240018000000000",
+            "returned_building_count": 4
+          },
+          {
+            "parcel_code": "520010103000000270013000000000",
+            "returned_building_count": 4
+          },
+          {
+            "parcel_code": "520010103000000280006000000000",
+            "returned_building_count": 4
+          },
+          {
+            "parcel_code": "520010103000000280012000000000",
+            "returned_building_count": 4
+          },
+          {
+            "parcel_code": "520010103000000280013000000000",
+            "returned_building_count": 4
+          },
+          {
+            "parcel_code": "520010103000000280026000000000",
+            "returned_building_count": 4
+          },
+          {
+            "parcel_code": "520010103000000280902900000000",
+            "returned_building_count": 4
+          },
+          {
+            "parcel_code": "520010103000000290008000000000",
+            "returned_building_count": 4
+          },
+          {
+            "parcel_code": "520010103000000300013000000000",
+            "returned_building_count": 4
+          },
+          {
+            "parcel_code": "520010103000000310014000000000",
+            "returned_building_count": 4
+          },
+          {
+            "parcel_code": "520010103000000310020000000000",
+            "returned_building_count": 4
+          },
+          {
+            "parcel_code": "520010103000000320801800000044",
+            "returned_building_count": 4
+          },
+          {
+            "parcel_code": "520010103000000330903900000000",
+            "returned_building_count": 4
+          },
+          {
+            "parcel_code": "520010103000000970007000000000",
+            "returned_building_count": 4
+          },
+          {
+            "parcel_code": "520010103000001500150000000000",
+            "returned_building_count": 4
+          },
+          {
+            "parcel_code": "520010103000001500801800000090",
+            "returned_building_count": 4
+          },
+          {
+            "parcel_code": "520010103000002130005000000000",
+            "returned_building_count": 4
+          },
+          {
+            "parcel_code": "520010103000002170022000000000",
+            "returned_building_count": 4
+          },
+          {
+            "parcel_code": "520010103000002170024000000000",
+            "returned_building_count": 4
+          },
+          {
+            "parcel_code": "520010103000002180020000000000",
+            "returned_building_count": 4
+          },
+          {
+            "parcel_code": "520010103000002190002000000000",
+            "returned_building_count": 4
+          },
+          {
+            "parcel_code": "520010103000002190068000000000",
+            "returned_building_count": 4
+          },
+          {
+            "parcel_code": "520010103000002210019000000000",
+            "returned_building_count": 4
+          },
+          {
+            "parcel_code": "520010103000002210034000000000",
+            "returned_building_count": 4
+          },
+          {
+            "parcel_code": "520010103000002460007000000000",
+            "returned_building_count": 4
+          },
+          {
+            "parcel_code": "520010103000002460009000000000",
+            "returned_building_count": 4
+          },
+          {
+            "parcel_code": "520010103000002590013000000000",
+            "returned_building_count": 4
+          },
+          {
+            "parcel_code": "520010103000002590014000000000",
+            "returned_building_count": 4
+          },
+          {
+            "parcel_code": "520010103000002600003000000000",
+            "returned_building_count": 4
+          },
+          {
+            "parcel_code": "520010103000002680801800000010",
+            "returned_building_count": 4
+          },
+          {
+            "parcel_code": "520010103000002690801800000001",
+            "returned_building_count": 4
+          },
+          {
+            "parcel_code": "520010103000002720801800000006",
+            "returned_building_count": 4
+          },
+          {
+            "parcel_code": "520010103000002890006000000000",
+            "returned_building_count": 4
+          },
+          {
+            "parcel_code": "520010103000003050801800000007",
+            "returned_building_count": 4
+          },
+          {
+            "parcel_code": "520010103000003050801800000008",
+            "returned_building_count": 4
+          },
+          {
+            "parcel_code": "520010103000003050801800000035",
+            "returned_building_count": 4
+          },
+          {
+            "parcel_code": "520010103000003350018000000000",
+            "returned_building_count": 4
+          },
+          {
+            "parcel_code": "520010104000000050037000000000",
+            "returned_building_count": 4
+          },
+          {
+            "parcel_code": "520010104000002430006000000000",
+            "returned_building_count": 4
+          },
+          {
+            "parcel_code": "520010104000002870001000000000",
+            "returned_building_count": 4
+          },
+          {
+            "parcel_code": "520010104000002920011000000000",
+            "returned_building_count": 4
+          },
+          {
+            "parcel_code": "520010104000003040023000000000",
+            "returned_building_count": 4
+          },
+          {
+            "parcel_code": "520010104000003720010000000000",
+            "returned_building_count": 4
+          },
+          {
+            "parcel_code": "520010104000004990801800000145",
+            "returned_building_count": 4
+          },
+          {
+            "parcel_code": "520010104000004990801800000175",
+            "returned_building_count": 4
+          },
+          {
+            "parcel_code": "520010104000006040005000000000",
+            "returned_building_count": 4
+          },
+          {
+            "parcel_code": "520010104000007080048000000000",
+            "returned_building_count": 4
+          },
+          {
+            "parcel_code": "520010103000000170006000000000",
+            "returned_building_count": 3
+          },
+          {
+            "parcel_code": "520010103000000210004000000000",
+            "returned_building_count": 3
+          },
+          {
+            "parcel_code": "520010103000000230004000000000",
+            "returned_building_count": 3
+          },
+          {
+            "parcel_code": "520010103000000230006000000000",
+            "returned_building_count": 3
+          },
+          {
+            "parcel_code": "520010103000000240011000000000",
+            "returned_building_count": 3
+          },
+          {
+            "parcel_code": "520010103000000240014000000000",
+            "returned_building_count": 3
+          },
+          {
+            "parcel_code": "520010103000000240024000000000",
+            "returned_building_count": 3
+          },
+          {
+            "parcel_code": "520010103000000240034000000000",
+            "returned_building_count": 3
+          },
+          {
+            "parcel_code": "520010103000000240051000000000",
+            "returned_building_count": 3
+          },
+          {
+            "parcel_code": "520010103000000260007000000000",
+            "returned_building_count": 3
+          },
+          {
+            "parcel_code": "520010103000000260034000000000",
+            "returned_building_count": 3
+          },
+          {
+            "parcel_code": "520010103000000270015000000000",
+            "returned_building_count": 3
+          },
+          {
+            "parcel_code": "520010103000000280007000000000",
+            "returned_building_count": 3
+          },
+          {
+            "parcel_code": "520010103000000280009000000000",
+            "returned_building_count": 3
+          },
+          {
+            "parcel_code": "520010103000000280015000000000",
+            "returned_building_count": 3
+          },
+          {
+            "parcel_code": "520010103000000280036000000000",
+            "returned_building_count": 3
+          },
+          {
+            "parcel_code": "520010103000000300003000000000",
+            "returned_building_count": 3
+          },
+          {
+            "parcel_code": "520010103000000310003000000000",
+            "returned_building_count": 3
+          },
+          {
+            "parcel_code": "520010103000000310009000000000",
+            "returned_building_count": 3
+          },
+          {
+            "parcel_code": "520010103000000320006000000000",
+            "returned_building_count": 3
+          },
+          {
+            "parcel_code": "520010103000000320801800000028",
+            "returned_building_count": 3
+          },
+          {
+            "parcel_code": "520010103000000580801800000004",
+            "returned_building_count": 3
+          },
+          {
+            "parcel_code": "520010103000001080112000000000",
+            "returned_building_count": 3
+          },
+          {
+            "parcel_code": "520010103000001500801800000091",
+            "returned_building_count": 3
+          },
+          {
+            "parcel_code": "520010103000001500801800000092",
+            "returned_building_count": 3
+          },
+          {
+            "parcel_code": "520010103000002120016000000000",
+            "returned_building_count": 3
+          },
+          {
+            "parcel_code": "520010103000002200001000000000",
+            "returned_building_count": 3
+          },
+          {
+            "parcel_code": "520010103000002200005000000000",
+            "returned_building_count": 3
+          },
+          {
+            "parcel_code": "520010103000002200007000000000",
+            "returned_building_count": 3
+          },
+          {
+            "parcel_code": "520010103000002200016000000000",
+            "returned_building_count": 3
+          },
+          {
+            "parcel_code": "520010103000002210035000000000",
+            "returned_building_count": 3
+          },
+          {
+            "parcel_code": "520010103000002250021000000000",
+            "returned_building_count": 3
+          },
+          {
+            "parcel_code": "520010103000002340014000000000",
+            "returned_building_count": 3
+          },
+          {
+            "parcel_code": "520010103000002340801800000105",
+            "returned_building_count": 3
+          },
+          {
+            "parcel_code": "520010103000002340801800000106",
+            "returned_building_count": 3
+          },
+          {
+            "parcel_code": "520010103000002340801800000107",
+            "returned_building_count": 3
+          },
+          {
+            "parcel_code": "520010103000002340801800000108",
+            "returned_building_count": 3
+          },
+          {
+            "parcel_code": "520010103000002340801800000109",
+            "returned_building_count": 3
+          },
+          {
+            "parcel_code": "520010103000002340801800000110",
+            "returned_building_count": 3
+          },
+          {
+            "parcel_code": "520010103000002340801800000111",
+            "returned_building_count": 3
+          },
+          {
+            "parcel_code": "520010103000002340801800000112",
+            "returned_building_count": 3
+          },
+          {
+            "parcel_code": "520010103000002340801800000113",
+            "returned_building_count": 3
+          },
+          {
+            "parcel_code": "520010103000002340801800000114",
+            "returned_building_count": 3
+          },
+          {
+            "parcel_code": "520010103000002340801800000115",
+            "returned_building_count": 3
+          },
+          {
+            "parcel_code": "520010103000002340801800000116",
+            "returned_building_count": 3
+          },
+          {
+            "parcel_code": "520010103000002340801800000117",
+            "returned_building_count": 3
+          },
+          {
+            "parcel_code": "520010103000002340801800000118",
+            "returned_building_count": 3
+          },
+          {
+            "parcel_code": "520010103000002340801800000119",
+            "returned_building_count": 3
+          },
+          {
+            "parcel_code": "520010103000002340801800000120",
+            "returned_building_count": 3
+          },
+          {
+            "parcel_code": "520010103000002340801800000121",
+            "returned_building_count": 3
+          },
+          {
+            "parcel_code": "520010103000002340801800000122",
+            "returned_building_count": 3
+          },
+          {
+            "parcel_code": "520010103000002340801800000123",
+            "returned_building_count": 3
+          },
+          {
+            "parcel_code": "520010103000002340801800000124",
+            "returned_building_count": 3
+          },
+          {
+            "parcel_code": "520010103000002340801800000125",
+            "returned_building_count": 3
+          },
+          {
+            "parcel_code": "520010103000002340801800000126",
+            "returned_building_count": 3
+          },
+          {
+            "parcel_code": "520010103000002340801800000127",
+            "returned_building_count": 3
+          },
+          {
+            "parcel_code": "520010103000002340801800000129",
+            "returned_building_count": 3
+          },
+          {
+            "parcel_code": "520010103000002460014000000000",
+            "returned_building_count": 3
+          },
+          {
+            "parcel_code": "520010103000002560005000000000",
+            "returned_building_count": 3
+          },
+          {
+            "parcel_code": "520010103000002560014000000000",
+            "returned_building_count": 3
+          },
+          {
+            "parcel_code": "520010103000002560016000000000",
+            "returned_building_count": 3
+          },
+          {
+            "parcel_code": "520010103000002600018000000000",
+            "returned_building_count": 3
+          },
+          {
+            "parcel_code": "520010103000002610002000000000",
+            "returned_building_count": 3
+          },
+          {
+            "parcel_code": "520010103000002610004000000000",
+            "returned_building_count": 3
+          },
+          {
+            "parcel_code": "520010103000002610009000000000",
+            "returned_building_count": 3
+          },
+          {
+            "parcel_code": "520010103000002610903900000000",
+            "returned_building_count": 3
+          },
+          {
+            "parcel_code": "520010103000002700801800000002",
+            "returned_building_count": 3
+          },
+          {
+            "parcel_code": "520010103000002700801800000006",
+            "returned_building_count": 3
+          },
+          {
+            "parcel_code": "520010103000002900009000000000",
+            "returned_building_count": 3
+          },
+          {
+            "parcel_code": "520010103000003050801800000027",
+            "returned_building_count": 3
+          },
+          {
+            "parcel_code": "520010103000003340008000000000",
+            "returned_building_count": 3
+          },
+          {
+            "parcel_code": "520010104000000060025000000000",
+            "returned_building_count": 3
+          },
+          {
+            "parcel_code": "520010104000000110002000000000",
+            "returned_building_count": 3
+          },
+          {
+            "parcel_code": "520010104000000170022000000000",
+            "returned_building_count": 3
+          },
+          {
+            "parcel_code": "520010104000000170059000000000",
+            "returned_building_count": 3
+          },
+          {
+            "parcel_code": "520010104000000570012000000000",
+            "returned_building_count": 3
+          },
+          {
+            "parcel_code": "520010104000000670011000000000",
+            "returned_building_count": 3
+          },
+          {
+            "parcel_code": "520010104000000830003000000000",
+            "returned_building_count": 3
+          },
+          {
+            "parcel_code": "520010104000001180001000000000",
+            "returned_building_count": 3
+          },
+          {
+            "parcel_code": "520010104000001470012000000000",
+            "returned_building_count": 3
+          },
+          {
+            "parcel_code": "520010104000001660039000000000",
+            "returned_building_count": 3
+          },
+          {
+            "parcel_code": "520010104000001790040000000000",
+            "returned_building_count": 3
+          },
+          {
+            "parcel_code": "520010104000001980044000000000",
+            "returned_building_count": 3
+          },
+          {
+            "parcel_code": "520010104000002020003000000000",
+            "returned_building_count": 3
+          },
+          {
+            "parcel_code": "520010104000002020034000000000",
+            "returned_building_count": 3
+          },
+          {
+            "parcel_code": "520010104000002020047000000000",
+            "returned_building_count": 3
+          },
+          {
+            "parcel_code": "520010104000002090016000000000",
+            "returned_building_count": 3
+          },
+          {
+            "parcel_code": "520010104000002190046000000000",
+            "returned_building_count": 3
+          },
+          {
+            "parcel_code": "520010104000002990026000000000",
+            "returned_building_count": 3
+          },
+          {
+            "parcel_code": "520010104000003810012000000000",
+            "returned_building_count": 3
+          },
+          {
+            "parcel_code": "520010104000004990012000000000",
+            "returned_building_count": 3
+          },
+          {
+            "parcel_code": "520010104000004990023000000000",
+            "returned_building_count": 3
+          },
+          {
+            "parcel_code": "520010104000004990801800000124",
+            "returned_building_count": 3
+          },
+          {
+            "parcel_code": "520010104000004990801800000164",
+            "returned_building_count": 3
+          },
+          {
+            "parcel_code": "520010104000004990801800000192",
+            "returned_building_count": 3
+          },
+          {
+            "parcel_code": "520010104000004990801800000200",
+            "returned_building_count": 3
+          },
+          {
+            "parcel_code": "520010104000004990801800000206",
+            "returned_building_count": 3
+          },
+          {
+            "parcel_code": "520010104000005930011000000000",
+            "returned_building_count": 3
+          },
+          {
+            "parcel_code": "520010104000006680006000000000",
+            "returned_building_count": 3
+          },
+          {
+            "parcel_code": "520010104000009080006000000000",
+            "returned_building_count": 3
+          },
+          {
+            "parcel_code": "520010104000010240025000000000",
+            "returned_building_count": 3
+          },
+          {
+            "parcel_code": "520010104000010330902900000000",
+            "returned_building_count": 3
+          },
+          {
+            "parcel_code": "520010103000000240003000000000",
+            "returned_building_count": 2
+          },
+          {
+            "parcel_code": "520010103000000240007000000000",
+            "returned_building_count": 2
+          },
+          {
+            "parcel_code": "520010103000000240020000000000",
+            "returned_building_count": 2
+          },
+          {
+            "parcel_code": "520010103000000240050000000000",
+            "returned_building_count": 2
+          },
+          {
+            "parcel_code": "520010103000000240052000000000",
+            "returned_building_count": 2
+          },
+          {
+            "parcel_code": "520010103000000240071000000000",
+            "returned_building_count": 2
+          },
+          {
+            "parcel_code": "520010103000000240075000000000",
+            "returned_building_count": 2
+          },
+          {
+            "parcel_code": "520010103000000240082000000000",
+            "returned_building_count": 2
+          },
+          {
+            "parcel_code": "520010103000000260005000000000",
+            "returned_building_count": 2
+          },
+          {
+            "parcel_code": "520010103000000260031000000000",
+            "returned_building_count": 2
+          },
+          {
+            "parcel_code": "520010103000000260032000000000",
+            "returned_building_count": 2
+          },
+          {
+            "parcel_code": "520010103000000260903900000000",
+            "returned_building_count": 2
+          },
+          {
+            "parcel_code": "520010103000000270035000000000",
+            "returned_building_count": 2
+          },
+          {
+            "parcel_code": "520010103000000280005000000000",
+            "returned_building_count": 2
+          },
+          {
+            "parcel_code": "520010103000000280018000000000",
+            "returned_building_count": 2
+          },
+          {
+            "parcel_code": "520010103000000280031000000000",
+            "returned_building_count": 2
+          },
+          {
+            "parcel_code": "520010103000000280032000000000",
+            "returned_building_count": 2
+          },
+          {
+            "parcel_code": "520010103000000280906900000000",
+            "returned_building_count": 2
+          },
+          {
+            "parcel_code": "520010103000000290006000000000",
+            "returned_building_count": 2
+          },
+          {
+            "parcel_code": "520010103000000310016000000000",
+            "returned_building_count": 2
+          },
+          {
+            "parcel_code": "520010103000000570801800000003",
+            "returned_building_count": 2
+          },
+          {
+            "parcel_code": "520010103000000570801800000005",
+            "returned_building_count": 2
+          },
+          {
+            "parcel_code": "520010103000000590801800000001",
+            "returned_building_count": 2
+          },
+          {
+            "parcel_code": "520010103000000600801800000004",
+            "returned_building_count": 2
+          },
+          {
+            "parcel_code": "520010103000000600801800000006",
+            "returned_building_count": 2
+          },
+          {
+            "parcel_code": "520010103000000600801800000009",
+            "returned_building_count": 2
+          },
+          {
+            "parcel_code": "520010103000000610801800000002",
+            "returned_building_count": 2
+          },
+          {
+            "parcel_code": "520010103000000610801800000005",
+            "returned_building_count": 2
+          },
+          {
+            "parcel_code": "520010103000000630801800000004",
+            "returned_building_count": 2
+          },
+          {
+            "parcel_code": "520010103000000630801800000005",
+            "returned_building_count": 2
+          },
+          {
+            "parcel_code": "520010103000001500108000000000",
+            "returned_building_count": 2
+          },
+          {
+            "parcel_code": "520010103000001500139000000000",
+            "returned_building_count": 2
+          },
+          {
+            "parcel_code": "520010103000001500140000000000",
+            "returned_building_count": 2
+          },
+          {
+            "parcel_code": "520010103000001500141000000000",
+            "returned_building_count": 2
+          },
+          {
+            "parcel_code": "520010103000001500154000000000",
+            "returned_building_count": 2
+          },
+          {
+            "parcel_code": "520010103000001500801800000088",
+            "returned_building_count": 2
+          },
+          {
+            "parcel_code": "520010103000002120008000000000",
+            "returned_building_count": 2
+          },
+          {
+            "parcel_code": "520010103000002120012000000000",
+            "returned_building_count": 2
+          },
+          {
+            "parcel_code": "520010103000002130002000000000",
+            "returned_building_count": 2
+          },
+          {
+            "parcel_code": "520010103000002130003000000000",
+            "returned_building_count": 2
+          },
+          {
+            "parcel_code": "520010103000002130006000000000",
+            "returned_building_count": 2
+          },
+          {
+            "parcel_code": "520010103000002130007000000000",
+            "returned_building_count": 2
+          },
+          {
+            "parcel_code": "520010103000002130008000000000",
+            "returned_building_count": 2
+          },
+          {
+            "parcel_code": "520010103000002170026000000000",
+            "returned_building_count": 2
+          },
+          {
+            "parcel_code": "520010103000002190071000000000",
+            "returned_building_count": 2
+          },
+          {
+            "parcel_code": "520010103000002200006000000000",
+            "returned_building_count": 2
+          },
+          {
+            "parcel_code": "520010103000002200008000000000",
+            "returned_building_count": 2
+          },
+          {
+            "parcel_code": "520010103000002200012000000000",
+            "returned_building_count": 2
+          },
+          {
+            "parcel_code": "520010103000002200013000000000",
+            "returned_building_count": 2
+          },
+          {
+            "parcel_code": "520010103000002200018000000000",
+            "returned_building_count": 2
+          },
+          {
+            "parcel_code": "520010103000002200138000000000",
+            "returned_building_count": 2
+          },
+          {
+            "parcel_code": "520010103000002210026000000000",
+            "returned_building_count": 2
+          },
+          {
+            "parcel_code": "520010103000002210028000000000",
+            "returned_building_count": 2
+          },
+          {
+            "parcel_code": "520010103000002250003000000000",
+            "returned_building_count": 2
+          },
+          {
+            "parcel_code": "520010103000002250018000000000",
+            "returned_building_count": 2
+          },
+          {
+            "parcel_code": "520010103000002340015000000000",
+            "returned_building_count": 2
+          },
+          {
+            "parcel_code": "520010103000002340016000000000",
+            "returned_building_count": 2
+          },
+          {
+            "parcel_code": "520010103000002340018000000000",
+            "returned_building_count": 2
+          },
+          {
+            "parcel_code": "520010103000002340901900000000",
+            "returned_building_count": 2
+          },
+          {
+            "parcel_code": "520010103000002590011000000000",
+            "returned_building_count": 2
+          },
+          {
+            "parcel_code": "520010103000002600011000000000",
+            "returned_building_count": 2
+          },
+          {
+            "parcel_code": "520010103000002610001000000000",
+            "returned_building_count": 2
+          },
+          {
+            "parcel_code": "520010103000002610008000000000",
+            "returned_building_count": 2
+          },
+          {
+            "parcel_code": "520010103000002610010000000000",
+            "returned_building_count": 2
+          },
+          {
+            "parcel_code": "520010103000002610015000000000",
+            "returned_building_count": 2
+          },
+          {
+            "parcel_code": "520010103000002700801800000001",
+            "returned_building_count": 2
+          },
+          {
+            "parcel_code": "520010103000002890007000000000",
+            "returned_building_count": 2
+          },
+          {
+            "parcel_code": "520010103000002890009000000000",
+            "returned_building_count": 2
+          },
+          {
+            "parcel_code": "520010103000003050801800000030",
+            "returned_building_count": 2
+          },
+          {
+            "parcel_code": "520010103000003350903900000000",
+            "returned_building_count": 2
+          },
+          {
+            "parcel_code": "520010103000003680005000000000",
+            "returned_building_count": 2
+          },
+          {
+            "parcel_code": "520010104000000040020000000000",
+            "returned_building_count": 2
+          },
+          {
+            "parcel_code": "520010104000000040022000000000",
+            "returned_building_count": 2
+          },
+          {
+            "parcel_code": "520010104000000110052000000000",
+            "returned_building_count": 2
+          },
+          {
+            "parcel_code": "520010104000000110061000000000",
+            "returned_building_count": 2
+          },
+          {
+            "parcel_code": "520010104000000110067000000000",
+            "returned_building_count": 2
+          },
+          {
+            "parcel_code": "520010104000000110098000000000",
+            "returned_building_count": 2
+          },
+          {
+            "parcel_code": "520010104000000170003000000000",
+            "returned_building_count": 2
+          },
+          {
+            "parcel_code": "520010104000000260004000000000",
+            "returned_building_count": 2
+          },
+          {
+            "parcel_code": "520010104000000470902900000000",
+            "returned_building_count": 2
+          },
+          {
+            "parcel_code": "520010104000001470005000000000",
+            "returned_building_count": 2
+          },
+          {
+            "parcel_code": "520010104000001470010000000000",
+            "returned_building_count": 2
+          },
+          {
+            "parcel_code": "520010104000001470021000000000",
+            "returned_building_count": 2
+          },
+          {
+            "parcel_code": "520010104000001810042000000000",
+            "returned_building_count": 2
+          },
+          {
+            "parcel_code": "520010104000001810043000000000",
+            "returned_building_count": 2
+          },
+          {
+            "parcel_code": "520010104000001810056000000000",
+            "returned_building_count": 2
+          },
+          {
+            "parcel_code": "520010104000001830002000000000",
+            "returned_building_count": 2
+          },
+          {
+            "parcel_code": "520010104000001840012000000000",
+            "returned_building_count": 2
+          },
+          {
+            "parcel_code": "520010104000001990020000000000",
+            "returned_building_count": 2
+          },
+          {
+            "parcel_code": "520010104000002020126000000000",
+            "returned_building_count": 2
+          },
+          {
+            "parcel_code": "520010104000002020162000000000",
+            "returned_building_count": 2
+          },
+          {
+            "parcel_code": "520010104000002210025000000000",
+            "returned_building_count": 2
+          },
+          {
+            "parcel_code": "520010104000002330003000000000",
+            "returned_building_count": 2
+          },
+          {
+            "parcel_code": "520010104000002920007000000000",
+            "returned_building_count": 2
+          },
+          {
+            "parcel_code": "520010104000002920019000000000",
+            "returned_building_count": 2
+          },
+          {
+            "parcel_code": "520010104000003190001000000000",
+            "returned_building_count": 2
+          },
+          {
+            "parcel_code": "520010104000003400001000000000",
+            "returned_building_count": 2
+          },
+          {
+            "parcel_code": "520010104000003850008000000000",
+            "returned_building_count": 2
+          },
+          {
+            "parcel_code": "520010104000004420010000000000",
+            "returned_building_count": 2
+          },
+          {
+            "parcel_code": "520010104000005410801800000004",
+            "returned_building_count": 2
+          },
+          {
+            "parcel_code": "520010104000005930005000000000",
+            "returned_building_count": 2
+          },
+          {
+            "parcel_code": "520010104000008050004000000000",
+            "returned_building_count": 2
+          },
+          {
+            "parcel_code": "520010104000008170009000000000",
+            "returned_building_count": 2
+          },
+          {
+            "parcel_code": "520010104000009980025000000000",
+            "returned_building_count": 2
+          },
+          {
+            "parcel_code": "520010103000000170001000000000",
+            "returned_building_count": 1
+          },
+          {
+            "parcel_code": "520010103000000200014000000000",
+            "returned_building_count": 1
+          },
+          {
+            "parcel_code": "520010103000000230901900000000",
+            "returned_building_count": 1
+          },
+          {
+            "parcel_code": "520010103000000240097000000000",
+            "returned_building_count": 1
+          },
+          {
+            "parcel_code": "520010103000000260001000000000",
+            "returned_building_count": 1
+          },
+          {
+            "parcel_code": "520010103000000260012000000000",
+            "returned_building_count": 1
+          },
+          {
+            "parcel_code": "520010103000000270011000000000",
+            "returned_building_count": 1
+          },
+          {
+            "parcel_code": "520010103000000270019000000000",
+            "returned_building_count": 1
+          },
+          {
+            "parcel_code": "520010103000000270020000000000",
+            "returned_building_count": 1
+          },
+          {
+            "parcel_code": "520010103000000270022000000000",
+            "returned_building_count": 1
+          },
+          {
+            "parcel_code": "520010103000000280042000000000",
+            "returned_building_count": 1
+          },
+          {
+            "parcel_code": "520010103000000280905900000000",
+            "returned_building_count": 1
+          },
+          {
+            "parcel_code": "520010103000000330902900000000",
+            "returned_building_count": 1
+          },
+          {
+            "parcel_code": "520010103000000330905900000000",
+            "returned_building_count": 1
+          },
+          {
+            "parcel_code": "520010103000000330906900000000",
+            "returned_building_count": 1
+          },
+          {
+            "parcel_code": "520010103000001080906900000000",
+            "returned_building_count": 1
+          },
+          {
+            "parcel_code": "520010103000001500124000000000",
+            "returned_building_count": 1
+          },
+          {
+            "parcel_code": "520010103000001500125000000000",
+            "returned_building_count": 1
+          },
+          {
+            "parcel_code": "520010103000001500133000000000",
+            "returned_building_count": 1
+          },
+          {
+            "parcel_code": "520010103000001500134000000000",
+            "returned_building_count": 1
+          },
+          {
+            "parcel_code": "520010103000001500136000000000",
+            "returned_building_count": 1
+          },
+          {
+            "parcel_code": "520010103000001500138000000000",
+            "returned_building_count": 1
+          },
+          {
+            "parcel_code": "520010103000001500145000000000",
+            "returned_building_count": 1
+          },
+          {
+            "parcel_code": "520010103000001500148000000000",
+            "returned_building_count": 1
+          },
+          {
+            "parcel_code": "520010103000001500156000000000",
+            "returned_building_count": 1
+          },
+          {
+            "parcel_code": "520010103000001500801800000050",
+            "returned_building_count": 1
+          },
+          {
+            "parcel_code": "520010103000001500801800000051",
+            "returned_building_count": 1
+          },
+          {
+            "parcel_code": "520010103000001500801800000093",
+            "returned_building_count": 1
+          },
+          {
+            "parcel_code": "520010103000001840087000000000",
+            "returned_building_count": 1
+          },
+          {
+            "parcel_code": "520010103000002190069000000000",
+            "returned_building_count": 1
+          },
+          {
+            "parcel_code": "520010103000002210002000000000",
+            "returned_building_count": 1
+          },
+          {
+            "parcel_code": "520010103000002210008000000000",
+            "returned_building_count": 1
+          },
+          {
+            "parcel_code": "520010103000002210025000000000",
+            "returned_building_count": 1
+          },
+          {
+            "parcel_code": "520010103000002220023000000000",
+            "returned_building_count": 1
+          },
+          {
+            "parcel_code": "520010103000002220901900000000",
+            "returned_building_count": 1
+          },
+          {
+            "parcel_code": "520010103000002340011000000000",
+            "returned_building_count": 1
+          },
+          {
+            "parcel_code": "520010103000002340012000000000",
+            "returned_building_count": 1
+          },
+          {
+            "parcel_code": "520010103000002340017000000000",
+            "returned_building_count": 1
+          },
+          {
+            "parcel_code": "520010103000002340022000000000",
+            "returned_building_count": 1
+          },
+          {
+            "parcel_code": "520010103000002340023000000000",
+            "returned_building_count": 1
+          },
+          {
+            "parcel_code": "520010103000002340024000000000",
+            "returned_building_count": 1
+          },
+          {
+            "parcel_code": "520010103000002340026000000000",
+            "returned_building_count": 1
+          },
+          {
+            "parcel_code": "520010103000002340027000000000",
+            "returned_building_count": 1
+          },
+          {
+            "parcel_code": "520010103000002340801800000128",
+            "returned_building_count": 1
+          },
+          {
+            "parcel_code": "520010103000002340801800000130",
+            "returned_building_count": 1
+          },
+          {
+            "parcel_code": "520010103000002340902900000000",
+            "returned_building_count": 1
+          },
+          {
+            "parcel_code": "520010103000002340903900000000",
+            "returned_building_count": 1
+          },
+          {
+            "parcel_code": "520010103000002340904900000000",
+            "returned_building_count": 1
+          },
+          {
+            "parcel_code": "520010103000002340905900000000",
+            "returned_building_count": 1
+          },
+          {
+            "parcel_code": "520010103000002460013000000000",
+            "returned_building_count": 1
+          },
+          {
+            "parcel_code": "520010103000002560001000000000",
+            "returned_building_count": 1
+          },
+          {
+            "parcel_code": "520010103000002560002000000000",
+            "returned_building_count": 1
+          },
+          {
+            "parcel_code": "520010103000002610031000000000",
+            "returned_building_count": 1
+          },
+          {
+            "parcel_code": "520010103000002900003000000000",
+            "returned_building_count": 1
+          },
+          {
+            "parcel_code": "520010103000002900008000000000",
+            "returned_building_count": 1
+          },
+          {
+            "parcel_code": "520010103000003050801800000011",
+            "returned_building_count": 1
+          },
+          {
+            "parcel_code": "520010103000003350901900000000",
+            "returned_building_count": 1
+          },
+          {
+            "parcel_code": "520010103000003350904900000000",
+            "returned_building_count": 1
+          },
+          {
+            "parcel_code": "520010104000000100032000000000",
+            "returned_building_count": 1
+          },
+          {
+            "parcel_code": "520010104000000110025000000000",
+            "returned_building_count": 1
+          },
+          {
+            "parcel_code": "520010104000000110903900000000",
+            "returned_building_count": 1
+          },
+          {
+            "parcel_code": "520010104000000170002000000000",
+            "returned_building_count": 1
+          },
+          {
+            "parcel_code": "520010104000000170013000000000",
+            "returned_building_count": 1
+          },
+          {
+            "parcel_code": "520010104000000170053000000000",
+            "returned_building_count": 1
+          },
+          {
+            "parcel_code": "520010104000000170902900000000",
+            "returned_building_count": 1
+          },
+          {
+            "parcel_code": "520010104000000570020000000000",
+            "returned_building_count": 1
+          },
+          {
+            "parcel_code": "520010104000000810020000000000",
+            "returned_building_count": 1
+          },
+          {
+            "parcel_code": "520010104000001440007000000000",
+            "returned_building_count": 1
+          },
+          {
+            "parcel_code": "520010104000001510019000000000",
+            "returned_building_count": 1
+          },
+          {
+            "parcel_code": "520010104000001520006000000000",
+            "returned_building_count": 1
+          },
+          {
+            "parcel_code": "520010104000001690003000000000",
+            "returned_building_count": 1
+          },
+          {
+            "parcel_code": "520010104000001890026000000000",
+            "returned_building_count": 1
+          },
+          {
+            "parcel_code": "520010104000002020139000000000",
+            "returned_building_count": 1
+          },
+          {
+            "parcel_code": "520010104000002020142000000000",
+            "returned_building_count": 1
+          },
+          {
+            "parcel_code": "520010104000002020145000000000",
+            "returned_building_count": 1
+          },
+          {
+            "parcel_code": "520010104000002190011000000000",
+            "returned_building_count": 1
+          },
+          {
+            "parcel_code": "520010104000002190031000000000",
+            "returned_building_count": 1
+          },
+          {
+            "parcel_code": "520010104000002190048000000000",
+            "returned_building_count": 1
+          },
+          {
+            "parcel_code": "520010104000002350011000000000",
+            "returned_building_count": 1
+          },
+          {
+            "parcel_code": "520010104000004910053000000000",
+            "returned_building_count": 1
+          },
+          {
+            "parcel_code": "520010104000004910098000000000",
+            "returned_building_count": 1
+          },
+          {
+            "parcel_code": "520010104000004910142000000000",
+            "returned_building_count": 1
+          },
+          {
+            "parcel_code": "520010104000004910165000000000",
+            "returned_building_count": 1
+          },
+          {
+            "parcel_code": "520010104000004920005000000000",
+            "returned_building_count": 1
+          },
+          {
+            "parcel_code": "520010104000004990037000000000",
+            "returned_building_count": 1
+          },
+          {
+            "parcel_code": "520010104000005440340000000000",
+            "returned_building_count": 1
+          },
+          {
+            "parcel_code": "520010104000005440377000000000",
+            "returned_building_count": 1
+          },
+          {
+            "parcel_code": "520010104000005850003000000000",
+            "returned_building_count": 1
+          },
+          {
+            "parcel_code": "520010104000007080002000000000",
+            "returned_building_count": 1
+          },
+          {
+            "parcel_code": "520010104000008060012000000000",
+            "returned_building_count": 1
+          },
+          {
+            "parcel_code": "520010104000008080019000000000",
+            "returned_building_count": 1
+          },
+          {
+            "parcel_code": "520010104000008670801800000003",
+            "returned_building_count": 1
+          },
+          {
+            "parcel_code": "520010104000010240003000000000",
+            "returned_building_count": 1
+          },
+          {
+            "parcel_code": "520010104000010240015000000000",
+            "returned_building_count": 1
+          },
+          {
+            "parcel_code": "520010104000010240046000000000",
+            "returned_building_count": 1
+          },
+          {
+            "parcel_code": "520010104000010330007000000000",
+            "returned_building_count": 1
+          },
+          {
+            "parcel_code": "520010104000010330901900000000",
+            "returned_building_count": 1
+          },
+          {
+            "parcel_code": "520010103000000240019000000000",
+            "returned_building_count": 0
+          },
+          {
+            "parcel_code": "520010103000000320013000000000",
+            "returned_building_count": 0
+          },
+          {
+            "parcel_code": "520010103000001000001000000000",
+            "returned_building_count": 0
+          },
+          {
+            "parcel_code": "520010103000001500127000000000",
+            "returned_building_count": 0
+          },
+          {
+            "parcel_code": "520010103000001500137000000000",
+            "returned_building_count": 0
+          },
+          {
+            "parcel_code": "520010103000001500142000000000",
+            "returned_building_count": 0
+          },
+          {
+            "parcel_code": "520010103000001500143000000000",
+            "returned_building_count": 0
+          },
+          {
+            "parcel_code": "520010103000001500144000000000",
+            "returned_building_count": 0
+          },
+          {
+            "parcel_code": "520010103000001500146000000000",
+            "returned_building_count": 0
+          },
+          {
+            "parcel_code": "520010103000001500155000000000",
+            "returned_building_count": 0
+          },
+          {
+            "parcel_code": "520010103000001500801800000000",
+            "returned_building_count": 0
+          },
+          {
+            "parcel_code": "520010103000002210032000000000",
+            "returned_building_count": 0
+          },
+          {
+            "parcel_code": "520010103000002220041000000000",
+            "returned_building_count": 0
+          },
+          {
+            "parcel_code": "520010103000002220043000000000",
+            "returned_building_count": 0
+          },
+          {
+            "parcel_code": "520010103000002340028000000000",
+            "returned_building_count": 0
+          },
+          {
+            "parcel_code": "520010103000002610005000000000",
+            "returned_building_count": 0
+          },
+          {
+            "parcel_code": "520010103000002890013000000000",
+            "returned_building_count": 0
+          },
+          {
+            "parcel_code": "520010103000002900006000000000",
+            "returned_building_count": 0
+          },
+          {
+            "parcel_code": "520010103000002900010000000000",
+            "returned_building_count": 0
+          },
+          {
+            "parcel_code": "520010103000002910008000000000",
+            "returned_building_count": 0
+          },
+          {
+            "parcel_code": "520010103000002910013000000000",
+            "returned_building_count": 0
+          },
+          {
+            "parcel_code": "520010103000002910018000000000",
+            "returned_building_count": 0
+          },
+          {
+            "parcel_code": "520010103000002910024000000000",
+            "returned_building_count": 0
+          },
+          {
+            "parcel_code": "520010103000002910031000000000",
+            "returned_building_count": 0
+          },
+          {
+            "parcel_code": "520010103000002910033000000000",
+            "returned_building_count": 0
+          },
+          {
+            "parcel_code": "520010103000002920004000000000",
+            "returned_building_count": 0
+          },
+          {
+            "parcel_code": "520010103000002920008000000000",
+            "returned_building_count": 0
+          },
+          {
+            "parcel_code": "520010103000002920009000000000",
+            "returned_building_count": 0
+          },
+          {
+            "parcel_code": "520010103000002920012000000000",
+            "returned_building_count": 0
+          },
+          {
+            "parcel_code": "520010103000002940014000000000",
+            "returned_building_count": 0
+          },
+          {
+            "parcel_code": "520010103000002940016000000000",
+            "returned_building_count": 0
+          },
+          {
+            "parcel_code": "520010103000002940020000000000",
+            "returned_building_count": 0
+          },
+          {
+            "parcel_code": "520010103000002940022000000000",
+            "returned_building_count": 0
+          },
+          {
+            "parcel_code": "520010103000002940024000000000",
+            "returned_building_count": 0
+          },
+          {
+            "parcel_code": "520010103000002940025000000000",
+            "returned_building_count": 0
+          },
+          {
+            "parcel_code": "520010103000002940028000000000",
+            "returned_building_count": 0
+          },
+          {
+            "parcel_code": "520010103000002940046000000000",
+            "returned_building_count": 0
+          },
+          {
+            "parcel_code": "520010103000002940047000000000",
+            "returned_building_count": 0
+          },
+          {
+            "parcel_code": "520010103000002940058000000000",
+            "returned_building_count": 0
+          },
+          {
+            "parcel_code": "520010103000002940061000000000",
+            "returned_building_count": 0
+          },
+          {
+            "parcel_code": "520010103000002940071000000000",
+            "returned_building_count": 0
+          },
+          {
+            "parcel_code": "520010103000002970801800000001",
+            "returned_building_count": 0
+          },
+          {
+            "parcel_code": "520010103000003330005000000000",
+            "returned_building_count": 0
+          },
+          {
+            "parcel_code": "520010103000003360001000000000",
+            "returned_building_count": 0
+          },
+          {
+            "parcel_code": "520010103000003630001000000000",
+            "returned_building_count": 0
+          },
+          {
+            "parcel_code": "520010103000003640001000000000",
+            "returned_building_count": 0
+          },
+          {
+            "parcel_code": "520010104000000110108000000000",
+            "returned_building_count": 0
+          },
+          {
+            "parcel_code": "520010104000000470032000000000",
+            "returned_building_count": 0
+          },
+          {
+            "parcel_code": "520010104000000660066000000000",
+            "returned_building_count": 0
+          },
+          {
+            "parcel_code": "520010104000002020004000000000",
+            "returned_building_count": 0
+          },
+          {
+            "parcel_code": "520010104000002029999000000000",
+            "returned_building_count": 0
+          },
+          {
+            "parcel_code": "520010104000002210034000000000",
+            "returned_building_count": 0
+          },
+          {
+            "parcel_code": "520010104000003880001000000000",
+            "returned_building_count": 0
+          },
+          {
+            "parcel_code": "520010104000004770001000000000",
+            "returned_building_count": 0
+          },
+          {
+            "parcel_code": "520010104000004770309000000000",
+            "returned_building_count": 0
+          },
+          {
+            "parcel_code": "520010104000004910104000000000",
+            "returned_building_count": 0
+          },
+          {
+            "parcel_code": "520010104000004920039000000000",
+            "returned_building_count": 0
+          },
+          {
+            "parcel_code": "520010104000004990218000000000",
+            "returned_building_count": 0
+          },
+          {
+            "parcel_code": "520010104000005050009000000000",
+            "returned_building_count": 0
+          },
+          {
+            "parcel_code": "520010104000005440015000000000",
+            "returned_building_count": 0
+          },
+          {
+            "parcel_code": "520010104000005440320000000000",
+            "returned_building_count": 0
+          },
+          {
+            "parcel_code": "520010104000005440321000000000",
+            "returned_building_count": 0
+          },
+          {
+            "parcel_code": "520010104000005440329000000000",
+            "returned_building_count": 0
+          },
+          {
+            "parcel_code": "520010104000005440330000000000",
+            "returned_building_count": 0
+          },
+          {
+            "parcel_code": "520010104000005440347000000000",
+            "returned_building_count": 0
+          },
+          {
+            "parcel_code": "520010104000005440348000000000",
+            "returned_building_count": 0
+          },
+          {
+            "parcel_code": "520010104000005440368000000000",
+            "returned_building_count": 0
+          },
+          {
+            "parcel_code": "520010104000005440370000000000",
+            "returned_building_count": 0
+          },
+          {
+            "parcel_code": "520010104000005440371000000000",
+            "returned_building_count": 0
+          },
+          {
+            "parcel_code": "520010104000005440374000000000",
+            "returned_building_count": 0
+          },
+          {
+            "parcel_code": "520010104000005440375000000000",
+            "returned_building_count": 0
+          },
+          {
+            "parcel_code": "520010104000005440378000000000",
+            "returned_building_count": 0
+          },
+          {
+            "parcel_code": "520010104000005440379000000000",
+            "returned_building_count": 0
+          },
+          {
+            "parcel_code": "520010104000005440380000000000",
+            "returned_building_count": 0
+          },
+          {
+            "parcel_code": "520010104000005440381000000000",
+            "returned_building_count": 0
+          },
+          {
+            "parcel_code": "520010104000007070024000000000",
+            "returned_building_count": 0
+          },
+          {
+            "parcel_code": "520010104000009810001000000000",
+            "returned_building_count": 0
+          },
+          {
+            "parcel_code": "520010104000010330005000000000",
+            "returned_building_count": 0
+          }
+        ],
+        "row_count": 500,
+        "query_seconds": 0.25,
+        "verified_at_utc": "2026-12-12T01:44:21.291014+00:00"
+      },
+      {
+        "query_id": 3,
+        "reference_sql": "with parcel_matches as (\n    select p.parcel_id, count(b.building_id) as returned_building_count\n    from igac.cadastral_snapshots as s\n    join igac.parcels as p on p.snapshot_id = s.snapshot_id\n    left join igac.buildings as b\n        on b.snapshot_id = p.snapshot_id and b.terreno_codigo = p.codigo\n    where s.source_run_id = '20261109T062536Z-9fp_q80e'\n    group by p.parcel_id\n)\nselect count(*) filter (where returned_building_count > 0) as parcels_with_a_match,\n       count(*) filter (where returned_building_count = 0) as parcels_without_a_match\nfrom parcel_matches;",
+        "columns": [
+          "parcels_with_a_match",
+          "parcels_without_a_match"
+        ],
+        "rows": [
+          {
+            "parcels_with_a_match": 422,
+            "parcels_without_a_match": 78
+          }
+        ],
+        "row_count": 1,
+        "query_seconds": 0.101,
+        "verified_at_utc": "2026-12-12T01:44:21.392119+00:00"
+      },
+      {
+        "query_id": 4,
+        "reference_sql": "with records_per_code as (\n    select b.codigo, count(distinct b.object_id) as record_count\n    from igac.cadastral_snapshots as s\n    join igac.buildings as b on b.snapshot_id = s.snapshot_id\n    where s.source_run_id = '20261109T062536Z-9fp_q80e'\n    group by b.codigo\n    having count(distinct b.object_id) > 1\n)\nselect count(*) as repeated_building_codes,\n       coalesce(sum(record_count - 1), 0) as building_records_omitted\nfrom records_per_code;",
+        "columns": [
+          "repeated_building_codes",
+          "building_records_omitted"
+        ],
+        "rows": [
+          {
+            "repeated_building_codes": 325,
+            "building_records_omitted": 796
+          }
+        ],
+        "row_count": 1,
+        "query_seconds": 0.097,
+        "verified_at_utc": "2026-12-12T01:44:21.489582+00:00"
+      },
+      {
+        "query_id": 5,
+        "reference_sql": "select b.construction_type, count(*) as building_records\nfrom igac.cadastral_snapshots as s\njoin igac.parcels as p on p.snapshot_id = s.snapshot_id\njoin igac.buildings as b\n    on b.snapshot_id = p.snapshot_id and b.terreno_codigo = p.codigo\nwhere s.source_run_id = '20261109T062536Z-9fp_q80e'\ngroup by b.construction_type\norder by building_records desc, b.construction_type;",
+        "columns": [
+          "construction_type",
+          "building_records"
+        ],
+        "rows": [
+          {
+            "construction_type": "CONVENCIONAL",
+            "building_records": 995
+          },
+          {
+            "construction_type": "NO CONVENCIONAL",
+            "building_records": 223
+          }
+        ],
+        "row_count": 2,
+        "query_seconds": 0.1,
+        "verified_at_utc": "2026-12-12T01:44:21.589151+00:00"
+      }
+    ],
+    "finished_at_utc": "2026-12-12T01:44:21.691038+00:00",
+    "rolled_back": true
+  },
+  "evidence_hashes": {
+    "first_load_attempt.json": "f449d3ec0120443cd5fababa250012bcd12d1d56f8ce898b4fcff6d3b0727aa8",
+    "security_metadata_after_42501.json": "17dfb94f5f4047cea07bfe166b52da0972020d6f0349a49f5ab4738ed41fa9b7",
+    "post_rls_load_exception_metadata.json": "e94d090ff2aae9fa3fb88a562088aef7e84ae463450416352f0bb44186ebb0e8",
+    "second_load_after.json": "d191ee3ae0618fca8c719d08798437c2987e277bbc7f23fa819be7989b624d5f",
+    "controlled_retry_after.json": "d191ee3ae0618fca8c719d08798437c2987e277bbc7f23fa819be7989b624d5f",
+    "second_load_verified.json": "f72c675cf764efb94b07068b0ae5860f2831fed242a330bf39a06164f21d4835",
+    "second_load_output.json": "f67183c769de5746e427f7fdc8223744b1e09da5f6e952abc83f42119b3707fb",
+    "pip-check.txt": "c1c273b804fec3ff0cb90b0f12815fe72a455bb96de92e92486b256606ba2337",
+    "driver_readonly_diagnostic.json": "af29bf24eebbee5dfbef46b74659922cfe4a08fb36521142899eb6255065e8ac",
+    "rls_application_verified.json": "d9a673d7503b932367b282747fcfe836c0972d87e3e0d968dee02e44d25bf4f0",
+    "controlled_retry_exception_metadata.json": "1d9e855ced7c0beb14ee11b9d9daa556f611677ed8410cbd4c6252bbea557951",
+    "first_load_failure.json": "cf4c05d781041e38501abe64bab016435d5f58eed33f96add993297ad7eed8db",
+    "first_load_before.json": "fc6e445610976b6b4f403785a9721783dc81b97ab769b1931f80c32e4147a879",
+    "post_rls_first_load_baseline.json": "d191ee3ae0618fca8c719d08798437c2987e277bbc7f23fa819be7989b624d5f",
+    "local_preparation.json": "b66df82031af57ffed0942df7089ac6d6b93c89fa7a5d0f863060189eb79bdf3",
+    "five_original_queries_verified.json": "b17b9a09000dca44b3a3fae7ef6b3cc02127e801232c0cf720b5649116afaaa6",
+    "owner_counts_after_failed_retry.json": "d976fe9e38097e5f81145aea9c453e2401f9d72b494f1f313f897e3ccd807dca",
+    "rls_application_attempt.json": "3ba35349e1cd0387125c94b4d6b8cb73834da09eccd2f48e373a4c2f0c09e0fd",
+    "saved-run-validation.txt": "fab8398d97e9c7251c3f2661870dae420fc3ce9a44ef6102808e63c7c59c8437",
+    "second_load_attempt.json": "549ca5eaaa136cfbe6f812d7d19c87dde208c5bde77649d9ca6a4f7743b4e83c",
+    "first_load_readonly_diagnostic.json": "8d763484fdf1c27c7f73e46111bf95f26a34561418144503e66d8afa7c7e366c",
+    "credential_setup_verified.json": "5d7d04b45644422433cd7c1d32161c39fdda975c090d44a3e9e4cb9b2cbca669",
+    "post_rls_first_load_verified.json": "adf654f1edb04b317f46aa31455c39f7eff3311ebff04141e9586139cd67866c"
+  },
+  "publication_notes": [
+    "The 500 original Query 2 rows are published as derived public IGAC data, not a raw API dump.",
+    "Full per-record audit/hash baselines are retained locally; this permanent record preserves their SHA-256 digests and measured equality.",
+    "Generic filename controlled_retry_after.json belongs to the successful post-RLS attempt; the clearly named baseline is a byte-identical copy.",
+    "Failed attempts and all original local evidence remain unchanged. No new tests were performed to prepare this documentation.",
+    "Original rejected/changed AI schema suggestion remains unsupported; later JSON decision is separately dated."
+  ],
+  "data_attribution": {
+    "publisher": "Instituto Geográfico Agustín Codazzi (IGAC)",
+    "release": "2026-08-31",
+    "layers": "U_TERRENO (7), U_CONSTRUCCION (3), limited Pasto sample",
+    "service": "https://services2.arcgis.com/RVvWzU3lgJISqdke/ArcGIS/rest/services/CATASTRO_PUBLICO_31082026/FeatureServer",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "changes": "Antonia Henao selected the pilot, linked records and generated query results and counts. IGAC does not endorse this project. The separate national-portal license discrepancy remains unexplained. This notice concerns data-derived outputs, not independent application code."
+  }
+}
