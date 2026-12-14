@@ -2,7 +2,7 @@
 
 **Student:** Antonia Henao  
 **My decision:** Which construction machines need maintenance this week based on their operating hours?  
-**Website:** &lt;your domain, from Week 4&gt;
+**Website:** [Pasto Property-Data Pilot](https://bsad6153-henao.onrender.com/) — the later Milestone 6 deployment was reported and personally checked on December 10, 2026. This main-based Milestone 2 documentation follow-up does not contain the full later application. No current availability check was performed for this update.
 
 This repository is one complete AI system, built over eight weeks: a real API, synced on a schedule into a
 PostgreSQL database, shown on a public website, with a chatbot and an agent that answer and act from your
@@ -36,7 +36,7 @@ every command before you approve it, and keep auto-approve off.
 - **You approve every command.** Read it first, and if you don't understand it, ask the agent what it does.
 - **Ask for a plan before code:** "Before writing anything, tell me your plan."
 - **Never paste a real key into the chat,** and never ask the agent to print your `.env` file.
-- **The agent never gets the owner database password or deploy tokens.** That's how agents delete databases.
+- **Keep administrative credentials outside the coding assistant’s accessible environment.** This is a required safety practice, not an established guarantee: a later local inspection found an accessible administrative connection setting. Its validity was not tested, and that exposure remains unresolved. Never display credentials or use production setup credentials for this demonstration.
 - **Record what you directed, read, verified, and decided** in each pull request's AI review log.
 
 ---
@@ -71,13 +71,13 @@ every command before you approve it, and keep auto-approve off.
 
 ## Deploying on Render (Week 4)
 
-1. Claim your free domain through the GitHub Student Developer Pack.
+1. The instructor’s revised Milestone 4 instructions, reported December 2, accept deployment from any branch and the free Render URL. A custom domain is optional; the GitHub Student Developer Pack is not required.
 2. In Render, choose **New &gt; Blueprint**, pick this repository, and enter each secret when asked.
    (`render.yaml` describes the service.) Or create a **Web Service** by hand with:
    - Build command: `pip install -r requirements.txt`
    - Start command: `streamlit run app/streamlit_app.py --server.port $PORT --server.address 0.0.0.0 --server.headless true`
-   - Environment variables: `PYTHON_VERSION=3.12.4`, `APP_DATABASE_URL`, and later your LLM key and `APP_PASSWORD`
-3. Under **Settings &gt; Custom Domains**, add your domain, then add the DNS records Render shows you at your
+   - For the historical Milestone 4 dashboard: `PYTHON_VERSION=3.12.10`, `FRESHNESS_HOURS=24`, and private `APP_DATABASE_URL` for `app_reader`. That dashboard did not require an AI key or password feature. The later Milestone 6 service adds authenticated chatbot/agent configuration; these historical settings are not its complete configuration. This main-based checkout does not contain all application/configuration improvements from the separate `milestone-4` branch; use that branch for its implementation.
+3. **Optional:** under **Settings &gt; Custom Domains**, add your domain, then add the DNS records Render shows you at your
    registrar. Ask your agent to explain each record before you add it. HTTPS turns on automatically.
 4. Free services sleep when idle and take about a minute to wake. Say so on your site.
 
@@ -122,6 +122,8 @@ To inspect a few records without making an API request, open the local
 [Milestone 1 sample](data/sample/README.md).
 
 ### Milestone 2 database setup
+
+Historical Milestone 2 evidence is preserved separately from Assignment 4.3: [original technical brief](docs/milestone_2_implementation.md), [design decisions and proposed isolated demonstration](docs/milestone_2_followup.md), and [consolidated business questions](docs/business_questions.md). The original import/idempotency results remain historical. A subsequent isolated reconstruction completed on December 11, 2026 (Colombia): original scripts and saved download, fresh Python environment, a separately approved nine-policy RLS correction, two successful loads with identical row/audit hashes, and all five original queries. See the [new verification report](docs/milestone_2_verification.md) and [complete sanitized results](docs/evidence/milestone_2_verification.json) for actual times, failed attempts and limitations. This is not a fresh API/pipeline or production reproduction.
 
 Complete the Python environment setup above and install `requirements.txt`.
 Copy `.env.example` to `.env` only if `.env` does not already exist. Enter
@@ -188,11 +190,16 @@ The queries filter our verified saved run. For a different run, adjust the run I
 and the November 2026 time filter. A separate direct `app_reader` connection was
 verified to read all three tables.
 
-Our load produced 1 snapshot, 500 parcels, and 1,218 buildings. Repeating it
-preserved row IDs and audit timestamps. A full clean-start reproduction has
-**not been performed**. The implemented database and scheduled pipeline passed
-their documented checks; that is distinct from testing this entire setup in
-an empty database. [Implementation brief](docs/implementation_brief.md)
+The original load produced 1 snapshot, 500 parcels and 1,218 buildings. On
+December 11, the separate test project also reached those counts; repeating the
+original loader changed zero rows, IDs or audit timestamps. The complete five
+original SQL outputs and comparison hashes are preserved in the new evidence.
+This staged isolated reconstruction required an RLS-policy correction and
+previously applied schema/roles; it is not a single uninterrupted clean checkout
+of this follow-up or reproduction of the later live sync pipeline.
+[Preserved historical brief](docs/milestone_2_implementation.md) ·
+[New isolated verification and limitations](docs/milestone_2_verification.md).
+The separate [Assignment 4.3 brief](docs/implementation_brief.md) remains unchanged.
 
 ### Milestone 3 clean-checkout guide
 
@@ -202,18 +209,20 @@ PR's clean-start item complete based on this documentation review.
 
 #### Branch and Python environment
 
-Until PR #5 merges, use `milestone-3` to obtain Parts E–H. `main` currently
-contains the merged Parts A–D pipeline. For a new macOS checkout:
+Milestone 3 [PR #5](https://github.com/Antoniahenaot/bsad6153-henao/pull/5)
+merged into `main` at `65f0387`; `main` contains Parts A–H. The original
+`milestone-3` branch remains historical. For a new macOS checkout:
 
 ```sh
-git clone --branch milestone-3 https://github.com/Antoniahenaot/bsad6153-henao.git bsad6153-henao
+git clone --branch main https://github.com/Antoniahenaot/bsad6153-henao.git bsad6153-henao
 cd bsad6153-henao
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-After PR #5 merges, use `main` for the complete milestone instead. Windows
+Milestone 2 PR #3 is also merged; Milestone 4 PR #6 was open at the last
+verified status, December 2, and its deployed branch remains separate. Windows
 environment commands appear in the setup table above. These are instructions
 for a new checkout, not a request to switch or overwrite an existing worktree.
 
@@ -251,8 +260,9 @@ the Supabase Dashboard. The scheduled workflow never applies migrations.
 
 Populate a new database only with approval, using the saved-run validation
 and import commands above or a separately approved download. Raw files are
-not included in a clone. Do not publish them while IGAC reuse terms remain
-unresolved. The live sync command is `python ingest/sync.py`; it makes API
+not included in a clone. Follow the current source attribution and license
+findings below before sharing permitted data-derived outputs; keep large raw
+downloads untracked. The live sync command is `python ingest/sync.py`; it makes API
 requests and writes source data and operational logs.
 
 #### Read-only quality checks and golden references
@@ -352,7 +362,18 @@ August 31, 2026 release. This project uses a subset for Pasto, Colombia,
 from `U_TERRENO` (urban land, layer 7) and `U_CONSTRUCCION` (urban buildings,
 layer 3). [IGAC service directory](https://services2.arcgis.com/RVvWzU3lgJISqdke/ArcGIS/rest/services/CATASTRO_PUBLICO_31082026/FeatureServer)
 
-IGAC's release metadata lists CC BY-SA 4.0, while Colombia's national
-open-data listing shows CC BY 4.0. The terms for these exact layers still
-need confirmation before the sample or a map is shared publicly.
-[Data dictionary and source references](docs/data_dictionary.md#ethical-use-and-attribution)
+Historical Milestone 2 documentation recorded an unresolved difference between
+IGAC’s CC BY-SA 4.0 release metadata and a national-portal CC BY 4.0 listing.
+Later, on November 25, the Milestone 4 review verified CC BY-SA 4.0 in the
+[exact service item’s license information](https://www.arcgis.com/sharing/rest/content/items/a55304e6ce4a47fb97f988ac321f1440?f=pjson).
+Antonia approved CC BY-SA 4.0 for the source data and project data-derived
+presentations/adaptations. The national-portal discrepancy remains unexplained;
+it is not claimed resolved. Preserve IGAC attribution, source and
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) links, and identify
+project changes when publishing licensed outputs. This does not relicense
+independent application code or dependencies. See the self-contained
+[data dictionary evidence](docs/data_dictionary.md#ethical-use-and-attribution)
+and [published Milestone 4 license review](https://github.com/Antoniahenaot/bsad6153-henao/blob/milestone-4/docs/data_license.md).
+The historical Milestone 4 deployment was followed by the reported Milestone 6
+deployment. Neither is a deployment of this main-based follow-up. These later
+findings are not historical Milestone 2 tests.
